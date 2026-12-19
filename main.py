@@ -110,6 +110,29 @@ def publish_approved(cfg: dict, run: Path) -> None:
     add_history({"topic": f"{ep.story_title} part {ep.part}", "kind": f"short/{ep.series_type}", "title": ep.youtube_title, "links": links})
 
 
+def queue_approved(run: Path, day: str | None = None) -> None:
+    """Put an approved video in the posting queue: a GitHub release named queue-<YYYY-MM-DD> holding the episode,
+    the video and the cover. The 'Post queued video' workflow posts the oldest one each morning at ~10 AM IST."""
+    import shutil
+    import subprocess
+    from datetime import date, timedelta
+    for f in ("episode.json", "final_short.mp4", "cover.jpg"):
+        if not (run / f).exists():
+            raise SystemExit(f"missing {f} in {run}")
+    gh = shutil.which("gh") or r"C:\Program Files\GitHub CLI\gh.exe"
+    tags = subprocess.run([gh, "release", "list", "--limit", "100", "--json", "tagName", "--jq", ".[].tagName"],
+                          capture_output=True, text=True, check=True).stdout.split()
+    if not day:   # next free day starting tomorrow
+        d = date.today() + timedelta(days=1)
+        while f"queue-{d.isoformat()}" in tags:
+            d += timedelta(days=1)
+        day = d.isoformat()
+    tag = f"queue-{day}"
+    subprocess.run([gh, "release", "create", tag, str(run / "episode.json"), str(run / "final_short.mp4"), str(run / "cover.jpg"),
+                    "--title", f"Post on {day}", "--notes", "Approved video waiting to be posted (autoreels queue)."], check=True)
+    log.info("queued for %s (%s)", day, tag)
+
+
 def run_stock(cfg: dict, args, run_dir: Path, upload: bool) -> None:
     from pipeline.render import cleanup, render
     from pipeline.research import pick_topics
@@ -152,6 +175,8 @@ def main() -> None:
     ap.add_argument("--model", help="override llm.model for this run, e.g. gemini-flash-latest")
     ap.add_argument("--research-only", action="store_true")
     ap.add_argument("--demo", action="store_true")
+    ap.add_argument("--queue", metavar="RUN_DIR", help="approved video: queue it on GitHub to be posted at ~10 AM IST")
+    ap.add_argument("--day", help="with --queue: posting date YYYY-MM-DD (default: next free day)")
     ap.add_argument("--publish", metavar="RUN_DIR", help="post an approved, already rendered video (output/<run>) and advance the series")
     args = ap.parse_args()
 
@@ -167,6 +192,8 @@ def main() -> None:
         return run_demo(cfg, run_dir)
     if args.publish:
         return publish_approved(cfg, Path(args.publish))
+    if args.queue:
+        return queue_approved(Path(args.queue), args.day)
     if args.research_only:
         from pipeline.research import pick_topics
         pick_topics(cfg)

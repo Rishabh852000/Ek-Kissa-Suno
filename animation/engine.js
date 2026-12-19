@@ -380,9 +380,9 @@ const SETTINGS = {
         <path d="M-900 ${GROUND - 840} L3100 ${GROUND - 840} L3100 ${GROUND - 810} L-900 ${GROUND - 810}Z" fill="${tint('#6b3a20')}"/>`;
       for (let i = 0; i < 9; i++) s += `<rect x="${-700 + i * 460}" y="${GROUND - 840}" width="34" height="840" fill="${tint('#c9a14a')}" stroke="${INK}" stroke-width="4"/>`;
       // yellow station name board
-      s += `<g transform="translate(1080 ${GROUND - 700})"><rect x="-230" y="-60" width="460" height="120" rx="8" fill="#ffd23f" stroke="${INK}" stroke-width="6"/>
+      s += `<g transform="translate(1080 ${GROUND - 590})"><rect x="-230" y="-60" width="460" height="120" rx="8" fill="#ffd23f" stroke="${INK}" stroke-width="6"/>
           <text y="18" font-size="${Math.min(54, 760 / Math.max([...(window.STATION_NAME || 'स्टेशन')].length, 1))}" text-anchor="middle" fill="${INK}" font-weight="bold">${window.STATION_NAME || 'स्टेशन'}</text>
-          <rect x="-150" y="60" width="12" height="140" fill="${INK}"/><rect x="138" y="60" width="12" height="140" fill="${INK}"/></g>`;
+          <rect x="-150" y="60" width="12" height="40" fill="${INK}"/><rect x="138" y="60" width="12" height="40" fill="${INK}"/></g>`;
       // platform: edge stripe and floor
       s += `<rect x="-900" y="${GROUND - 170}" width="4000" height="170" fill="${tint('#9c968c')}"/><rect x="-900" y="${GROUND - 170}" width="4000" height="16" fill="#ffd23f"/>
         <rect x="-900" y="${GROUND}" width="4000" height="1500" fill="${tint('#7d776e')}"/>`;

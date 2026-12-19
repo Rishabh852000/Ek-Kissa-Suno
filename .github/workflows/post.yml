@@ -1,0 +1,61 @@
+name: Post queued video
+
+# Every morning: post the oldest approved video waiting in the queue (GitHub releases named queue-YYYY-MM-DD,
+# created on the laptop with `python main.py --queue output/<run>`). 04:12 UTC = 9:42 AM IST; GitHub usually starts
+# scheduled jobs a few minutes late, so the video goes live around 10 AM IST.
+on:
+  schedule:
+    - cron: "12 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find today's video
+        id: q
+        run: |
+          TODAY=$(TZ=Asia/Kolkata date +%F)
+          TAG=$(gh release list --limit 100 --json tagName --jq '.[].tagName' | grep '^queue-' | sort | awk -v t="queue-$TODAY" '$0 <= t' | head -1)
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          if [ -z "$TAG" ]; then echo "Nothing queued for today."; fi
+
+      - uses: actions/setup-python@v5
+        if: steps.q.outputs.tag != ''
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - if: steps.q.outputs.tag != ''
+        run: pip install -r requirements.txt
+
+      - name: Post it
+        if: steps.q.outputs.tag != ''
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          mkdir -p queued
+          gh release download "${{ steps.q.outputs.tag }}" --dir queued
+          python main.py --publish queued
+
+      - name: Remove it from the queue and save series memory
+        if: steps.q.outputs.tag != '' && success()
+        run: |
+          gh release delete "${{ steps.q.outputs.tag }}" --yes --cleanup-tag
+          git config user.name "autoreels-bot"
+          git config user.email "autoreels-bot@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "Posted ${{ steps.q.outputs.tag }}"
+          git push
