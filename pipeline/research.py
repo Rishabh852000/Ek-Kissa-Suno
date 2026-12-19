@@ -40,19 +40,24 @@ def trends_with_news(geo: str, limit: int = 20) -> list[dict]:
                  "source": n.findtext("ht:news_item_source", default="", namespaces=ns),
                  "snippet": n.findtext("ht:news_item_snippet", default="", namespaces=ns)}
                 for n in it.findall("ht:news_item", ns)]
-        out.append({"title": it.findtext("title", default=""), "traffic": it.findtext("ht:approx_traffic", default="", namespaces=ns),
+        out.append({"geo": geo, "title": it.findtext("title", default=""), "traffic": it.findtext("ht:approx_traffic", default="", namespaces=ns),
                     "date": it.findtext("pubDate", default=""), "news": news})
     return out
 
 
 def google_news(query: str, n: int = 15) -> list[str]:
-    """Latest Google News (India) headlines for a query: 'headline - outlet (date)'."""
+    """Latest Google News headlines for a query from the India and US editions: 'headline - outlet (date)'."""
     import xml.etree.ElementTree as ET
-    r = requests.get("https://news.google.com/rss/search", params={"q": query + " when:3d", "hl": "en-IN", "gl": "IN", "ceid": "IN:en"},
-                     headers=UA, timeout=TIMEOUT)
-    r.raise_for_status()
-    return [f"{it.findtext('title', default='')} ({it.findtext('pubDate', default='')[:16]})"
-            for it in list(ET.fromstring(r.content).iter("item"))[:n]]
+    out = []
+    for gl in ("IN", "US"):
+        r = requests.get("https://news.google.com/rss/search", params={"q": query + " when:3d", "hl": f"en-{gl}", "gl": gl, "ceid": f"{gl}:en"},
+                         headers=UA, timeout=TIMEOUT)
+        r.raise_for_status()
+        for it in list(ET.fromstring(r.content).iter("item"))[:n]:
+            line = f"{it.findtext('title', default='')} ({it.findtext('pubDate', default='')[:16]})"
+            if line not in out:
+                out.append(line)
+    return out[:n]
 
 
 def wikipedia_most_viewed() -> list[str]:

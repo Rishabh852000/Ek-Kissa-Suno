@@ -296,22 +296,25 @@ class PickTrend(BaseModel):
 def headlines_brief(cfg: dict) -> str:
     """Free path: Gemini picks one safe trend; the brief is the real headlines about it (outlet + date)."""
     from .research import google_news, trends_with_news
-    try:
-        items = trends_with_news(cfg["research"]["geo"])
-    except Exception as e:
-        log.warning("news brief: Google Trends failed: %s", e)
-        return ""
+    items = []
+    for geo in cfg["research"].get("news_geos", [cfg["research"]["geo"]]):
+        try:
+            items += trends_with_news(geo, limit=12)
+        except Exception as e:
+            log.warning("news brief: Google Trends %s failed: %s", geo, e)
     if not items:
         return ""
-    listing = "\n".join(f"[{i}] {it['title']} ({it['traffic']} searches) - " + " | ".join(f"{n['title']} ({n['source']})" for n in it["news"][:3])
+    listing = "\n".join(f"[{i}] ({it['geo']}) {it['title']} ({it['traffic']} searches) - " + " | ".join(f"{n['title']} ({n['source']})" for n in it["news"][:3])
                          for i, it in enumerate(items))
     pick = ask_structured(
         "You pick news stories for a Hindi animated explainer Short (audience: India, 16-35, family-safe).",
-        f"""Today's Google Trends India with attached headlines:
+        f"""Today's Google Trends (country code in brackets: IN India, US, GB, AU, CA) with attached headlines:
 {listing}
 
 Pick the ONE story that makes the most interesting 60-second animated explainer for Indian viewers and that is a clear, factual
-news event. Prefer science, space, tech, sports achievements, records, nature/weather events, launches, economy, positive viral stories,
+news event. It may come from ANY country: a world story (space, science, tech, a record, a wild event, a famous global name)
+is as good as an Indian one if Indian viewers would find it amazing; skip purely local stories that need foreign context
+(local US sports teams, local politics, TV shows only known abroad). Prefer science, space, tech, sports achievements, records, nature/weather events, launches, economy, positive viral stories,
 public achievements of famous people. SKIP: gossip and 'spotted' celebrity items, TV episode recaps, film reviews, deaths or crimes of
 private people, minors, sexual content, communal/religious conflict, elections/party politics, court cases, war casualties.
 If nothing qualifies, index = -1.""",
@@ -330,6 +333,6 @@ If nothing qualifies, index = -1.""",
         log.warning("news brief: too few headlines for '%s'", it["title"])
         return ""
     log.info("news brief: picked '%s' (%s) - %s", it["title"], pick.search_query, pick.reason[:100])
-    return (f"TOPIC: {it['title']} (Google Trends India, {it['traffic']} searches, {it['date']})\n"
+    return (f"TOPIC: {it['title']} (Google Trends {it['geo']}, {it['traffic']} searches, {it['date']})\n"
             "REPORTED HEADLINES (the ONLY source of facts; each line = one outlet's headline, with date):\n" + "\n".join(lines[:20]) +
             "\nRULE: if headlines disagree or a detail is not in them, leave it out.")

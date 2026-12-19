@@ -35,6 +35,7 @@ llm:
 
 research:
   geo: "IN"                         # Google Trends country
+  news_geos: ["IN", "US", "GB", "AU", "CA"]   # trending series: news can come from any of these countries
   ideas_per_run: 8                  # how many ideas Claude ranks each run
   avoid_repeats_days: 60            # don't reuse a topic made in the last N days
   subreddits: ["todayilearned", "interestingasfuck", "Damnthatsinteresting", "GetMotivated", "india"]
