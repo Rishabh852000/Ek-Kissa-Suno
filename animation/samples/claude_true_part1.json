@@ -1,0 +1,506 @@
+{
+ "series_type": "true_story",
+ "story_title": "25 साल बाद घर",
+ "part": 1,
+ "total_parts": 3,
+ "is_fiction": false,
+ "cast": [
+  {
+   "id": "saroo",
+   "name": "सरू",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "child",
+    "skin": "medium",
+    "hair": "short",
+    "outfit": "red",
+    "pants": "navy",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "guddu",
+   "name": "गुड्डू",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "young",
+    "skin": "medium",
+    "hair": "short",
+    "outfit": "green",
+    "pants": "brown",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "saroo_big",
+   "name": "सरू",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "medium",
+    "hair": "short",
+    "outfit": "blue",
+    "pants": "black",
+    "mustache": false,
+    "beard": true,
+    "glasses": false
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "narration": "एक पाँच साल का बच्चा... ट्रेन में सोया, और 25 साल तक घर नहीं लौटा!",
+   "caption_en": "A 5-year-old fell asleep on a train and couldn't return home for 25 years!",
+   "setting": "city",
+   "time": "night",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "saroo",
+   "characters": [
+    {
+     "id": "saroo",
+     "x": 0.5,
+     "action": "sleep",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sleeping"
+    }
+   ],
+   "props": [
+    {
+     "type": "lamp_post",
+     "x": 0.3
+    }
+   ],
+   "effects": [],
+   "card": "1986",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited"
+  },
+  {
+   "narration": "मध्य प्रदेश के खंडवा में रहता था नन्हा सरू, अपने बड़े भाई गुड्डू के साथ।",
+   "caption_en": "Little Saroo lived in Khandwa, Madhya Pradesh, with his big brother Guddu.",
+   "setting": "village",
+   "time": "day",
+   "weather": "none",
+   "camera": "dolly",
+   "focus": "saroo",
+   "characters": [
+    {
+     "id": "saroo",
+     "x": 0.44,
+     "action": "walk",
+     "to_x": 0.52,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "guddu",
+     "x": 0.58,
+     "action": "walk",
+     "to_x": 0.66,
+     "facing": "right",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "tree",
+     "x": 0.8
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy"
+  },
+  {
+   "narration": "एक रात गुड्डू उसे अपने साथ बुरहानपुर स्टेशन ले गया।",
+   "caption_en": "One night Guddu took him along to Burhanpur station.",
+   "setting": "city",
+   "time": "night",
+   "weather": "none",
+   "camera": "pan",
+   "focus": "guddu",
+   "characters": [
+    {
+     "id": "guddu",
+     "x": 0.46,
+     "action": "talk",
+     "to_x": null,
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "saroo",
+     "x": 0.6,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "lamp_post",
+     "x": 0.25
+    }
+   ],
+   "effects": [],
+   "card": "बुरहानपुर स्टेशन",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "normal"
+  },
+  {
+   "narration": "तू यहीं बैठ... मैं अभी आता हूँ!",
+   "caption_en": "You sit right here... I'll be back soon!",
+   "setting": "city",
+   "time": "night",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "guddu",
+   "characters": [
+    {
+     "id": "guddu",
+     "x": 0.46,
+     "action": "point",
+     "to_x": null,
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "saroo",
+     "x": 0.6,
+     "action": "sit",
+     "to_x": null,
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "guddu",
+    "text": "यहीं बैठना!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "guddu",
+   "mood": "normal"
+  },
+  {
+   "narration": "सरू इंतज़ार करता रहा... और पास खड़ी एक ट्रेन में जाकर सो गया।",
+   "caption_en": "Saroo kept waiting, then fell asleep on a train standing nearby.",
+   "setting": "city",
+   "time": "night",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "saroo",
+   "characters": [
+    {
+     "id": "saroo",
+     "x": 0.5,
+     "action": "sleep",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sleeping"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "saroo",
+    "text": "भैया कब आएँगे?",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "whisper"
+  },
+  {
+   "narration": "आँख खुली... तो ट्रेन चल रही थी, और डिब्बे में कोई नहीं था!",
+   "caption_en": "When he woke up, the train was moving, and the coach was empty!",
+   "setting": "city",
+   "time": "night",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "saroo",
+   "characters": [
+    {
+     "id": "saroo",
+     "x": 0.5,
+     "action": "get_up",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "shake"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "shout"
+  },
+  {
+   "narration": "भैया! भैया, कहाँ हो आप?",
+   "caption_en": "Brother! Brother, where are you?",
+   "setting": "city",
+   "time": "night",
+   "weather": "none",
+   "camera": "close",
+   "focus": "saroo",
+   "characters": [
+    {
+     "id": "saroo",
+     "x": 0.5,
+     "action": "cry",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "scared"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "heartbeat"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "saroo",
+   "mood": "shout"
+  },
+  {
+   "narration": "ट्रेन रुकी कोलकाता में... घर से क़रीब डेढ़ हज़ार किलोमीटर दूर।",
+   "caption_en": "The train stopped in Kolkata, about 1,500 km from home.",
+   "setting": "city",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "saroo",
+   "characters": [
+    {
+     "id": "saroo",
+     "x": 0.5,
+     "action": "walk",
+     "to_x": 0.58,
+     "facing": "right",
+     "expression": "scared"
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "x": 0.75
+    },
+    {
+     "type": "lamp_post",
+     "x": 0.3
+    }
+   ],
+   "effects": [],
+   "card": "कोलकाता",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "उसे न शहर का नाम पता था, न अपना पूरा पता।",
+   "caption_en": "He knew neither his town's name nor his full address.",
+   "setting": "city",
+   "time": "day",
+   "weather": "none",
+   "camera": "follow",
+   "focus": "saroo",
+   "characters": [
+    {
+     "id": "saroo",
+     "x": 0.45,
+     "action": "walk",
+     "to_x": 0.6,
+     "facing": "right",
+     "expression": "sad"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "saroo",
+    "text": "मेरा घर कहाँ है?",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad"
+  },
+  {
+   "narration": "कई हफ़्ते वो स्टेशन और सड़कों पर अकेला भटकता रहा।",
+   "caption_en": "For weeks he wandered the station and streets alone.",
+   "setting": "city",
+   "time": "night",
+   "weather": "rain",
+   "camera": "dolly",
+   "focus": "saroo",
+   "characters": [
+    {
+     "id": "saroo",
+     "x": 0.5,
+     "action": "sit",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "lamp_post",
+     "x": 0.62
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad"
+  },
+  {
+   "narration": "फिर एक अनाथालय पहुँचा... और ऑस्ट्रेलिया के एक परिवार ने उसे गोद ले लिया।",
+   "caption_en": "Then he reached an orphanage, and an Australian family adopted him.",
+   "setting": "office",
+   "time": "day",
+   "weather": "none",
+   "camera": "zoom_out",
+   "focus": "saroo",
+   "characters": [
+    {
+     "id": "saroo",
+     "x": 0.5,
+     "action": "stand",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": "1987, तस्मानिया",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder"
+  },
+  {
+   "narration": "पर पच्चीस साल तक... एक सवाल उसे सोने नहीं देता था।",
+   "caption_en": "But for 25 years, one question wouldn't let him sleep.",
+   "setting": "room",
+   "time": "night",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "saroo_big",
+   "characters": [
+    {
+     "id": "saroo_big",
+     "x": 0.5,
+     "action": "sit",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "candle",
+     "x": 0.7
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "saroo_big",
+    "text": "क्या माँ ज़िंदा है?",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "फिर एक रात... उसने कंप्यूटर पर गूगल अर्थ खोला।",
+   "caption_en": "Then one night, he opened Google Earth on his computer.",
+   "setting": "office",
+   "time": "night",
+   "weather": "none",
+   "camera": "crane_up",
+   "focus": "saroo_big",
+   "characters": [
+    {
+     "id": "saroo_big",
+     "x": 0.5,
+     "action": "point",
+     "to_x": null,
+     "facing": "right",
+     "expression": "determined"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  }
+ ],
+ "youtube_title": "ट्रेन में सोया बच्चा, 25 साल बाद ढूँढा घर 😱 | Part 1",
+ "description": "सरू ब्रियरली की सच्ची कहानी: 1986 में खंडवा का 5 साल का बच्चा ट्रेन में सोया और कोलकाता पहुँच गया। कुछ भाव/विचार नाटकीय रूप से दिखाए गए हैं।\nस्रोत: Saroo Brierley, 'A Long Way Home' (2013); BBC News (2012)\nPart 2 परसों शाम 7 बजे।",
+ "tags": [
+  "saroobrierley",
+  "truestory",
+  "sachchikahani",
+  "khandwa",
+  "lion",
+  "hindikahani",
+  "googleearth",
+  "realstory"
+ ],
+ "hashtags": [
+  "#shorts",
+  "#reels",
+  "#hindi",
+  "#hindikahani",
+  "#saroobrierley",
+  "#truestory",
+  "#khandwa"
+ ],
+ "instagram_caption": "5 साल का बच्चा ट्रेन में सोया... और 25 साल तक घर नहीं लौट पाया 😱\nन शहर का नाम पता था, न पता। फिर एक दिन उसने गूगल अर्थ खोला।\nआप उसकी जगह होते तो घर कैसे ढूँढते? 👇\nPart 2 परसों शाम 7 बजे",
+ "cover_scene": 5,
+ "cover_text": "ट्रेन चल पड़ी!",
+ "story_so_far": "1986: 5-year-old Saroo from Khandwa (MP) goes to Burhanpur station with brother Guddu, who tells him to wait. Saroo falls asleep on a stationary train, wakes on a moving empty train, ends up in Kolkata ~1,500 km away, not knowing his town's name. Wanders streets for weeks, reaches an orphanage, adopted in 1987 by the Brierley family in Tasmania, Australia. For 25 years he wonders if his mother is alive; one night he opens Google Earth.",
+ "next_part_plan": "Part 2: years of searching Google Earth from memory (a water tower, a station near a river, how far a train goes in ~14 hours); the breakthrough when he spots Burhanpur and traces the line to Khandwa; cliffhanger: he books a flight to India. Part 3 (2012): walks his old lanes, finds his mother; the heartbreaking reveal that Guddu died the same night he was lost; the film Lion (2016).",
+ "sources": [
+  "Saroo Brierley, A Long Way Home (2013)",
+  "BBC News, 2012: Indian man finds family after 25 years using Google Earth",
+  "Lion (2016) film"
+ ]
+}

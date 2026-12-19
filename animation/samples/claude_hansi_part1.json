@@ -1,0 +1,526 @@
+{
+ "series_type": "magic",
+ "story_title": "हँसी का चोर",
+ "part": 1,
+ "total_parts": 5,
+ "is_fiction": true,
+ "cast": [
+  {
+   "id": "gudiya",
+   "name": "गुड़िया",
+   "kind": "person",
+   "look": {
+    "gender": "female",
+    "age": "child",
+    "skin": "medium",
+    "hair": "long",
+    "outfit": "orange",
+    "pants": "purple",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "dadaji",
+   "name": "दादाजी",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "old",
+    "skin": "medium",
+    "hair": "bald",
+    "outfit": "white",
+    "pants": "brown",
+    "mustache": true,
+    "beard": false,
+    "glasses": true
+   }
+  },
+  {
+   "id": "jinn",
+   "name": "नीलू",
+   "kind": "genie",
+   "look": {
+    "gender": "male",
+    "age": "young",
+    "skin": "light",
+    "hair": "turban",
+    "outfit": "blue",
+    "pants": "blue",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "narration": "इस गाँव में हर रात... किसी एक की हँसी चोरी हो जाती थी!",
+   "caption_en": "Every night, someone in this village had their laughter stolen!",
+   "setting": "village",
+   "time": "night",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "gudiya",
+   "characters": [
+    {
+     "id": "gudiya",
+     "x": 0.5,
+     "action": "shock",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "shocked"
+    }
+   ],
+   "props": [
+    {
+     "type": "lamp_post",
+     "x": 0.3
+    }
+   ],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "और सुबह... वो इंसान कभी मुस्कुरा ही नहीं पाता था।",
+   "caption_en": "And by morning, that person could never smile again.",
+   "setting": "village",
+   "time": "day",
+   "weather": "none",
+   "camera": "dolly",
+   "focus": "dadaji",
+   "characters": [
+    {
+     "id": "dadaji",
+     "x": 0.5,
+     "action": "walk",
+     "to_x": 0.58,
+     "facing": "right",
+     "expression": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "tree",
+     "x": 0.8
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad"
+  },
+  {
+   "narration": "गुड़िया के दादाजी... पूरे गाँव के सबसे हँसमुख इंसान थे।",
+   "caption_en": "Gudiya's grandfather was the most cheerful man in the whole village.",
+   "setting": "room",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "dadaji",
+   "characters": [
+    {
+     "id": "dadaji",
+     "x": 0.46,
+     "action": "talk",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "gudiya",
+     "x": 0.6,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy"
+  },
+  {
+   "narration": "पर आज सुबह... दादाजी की हँसी भी ग़ायब थी।",
+   "caption_en": "But this morning, even Grandpa's laughter was gone.",
+   "setting": "room",
+   "time": "day",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "dadaji",
+   "characters": [
+    {
+     "id": "dadaji",
+     "x": 0.46,
+     "action": "sit",
+     "to_x": null,
+     "facing": "right",
+     "expression": "sad"
+    },
+    {
+     "id": "gudiya",
+     "x": 0.6,
+     "action": "shock",
+     "to_x": null,
+     "facing": "left",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "gudiya",
+    "text": "दादाजी को क्या हुआ?",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad"
+  },
+  {
+   "narration": "बिटिया... अब तो मुझे हँसना भी याद नहीं।",
+   "caption_en": "Child, I don't even remember how to laugh anymore.",
+   "setting": "room",
+   "time": "day",
+   "weather": "none",
+   "camera": "close",
+   "focus": "dadaji",
+   "characters": [
+    {
+     "id": "dadaji",
+     "x": 0.5,
+     "action": "sit",
+     "to_x": null,
+     "facing": "right",
+     "expression": "sad"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "dadaji",
+   "mood": "sad"
+  },
+  {
+   "narration": "उस रात गुड़िया ने आँखें बंद कीं... पर सोई नहीं।",
+   "caption_en": "That night Gudiya closed her eyes, but didn't sleep.",
+   "setting": "room",
+   "time": "night",
+   "weather": "none",
+   "camera": "zoom_out",
+   "focus": "gudiya",
+   "characters": [
+    {
+     "id": "gudiya",
+     "x": 0.5,
+     "action": "lie",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "determined"
+    }
+   ],
+   "props": [
+    {
+     "type": "candle",
+     "x": 0.72
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "gudiya",
+    "text": "आज मैं जागूँगी!",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "whisper"
+  },
+  {
+   "narration": "ठीक बारह बजे... गली में एक नीली रोशनी तैरती हुई आई।",
+   "caption_en": "Exactly at midnight, a blue light came floating down the lane.",
+   "setting": "village",
+   "time": "night",
+   "weather": "none",
+   "camera": "pan",
+   "focus": "jinn",
+   "characters": [
+    {
+     "id": "gudiya",
+     "x": 0.4,
+     "action": "scared",
+     "to_x": null,
+     "facing": "right",
+     "expression": "scared"
+    },
+    {
+     "id": "jinn",
+     "x": 0.58,
+     "action": "appear",
+     "to_x": null,
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "lamp_post",
+     "x": 0.25
+    }
+   ],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "एक नन्हा, नीला जिन्न... हाथ में चमकती काँच की शीशी लिए!",
+   "caption_en": "A tiny blue genie, holding a glowing glass bottle!",
+   "setting": "village",
+   "time": "night",
+   "weather": "none",
+   "camera": "orbit",
+   "focus": "jinn",
+   "characters": [
+    {
+     "id": "gudiya",
+     "x": 0.42,
+     "action": "scared",
+     "to_x": null,
+     "facing": "right",
+     "expression": "shocked"
+    },
+    {
+     "id": "jinn",
+     "x": 0.57,
+     "action": "float",
+     "to_x": null,
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder"
+  },
+  {
+   "narration": "उसने खिड़की पर फूँक मारी... और पड़ोसी की हँसी शीशी में क़ैद!",
+   "caption_en": "He blew at a window, and the neighbour's laugh was trapped in the bottle!",
+   "setting": "village",
+   "time": "night",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "jinn",
+   "characters": [
+    {
+     "id": "jinn",
+     "x": 0.5,
+     "action": "cast_spell",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "magic_burst",
+    "shake"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited"
+  },
+  {
+   "narration": "ऐ चोर! मेरे दादाजी की हँसी लौटाओ!",
+   "caption_en": "Hey thief! Give back my grandpa's laughter!",
+   "setting": "village",
+   "time": "night",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "gudiya",
+   "characters": [
+    {
+     "id": "gudiya",
+     "x": 0.42,
+     "action": "point",
+     "to_x": null,
+     "facing": "right",
+     "expression": "angry"
+    },
+    {
+     "id": "jinn",
+     "x": 0.58,
+     "action": "float",
+     "to_x": null,
+     "facing": "left",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "gudiya",
+    "text": "ऐ चोर!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "gudiya",
+   "mood": "shout"
+  },
+  {
+   "narration": "तुम... तुम मुझे देख सकती हो? ये तो नामुमकिन है!",
+   "caption_en": "You... you can see me? That's impossible!",
+   "setting": "village",
+   "time": "night",
+   "weather": "none",
+   "camera": "close",
+   "focus": "jinn",
+   "characters": [
+    {
+     "id": "jinn",
+     "x": 0.5,
+     "action": "float",
+     "to_x": null,
+     "facing": "left",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "jinn",
+    "text": "अब क्या होगा?",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "jinn",
+   "mood": "suspense"
+  },
+  {
+   "narration": "जिन्न भागा... और गुड़िया उसके पीछे जादुई जंगल में!",
+   "caption_en": "The genie fled, and Gudiya chased him into the magic forest!",
+   "setting": "magic_forest",
+   "time": "night",
+   "weather": "none",
+   "camera": "follow",
+   "focus": "gudiya",
+   "characters": [
+    {
+     "id": "gudiya",
+     "x": 0.38,
+     "action": "run",
+     "to_x": 0.55,
+     "facing": "right",
+     "expression": "determined"
+    },
+    {
+     "id": "jinn",
+     "x": 0.56,
+     "action": "float",
+     "to_x": 0.7,
+     "facing": "right",
+     "expression": "scared"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited"
+  },
+  {
+   "narration": "और जंगल के उस पार... हज़ारों शीशियों में बंद हँसियाँ चमक रही थीं!",
+   "caption_en": "And beyond the forest, thousands of bottled laughs were glowing!",
+   "setting": "palace",
+   "time": "night",
+   "weather": "none",
+   "camera": "crane_up",
+   "focus": "gudiya",
+   "characters": [
+    {
+     "id": "gudiya",
+     "x": 0.45,
+     "action": "shock",
+     "to_x": null,
+     "facing": "right",
+     "expression": "shocked"
+    }
+   ],
+   "props": [
+    {
+     "type": "treasure",
+     "x": 0.62
+    }
+   ],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder"
+  }
+ ],
+ "youtube_title": "रात 12 बजे चोरी होती थी लोगों की हँसी 😱 | Part 1",
+ "description": "एक गाँव, जहाँ हर रात किसी की हँसी चोरी हो जाती है... और एक नन्ही गुड़िया जो चोर को पकड़ने निकली। (यह एक काल्पनिक कहानी है।)\nPart 2 परसों शाम 7 बजे।",
+ "tags": [
+  "jaaduikahani",
+  "hindikahani",
+  "fairytale",
+  "pariyonkikahani",
+  "magicstory",
+  "hindistory",
+  "kahani",
+  "animation"
+ ],
+ "hashtags": [
+  "#shorts",
+  "#reels",
+  "#hindi",
+  "#hindikahani",
+  "#jaaduikahani",
+  "#fairytale",
+  "#hasikachor"
+ ],
+ "instagram_caption": "इस गाँव में हर रात किसी की हँसी चोरी हो जाती थी... 😱\nफिर एक रात नन्ही गुड़िया ने चोर को देख लिया: एक नीला जिन्न, हाथ में चमकती शीशी!\nवो हँसियाँ क्यों चुरा रहा है? अपना अंदाज़ा कमेंट में लिखो 👇\nPart 2 परसों शाम 7 बजे",
+ "cover_scene": 8,
+ "cover_text": "हँसी चोरी हो गई!",
+ "story_so_far": "In a village, every night someone's laughter is stolen; they can never smile again. Gudiya's cheerful grandfather loses his laugh. She stays awake, sees a tiny blue genie (Neelu) bottling a neighbour's laugh at midnight, confronts him; shocked that she can see him, he flees into the magic forest; she follows and finds thousands of glowing bottled laughs beyond it.",
+ "next_part_plan": "Part 2: Gudiya sneaks among the bottles, finds Grandpa's laugh but it will not open; Neelu catches her; reveal: only children who have never lied can see him; cliffhanger: a giant shadow (Neelu's master) approaches. Big question across the series: why is Neelu stealing laughter? (Payoff in part 5: his little sister was cursed into stone and only a million laughs can wake her; Gudiya finds a kinder way - the village laughs together for her.)",
+ "sources": []
+}

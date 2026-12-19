@@ -65,6 +65,7 @@ class Prop(BaseModel):
 class Bubble(BaseModel):
     by: str = Field(description="cast id of the speaker")
     text: str = Field(description="max 4 words, Devanagari")
+    kind: Literal["say", "think"] = Field("say", description="say = speech bubble; think = thought cloud showing what the character secretly thinks or fears")
 
 
 class SceneSpec(BaseModel):
@@ -103,6 +104,7 @@ class Episode(BaseModel):
     cover_scene: int = Field(description="0-based index of the most dramatic, visually striking scene: used as the cover image")
     cover_text: str = Field(description="2-4 word Devanagari cover hook, huge text on the thumbnail, e.g. 'वो ज़िंदा था!'")
     research_brief: SkipJsonSchema[str] = ""   # filled by code (trending), not by the model
+    plan: SkipJsonSchema[dict] = {}            # filled by code: the whole-series plan made before part 1
     story_so_far: str = Field(description="English summary of everything that happened up to the end of THIS part (for writing the next part)")
     next_part_plan: str = Field(description="English: what happens in the next part (empty if final part)")
     sources: list[str] = Field(description="true_story/trending: where the facts are documented; horror: empty")
@@ -125,6 +127,39 @@ def todays_type(cfg: dict, state: dict) -> SeriesType:
     return rot[state["episode_count"] % len(rot)]
 
 
+class PartBeat(BaseModel):
+    part: int
+    what_happens: str = Field(description="2-3 sentences: the events of this part")
+    reveal: str = Field(description="the surprising new thing the viewer learns or sees in this part")
+    cliffhanger: str = Field(description="the last moment of this part: an open question that forces people to watch the next part (final part: the payoff)")
+
+
+class StoryPlan(BaseModel):
+    candidates: list[str] = Field(description="5 different one-line premises you considered, each with its twist")
+    chosen_reason: str = Field(description="why the chosen one is the most binge-worthy for Indian viewers aged 16-35")
+    story_title: str = Field(description="short story name, Devanagari, max 18 characters")
+    logline: str = Field(description="one line: who wants what, what stands in the way, and what is at stake")
+    big_question: str = Field(description="the ONE mystery the whole series keeps open until the last part, e.g. 'जादूगर असल में कौन है?'")
+    hero_want_fear: str = Field(description="the hero's burning want and deepest fear (what we root for)")
+    villain_or_obstacle: str
+    presentation: str = Field(description="the unique storytelling device used in every part, e.g. a countdown card, the hero's thoughts in thought clouds, "
+                              "'what would you do?' pauses, a recurring catchphrase, a narrator who addresses the viewer")
+    catchphrase: str = Field(description="a short recurring line or signature sound/line viewers will remember, Devanagari")
+    total_parts: int
+    beats: list[PartBeat]
+
+
+class Review(BaseModel):
+    hook: int = Field(description="1-10: does scene 1 stop the scroll in 2 seconds?")
+    emotion: int = Field(description="1-10: do we feel for the hero (fear, hope, love, injustice)?")
+    clarity: int = Field(description="1-10: can a first-time viewer follow it without confusion?")
+    surprise: int = Field(description="1-10: is there a real reveal or twist, not just events?")
+    cliffhanger: int = Field(description="1-10: will people NEED the next part / feel satisfied if final?")
+    language: int = Field(description="1-10: natural, correct, warm spoken Hindi, no made-up words, no slang like 'अबे'")
+    visuals: int = Field(description="1-10: does every scene SHOW the line (actions, expressions, thought/speech bubbles, camera variety)?")
+    fixes: list[str] = Field(description="concrete changes that would raise every score below 9; empty if none")
+
+
 def record_episode(state: dict, ep: Episode, links: dict) -> None:
     state["episode_count"] += 1
     if ep.part >= ep.total_parts:
@@ -134,7 +169,7 @@ def record_episode(state: dict, ep: Episode, links: dict) -> None:
         state["active"][ep.series_type] = {
             "story_title": ep.story_title, "part": ep.part, "total_parts": ep.total_parts, "is_fiction": ep.is_fiction,
             "cast": [c.model_dump() for c in ep.cast], "story_so_far": ep.story_so_far, "next_part_plan": ep.next_part_plan,
-            "sources": ep.sources, "research_brief": ep.research_brief, "updated": datetime.now(timezone.utc).isoformat(),
+            "sources": ep.sources, "research_brief": ep.research_brief, "plan": ep.plan, "updated": datetime.now(timezone.utc).isoformat(),
         }
     state.setdefault("log", []).append({"date": datetime.now(timezone.utc).isoformat(), "type": ep.series_type,
                                          "title": ep.story_title, "part": ep.part, "links": links})
@@ -169,7 +204,10 @@ KIT = """ANIMATION KIT (you can only use these building blocks):
 - bubble: tiny speech bubble (max 4 words). card: big time-jump card ("अगली सुबह...", "1996"). headline: news banner (trending only)."""
 
 RULES = {
-    "true_story": """TRUE STORY series: a real, well-documented story (history, survival, crime solved, science, sport, India or world).
+    "true_story": """TRUE STORY series: a real, well-documented story from ANYWHERE IN THE WORLD and ANY ERA: ancient, medieval, 1900s or
+last year (e.g. the Titanic, Apollo 13, the Chilean miners, a famous heist, a lost explorer, an Indian legend of courage).
+Vary country and era: India at most every third story; never two stories in a row from the same country or century.
+Kinds: survival, mystery, heist, crime solved, disaster, rescue, unbelievable coincidence, science/space, sport, history.
 Every fact must be documented (list sources). You may simplify, but never invent names, numbers, quotes or events.
 Pick stories with drama and a twist. YOU decide total_parts (1 to 5) from how much real story there is: a short incident = 1-2 parts, a big saga with many turns = 4-5. Never pad with filler to stretch it. Not about private individuals or minors; no graphic violence.""",
     "magic": """MAGIC series: a brand-new ORIGINAL Indian-flavoured magical story (जादुई कहानी) every time: wishes, a magic lamp
@@ -207,7 +245,23 @@ Reuse EXACTLY this cast (same ids, names and looks), adding new members only if 
 {json.dumps(active['cast'], ensure_ascii=False)}
 Scene 1 is a 1-line fast recap starting with "पिछले भाग में..."; then continue the story."""
     else:
-        task = f"""Start a NEW story (part 1). {"total_parts MUST be 5." if series_type == "magic" else "Choose total_parts."} Do not repeat these earlier stories: {done or 'none'}."""
+        task = f"""Start a NEW story (part 1). Do not repeat these earlier stories: {done or 'none'}."""
+    plan = (active or {}).get("plan") or {}
+    if not plan and series_type in ("magic", "true_story", "horror"):
+        plan = plan_story(cfg, series_type, done, ch_name=ch['name'])
+    if plan:
+        part_no = (active['part'] + 1) if active else 1
+        beat = next((b for b in plan["beats"] if b["part"] == part_no), None)
+        task += f"""
+
+SERIES PLAN (follow it):
+title: {plan['story_title']} | total parts: {plan['total_parts']}
+logline: {plan['logline']}
+big question (keep open until the last part): {plan['big_question']}
+hero want/fear: {plan['hero_want_fear']} | obstacle: {plan['villain_or_obstacle']}
+presentation device (use it): {plan['presentation']} | catchphrase: {plan['catchphrase']}
+THIS PART ({part_no}): {json.dumps(beat, ensure_ascii=False) if beat else 'continue the arc'}
+Use story_title exactly "{plan['story_title']}" and total_parts = {plan['total_parts']}."""
     brief = ""
     if series_type == "trending":
         brief = (active or {}).get("research_brief", "") or news_brief(cfg, signals_text)
@@ -230,6 +284,15 @@ setting often, use actions and expressions, a bubble now and then, effects for t
 VISUAL VARIETY: use at least 3 different settings (and change time of day) across the episode; never more than 4 scenes in a row
 in the same setting. Characters who share a scene stand close together (x values within 0.35 of each other) so they stay big on screen.
 {final_rule}
+
+BINGE-WORTHY CRAFT (the reason people follow us):
+- Every part has: a hook, a hero we feel for, one REVEAL (something new and surprising), rising stakes, and the cliffhanger from the plan.
+- Show the hero's mind: use bubble kind="think" at least twice per part for what a character secretly thinks, fears or plans
+  (e.g. think: "अगर पकड़ी गई तो?"). Use kind="say" for spoken lines. Thoughts are what make viewers feel inside the story.
+- Keep the series' big question alive; tease it, never answer it before the final part.
+- Use the plan's presentation device and catchphrase in every part, so the series has a signature style.
+- Contrast and surprise: calm before shock, a joke before danger, a small kindness before a big betrayal. No flat sequence of events.
+- Specific beats nobody expects beat generic ones: not "a magic thing happened" but "the shadow moved, but the girl didn't".
 
 STORYTELLER VOICE (very important): this is NOT a news bulletin. Narrate like a gripping desi storyteller talking to a friend,
 full of feeling and rhythm:
@@ -275,12 +338,16 @@ Set series_type="{series_type}", part={(active['part'] + 1) if active else 1}.""
         shorter = ask_structured(system, fix, Episode, model=cfg["llm"]["model"], max_tokens=16000)
         if sum(len(s.narration.split()) for s in shorter.scenes) < words:
             ep = shorter
+    ep = review_and_improve(cfg, system, prompt, ep)
     ep.research_brief = brief
+    ep.plan = plan
+    if plan:
+        ep.story_title = plan["story_title"]
     if active:                                   # keep the plan made in part 1
         ep.part, ep.total_parts = active["part"] + 1, active["total_parts"]
     else:
         ep.part = 1
-        ep.total_parts = 5 if series_type == "magic" else max(1, min(5, ep.total_parts))
+        ep.total_parts = 5 if series_type == "magic" else max(1, min(5, plan.get("total_parts") or ep.total_parts))
     log.info("episode: [%s] %s - part %d/%d, %d scenes", ep.series_type, ep.story_title, ep.part, ep.total_parts, len(ep.scenes))
     return ep
 
@@ -363,3 +430,51 @@ If nothing qualifies, index = -1.""",
     return (f"TOPIC: {it['title']} (Google Trends {it['geo']}, {it['traffic']} searches, {it['date']})\n"
             "REPORTED HEADLINES (the ONLY source of facts; each line = one outlet's headline, with date):\n" + "\n".join(lines[:20]) +
             "\nRULE: if headlines disagree or a detail is not in them, leave it out.")
+
+
+def plan_story(cfg: dict, series_type: SeriesType, done: list, ch_name: str = "") -> dict:
+    """Before part 1: brainstorm 5 premises, pick the most binge-worthy, and plan every part with a reveal and a cliffhanger."""
+    parts = "exactly 5 parts" if series_type == "magic" else "1-5 parts: as many as the real story truly needs, never padded"
+    prompt = f"""{RULES[series_type]}
+
+You are planning a NEW multi-part animated Short series for a Hindi channel ({ch_name}); each part is ~60 seconds, posted every 2 days.
+Earlier stories (do not repeat): {done or 'none'}.
+
+1. Brainstorm 5 very different premises (candidates). Each must have a fresh hook and a twist nobody sees coming.
+2. Choose the ONE that people would binge and follow the channel for, and explain why.
+3. Plan it in {parts}: for every part, what happens, one surprising reveal, and a cliffhanger that makes the next part a must-watch.
+   The last part pays off the big question with an emotional, satisfying twist.
+4. Pick a unique presentation device and a catchphrase that give the series a signature style.
+For true stories: every beat must be documented fact; the presentation can be creative (countdown cards, the person's thoughts as
+clearly dramatised thought clouds, 'what would you do?' moments), but never invent facts."""
+    p = ask_structured("You are an award-winning story editor for viral short-form series.", prompt, StoryPlan,
+                       model=cfg["llm"]["model"], max_tokens=8000)
+    if series_type == "magic":
+        p.total_parts = 5
+    p.total_parts = max(1, min(5, p.total_parts))
+    log.info("story plan: %s (%d parts) - %s", p.story_title, p.total_parts, p.logline[:120])
+    return p.model_dump(exclude={"candidates", "chosen_reason"})
+
+
+def review_and_improve(cfg: dict, system: str, prompt: str, ep: Episode) -> Episode:
+    """A strict editor scores the episode; if anything is weak, one rewrite with the editor's notes."""
+    try:
+        r = ask_structured("You are a strict editor of viral Hindi animated Shorts. Be honest and specific.",
+                           f"Score this episode. Brief it was written to:\n{prompt[:6000]}\n\nEPISODE:\n{ep.model_dump_json()}",
+                           Review, model=cfg["llm"]["model"], max_tokens=4000)
+    except Exception as e:
+        log.warning("review skipped: %s", e)
+        return ep
+    scores = {k: getattr(r, k) for k in ("hook", "emotion", "clarity", "surprise", "cliffhanger", "language", "visuals")}
+    log.info("review: %s", scores)
+    if min(scores.values()) >= 8 or not r.fixes:
+        return ep
+    words = sum(len(s.narration.split()) for s in ep.scenes)
+    try:
+        better = ask_structured(system, prompt + "\n\nYOUR DRAFT:\n" + ep.model_dump_json() +
+                                "\n\nEDITOR NOTES (apply all, keep the same length, about " + str(words) + " words):\n- " + "\n- ".join(r.fixes),
+                                Episode, model=cfg["llm"]["model"], max_tokens=16000)
+        return better
+    except Exception as e:
+        log.warning("rewrite after review failed, keeping draft: %s", e)
+        return ep

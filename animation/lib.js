@@ -130,6 +130,20 @@ function tent(x, y, c1, c2) {
     <line x1="0" y1="-120" x2="0" y2="-152" stroke="${INK}" stroke-width="4"/><path d="M0 -152 L32 -144 L0 -136 Z" fill="#e63946" stroke="${INK}" stroke-width="2.5"/></g>`;
 }
 
+// thought cloud: what a character is thinking (मन की बात). Puffy cloud, trailing dots toward the head, soft lilac, gently floating.
+function thought(x, y, text, scale, w = 290, headDx = -40, t = 0) {
+  const h = 120, n = Math.max(5, Math.round(w / 70)), fy = Math.sin(t * 2.2) * 6;
+  let puffs = '';
+  for (let i = 0; i < n; i++) { const px = -w / 2 + (w / (n - 1)) * i;
+    puffs += `<circle cx="${px}" cy="${-h / 2 + 8}" r="${44 + (i % 2) * 10}"/><circle cx="${px}" cy="${h / 2 - 8}" r="${40 + ((i + 1) % 2) * 10}"/>`; }
+  const ends = `<circle cx="${-w / 2 - 20}" cy="0" r="52"/><circle cx="${w / 2 + 20}" cy="0" r="52"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}"/>`;
+  const dots = [0.45, 0.7, 0.9].map((f, i) => `<circle cx="${headDx * f}" cy="${h / 2 + 40 + f * 110}" r="${20 - i * 6}" fill="#f4efff" stroke="${INK}" stroke-width="4"/>`).join('');
+  return `<g transform="translate(${x} ${y + fy}) scale(${scale})">${dots}
+    <g fill="${INK}" transform="scale(1.04)">${puffs}${ends}</g><g fill="#f4efff">${puffs}${ends}</g>
+    <text x="0" y="14" font-size="44" text-anchor="middle" fill="#5a2ea6" font-style="italic">${text}</text>
+    <text x="${w / 2 + 6}" y="${-h / 2 + 4}" font-size="34" text-anchor="middle">💭</text></g>`;
+}
+
 function bubble(x, y, text, scale, w = 290) {
   return `<g transform="translate(${x} ${y}) scale(${scale})">
     <path d="M${-w / 2} -55 h${w} a22 22 0 0 1 22 22 v58 a22 22 0 0 1 -22 22 h-${w / 2 + 30} l-34 38 l4 -38 h-${w / 2 - 30} a22 22 0 0 1 -22 -22 v-58 a22 22 0 0 1 22 -22z" fill="#fff" stroke="${INK}" stroke-width="5"/>

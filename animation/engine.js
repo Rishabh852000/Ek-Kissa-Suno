@@ -644,9 +644,12 @@ function render(t) {
   if (spec.bubble && spec.bubble.text) {
     const who = actors.find(a => a.id === spec.bubble.by) || focus;
     if (who) { const bk = back(seg(sc.p, 0.12, 0.3)); const bw = Math.max(200, [...spec.bubble.text].length * 24);
-      const bs = clamp(1.5 / z + .3, .55, 1.1), half = (bw / 2 + 34) * bs, pad = 24 / z;
+      const think = spec.bubble.kind === 'think';
+      const bs = clamp(1.5 / z + .3, .55, 1.1) * (think ? .72 : 1), half = (bw / 2 + (think ? 80 : 34)) * bs, pad = 24 / z;
       const bx = clamp(who.x + 40, cx - 540 / z + half + pad, cx + 540 / z - half - pad);   // never cut at the screen edge
-      g += bubble(bx, GROUND - (who.ghost ? 430 : 330), spec.bubble.text, bk * bs, bw); }
+      g += think
+        ? thought(bx, GROUND - (who.ghost ? 440 : 345), spec.bubble.text, bk * bs, bw, (who.x - bx) / Math.max(bs, .3), t)
+        : bubble(bx, GROUND - (who.ghost ? 430 : 330), spec.bubble.text, bk * bs, bw); }
   }
   g += `</g>`;
   g += foreground(spec.setting, cx, z, t) + `</g>`;
