@@ -88,7 +88,7 @@ class Episode(BaseModel):
     series_type: SeriesType
     story_title: str = Field(description="short story name shown on screen, Devanagari, max 18 characters")
     part: int
-    total_parts: int = Field(description="planned number of parts: 2 or 3 for stories (one story must finish in 2-3 parts), 1-2 for trending")
+    total_parts: int = Field(description="planned number of parts: magic = exactly 5; true_story = 1-5, as many as the real story needs; trending 1-2")
     is_fiction: bool
     cast: list[CastMember]
     scenes: list[SceneSpec]
@@ -166,12 +166,12 @@ KIT = """ANIMATION KIT (you can only use these building blocks):
 RULES = {
     "true_story": """TRUE STORY series: a real, well-documented story (history, survival, crime solved, science, sport, India or world).
 Every fact must be documented (list sources). You may simplify, but never invent names, numbers, quotes or events.
-Pick stories with drama and a twist that can be told completely in 2-3 parts. Not about private individuals or minors; no graphic violence.""",
+Pick stories with drama and a twist. YOU decide total_parts (1 to 5) from how much real story there is: a short incident = 1-2 parts, a big saga with many turns = 4-5. Never pad with filler to stretch it. Not about private individuals or minors; no graphic violence.""",
     "magic": """MAGIC series: a brand-new ORIGINAL Indian-flavoured magical story (जादुई कहानी) every time: wishes, a magic lamp
 or genie, enchanted forests, kings and clever village kids, talking animals, enchanted princes, a lesson in kindness or cleverness.
 Invent fresh characters and a fresh plot each time (never retell Aladdin, Alibaba, Panchatantra, Disney or any existing story;
 no "genie in a lamp grants three wishes" set-up - if a genie appears, give it a new origin and a new twist).
-The whole story finishes in 2 or 3 parts, with a twist and a satisfying, feel-good ending. Family-friendly, wonder and humour.
+Every magic story is EXACTLY 5 parts (total_parts = 5), about one minute each. Plan a 5-act arc: 1 the magic begins, 2 the quest/adventure, 3 the problem/villain, 4 the darkest moment, 5 the clever solution and happy ending. Each part ends on a cliffhanger except part 5, which ends the story with a twist and a satisfying, feel-good ending. Family-friendly, wonder and humour.
 TONE: a FAIRY TALE (परी कथा), bright and enchanting like a bedtime story: fairies (परियाँ), kind spirits, magic gardens,
 flying carpets, wise animals, golden birds, moonlit palaces. NO black magic: no tantrik, witchcraft rituals, काला जादू, voodoo,
 human sacrifice, evil curses on families, possession or scary ghosts. Villains may be greedy or tricky, never gruesome.
@@ -202,7 +202,7 @@ Reuse EXACTLY this cast (same ids, names and looks), adding new members only if 
 {json.dumps(active['cast'], ensure_ascii=False)}
 Scene 1 is a 1-line fast recap starting with "पिछले भाग में..."; then continue the story."""
     else:
-        task = f"""Start a NEW story (part 1). Choose total_parts. Do not repeat these earlier stories: {done or 'none'}."""
+        task = f"""Start a NEW story (part 1). {"total_parts MUST be 5." if series_type == "magic" else "Choose total_parts."} Do not repeat these earlier stories: {done or 'none'}."""
     brief = ""
     if series_type == "trending":
         brief = (active or {}).get("research_brief", "") or news_brief(cfg, signals_text)
@@ -258,6 +258,11 @@ Set series_type="{series_type}", part={(active['part'] + 1) if active else 1}.""
         if sum(len(s.narration.split()) for s in shorter.scenes) < words:
             ep = shorter
     ep.research_brief = brief
+    if active:                                   # keep the plan made in part 1
+        ep.part, ep.total_parts = active["part"] + 1, active["total_parts"]
+    else:
+        ep.part = 1
+        ep.total_parts = 5 if series_type == "magic" else max(1, min(5, ep.total_parts))
     log.info("episode: [%s] %s - part %d/%d, %d scenes", ep.series_type, ep.story_title, ep.part, ep.total_parts, len(ep.scenes))
     return ep
 
