@@ -168,10 +168,14 @@ RULES = {
 Every fact must be documented (list sources). You may simplify, but never invent names, numbers, quotes or events.
 Pick stories with drama and a twist that can be told completely in 2-3 parts. Not about private individuals or minors; no graphic violence.""",
     "magic": """MAGIC series: a brand-new ORIGINAL Indian-flavoured magical story (जादुई कहानी) every time: wishes, a magic lamp
-or genie, enchanted forests, kings and clever village kids, talking animals, cursed princes, a lesson in kindness or cleverness.
+or genie, enchanted forests, kings and clever village kids, talking animals, enchanted princes, a lesson in kindness or cleverness.
 Invent fresh characters and a fresh plot each time (never retell Aladdin, Alibaba, Panchatantra, Disney or any existing story;
 no "genie in a lamp grants three wishes" set-up - if a genie appears, give it a new origin and a new twist).
 The whole story finishes in 2 or 3 parts, with a twist and a satisfying, feel-good ending. Family-friendly, wonder and humour.
+TONE: a FAIRY TALE (परी कथा), bright and enchanting like a bedtime story: fairies (परियाँ), kind spirits, magic gardens,
+flying carpets, wise animals, golden birds, moonlit palaces. NO black magic: no tantrik, witchcraft rituals, काला जादू, voodoo,
+human sacrifice, evil curses on families, possession or scary ghosts. Villains may be greedy or tricky, never gruesome.
+Prefer day/dusk scenes, sparkles and magic_burst over darkness, red_flash or heartbeat.
 Set is_fiction = true.""",
     "horror": """HORROR series: an ORIGINAL fictional Indian horror story (haveli, village, highway, hostel, old house...).
 Build dread and end every part on a cliffhanger. Spooky, not gory. No real people, places named as real crime scenes, or religion-mocking.
