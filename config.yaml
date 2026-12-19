@@ -18,7 +18,7 @@ style: "animated"
 
 series:
   # one Short per day, alternating these series (each story runs as Part 1, 2, 3...)
-  rotation: ["true_story", "trending"]   # also available: "magic", "horror"
+  rotation: ["true_story", "magic"]    # alternate days; also available: trending, horror
   stop_after_episodes: 30   # 30-day trial: stops making videos after 30 (0 = never stop)
   post_time_ist: "7 PM"     # told to the AI for captions ("Part 2 परसों शाम 7 बजे"); the real time is the cron in daily.yml
   target_seconds: 60
