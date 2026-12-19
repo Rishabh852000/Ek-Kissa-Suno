@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;background:#000;overflow:hidden}
+  svg{display:block}
+  text{font-family:"Noto Sans Devanagari","Nirmala UI","Mangal",sans-serif;font-weight:700}
+</style></head>
+<body>
+<svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+/* Deterministic animation: render(t) draws the frame for time t (seconds).
+   SCENES = cumulative scene end times, injected by the renderer from the voice-over durations. */
+window.SCENES = window.SCENES || [5.5, 11, 16.5, 25];
+const W = 1080, H = 1920;
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;   // easeInOutCubic
+const easeOut = k => 1 - Math.pow(1 - k, 3);
+const back = k => { const c = 1.7; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+function hex(c) { return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]; }
+function mix(c1, c2, k) { const a = hex(c1), b = hex(c2); return `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], k))).join(',')})`; }
+function rnd(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+
+function sceneInfo(t) {
+  const S = window.SCENES; let i = 0;
+  while (i < S.length - 1 && t >= S[i]) i++;
+  const start = i ? S[i - 1] : 0;
+  return { i, p: clamp((t - start) / (S[i] - start)), start, end: S[i] };
+}
+
+// ---------- character ----------
+// pose: body (deg, 0 upright, -90 lying on back), legs (deg relative to world), walk phase, eyes 0..1, frost 0..1
+function climber(x, y, pose) {
+  const skin = '#f2c38b', jacket = '#ff6b1a', jacketDark = '#d94f0a', pants = '#24305e', boot = '#1b1b2a';
+  const hand = mix('#f2c38b', '#bfe6ff', pose.frost);
+  const sw = pose.walk ? Math.sin(pose.walk) : 0;
+  const legA = pose.legs + sw * 26, legB = pose.legs - sw * 26;
+  const armA = (pose.arms ?? 15) - sw * 22, armB = (pose.arms ?? 15) + sw * 22 + (pose.armRaise || 0);
+  const leg = (ang, dx) => `<g transform="rotate(${ang} ${dx} 0)">
+      <line x1="${dx}" y1="0" x2="${dx}" y2="62" stroke="${pants}" stroke-width="22" stroke-linecap="round"/>
+      <rect x="${dx - 13}" y="58" width="30" height="16" rx="7" fill="${boot}"/></g>`;
+  const eyes = pose.eyes > 0.5
+    ? `<ellipse cx="-9" cy="-96" rx="4" ry="${4 * pose.eyes}" fill="#1b1b2a"/><ellipse cx="9" cy="-96" rx="4" ry="${4 * pose.eyes}" fill="#1b1b2a"/>`
+    : `<line x1="-13" y1="-95" x2="-5" y2="-95" stroke="#1b1b2a" stroke-width="3" stroke-linecap="round"/><line x1="5" y1="-95" x2="13" y2="-95" stroke="#1b1b2a" stroke-width="3" stroke-linecap="round"/>`;
+  const mouth = pose.shock
+    ? `<ellipse cx="0" cy="-82" rx="4" ry="5" fill="#7a2b2b"/>`
+    : `<path d="M-6 -82 Q0 ${-82 + (pose.eyes > .5 ? -2 : 2)} 6 -82" stroke="#7a2b2b" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const arm = (ang, dx) => `<g transform="rotate(${ang} ${dx} -58)">
+      <line x1="${dx}" y1="-58" x2="${dx}" y2="-8" stroke="${jacketDark}" stroke-width="16" stroke-linecap="round"/>
+      <circle cx="${dx}" cy="-4" r="9" fill="${hand}"/></g>`;
+  const bob = pose.walk ? Math.abs(Math.cos(pose.walk)) * -5 : 0;
+  return `<g transform="translate(${x} ${y + bob})">
+    ${leg(legB, -9)}${leg(legA, 9)}
+    <g transform="rotate(${pose.body} 0 0)">
+      ${arm(-armB, -24)}
+      <rect x="-28" y="-72" width="56" height="78" rx="20" fill="${jacket}"/>
+      <rect x="-28" y="-30" width="56" height="10" fill="${jacketDark}"/>
+      <rect x="26" y="-66" width="16" height="54" rx="7" fill="#3a6ea5"/>
+      <circle cx="0" cy="-94" r="24" fill="${skin}"/>
+      <path d="M-25 -100 Q0 -135 25 -100 Z" fill="#2f6fd6"/><circle cx="0" cy="-124" r="7" fill="#ffd23f"/>
+      <rect x="-25" y="-104" width="50" height="7" rx="3" fill="#2453a8"/>
+      ${eyes}${mouth}
+      ${pose.frost > .3 ? `<circle cx="-14" cy="-86" r="3" fill="#dff4ff" opacity="${pose.frost}"/><circle cx="12" cy="-80" r="2.5" fill="#dff4ff" opacity="${pose.frost}"/>` : ''}
+      ${arm(armA, 24)}
+    </g></g>`;
+}
+
+function person(x, y, color, shock, lean) {
+  return `<g transform="translate(${x} ${y}) rotate(${lean} 0 0) scale(.9)">
+    <line x1="-8" y1="0" x2="-8" y2="58" stroke="#2a2a40" stroke-width="18" stroke-linecap="round"/>
+    <line x1="8" y1="0" x2="8" y2="58" stroke="#2a2a40" stroke-width="18" stroke-linecap="round"/>
+    <rect x="-25" y="-70" width="50" height="76" rx="18" fill="${color}"/>
+    <circle cx="0" cy="-92" r="22" fill="#e9b07a"/>
+    <path d="M-23 -98 Q0 -130 23 -98 Z" fill="#333"/>
+    <ellipse cx="-8" cy="-94" rx="3.5" ry="${shock ? 5 : 3}" fill="#1b1b2a"/><ellipse cx="8" cy="-94" rx="3.5" ry="${shock ? 5 : 3}" fill="#1b1b2a"/>
+    ${shock ? `<ellipse cx="0" cy="-78" rx="5" ry="6" fill="#7a2b2b"/>` : `<line x1="-5" y1="-79" x2="5" y2="-79" stroke="#7a2b2b" stroke-width="3"/>`}
+    <line x1="-25" y1="-55" x2="${shock ? -48 : -30}" y2="${shock ? -100 : -10}" stroke="${color}" stroke-width="14" stroke-linecap="round"/>
+    <line x1="25" y1="-55" x2="${shock ? 48 : 30}" y2="${shock ? -100 : -10}" stroke="${color}" stroke-width="14" stroke-linecap="round"/>
+  </g>`;
+}
+
+function tent(x, y, c1, c2) {
+  return `<g transform="translate(${x} ${y})">
+    <path d="M-110 0 L0 -120 L110 0 Z" fill="${c1}"/><path d="M0 -120 L110 0 L40 0 Z" fill="${c2}"/>
+    <path d="M-18 0 L0 -60 L18 0 Z" fill="#3b2a1a"/>
+    <line x1="0" y1="-120" x2="0" y2="-150" stroke="#555" stroke-width="4"/><path d="M0 -150 L30 -142 L0 -134 Z" fill="#e63946"/></g>`;
+}
+
+// ---------- frame ----------
+function render(t) {
+  const sc = sceneInfo(t), S = window.SCENES;
+  const T1 = S[0], T2 = S[1], T3 = S[2], T4 = S[3];
+  const dawn = ease(seg(t, T2, T2 + (T3 - T2) * 0.6));          // night -> dawn during scene 3
+  const storm = t < T2 ? 1 : lerp(1, 0.25, seg(t, T2, T3));     // snowfall intensity
+
+  // --- climber pose over time ---
+  const LX = 430, LY = 1470;                                    // where he lies
+  const wakeP = seg(t, T2 + (T3 - T2) * 0.12, T2 + (T3 - T2) * 0.3);
+  const sitP = ease(seg(t, T2 + (T3 - T2) * 0.35, T2 + (T3 - T2) * 0.62));
+  const standP = ease(seg(t, T2 + (T3 - T2) * 0.65, T2 + (T3 - T2) * 0.95));
+  const walkP = seg(t, T3, T4 - 1.6);
+  const blink = (t > T2 && Math.abs(Math.sin((t - T2) * 5)) > 0.97) ? 0.1 : 1;
+  const pose = {
+    body: lerp(lerp(-90, -35, sitP), 6, standP),
+    legs: lerp(-90, 0, standP), legsBase: 0,
+    eyes: t < T2 ? 0 : (wakeP > 0.3 ? blink : 0),
+    frost: t < T2 ? clamp(seg(t, 0, T2) * 1.3) : lerp(1, 0.7, seg(t, T2, T4)),
+    walk: t > T3 ? (t - T3) * 5.2 : 0,
+    arms: t > T3 ? 25 : (sitP > 0 && standP < 1 ? 40 : 15),
+  };
+  const cx = lerp(LX, 1000, ease(walkP));
+  const cy = LY - lerp(18, 0, standP) + (t > T3 ? Math.sin((t - T3) * 2.6) * 3 : 0);
+
+  // --- camera (world focus point + zoom), shake in the storm ---
+  let fx, fy, z;
+  if (sc.i === 0) { fx = lerp(600, 560, sc.p); fy = lerp(1050, 1250, ease(sc.p)); z = lerp(1.0, 1.15, ease(sc.p)); }
+  else if (sc.i === 1) { const k = ease(sc.p); fx = lerp(560, LX + 20, k); fy = lerp(1250, LY - 60, k); z = lerp(1.15, 2.7, k); }
+  else if (sc.i === 2) { const k = ease(sc.p); fx = LX + 20; fy = lerp(LY - 60, LY - 110, k); z = lerp(2.7, 1.9, k); }
+  else { const k = ease(seg(t, T3, T4 - 1.2)); fx = lerp(LX + 20, 1150, k); fy = lerp(LY - 110, 1360, k); z = lerp(1.9, 1.3, k); }
+  const shake = 7 * storm * (sc.i < 2 ? 1 : 0.3);
+  const shx = Math.sin(t * 37) * shake, shy = Math.cos(t * 29) * shake;
+  const cam = `translate(${540 + shx} ${880 + shy}) scale(${z}) translate(${-fx} ${-fy})`;
+
+  // --- colours ---
+  const skyTop = mix('#0b1026', '#2a3f7a', dawn), skyBot = mix('#2b3a67', '#ffb36b', dawn);
+  const mtn = mix('#3c4f7c', '#7d8fc4', dawn), mtnDark = mix('#26335a', '#55669e', dawn);
+  const snow = mix('#c9d6f0', '#fff6ec', dawn), snowShade = mix('#8ea2cc', '#e3c8b8', dawn);
+
+  let g = '';
+  g += `<defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${skyTop}"/><stop offset="1" stop-color="${skyBot}"/></linearGradient>
+    <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+    <radialGradient id="frost" cx=".5" cy=".5" r=".72"><stop offset=".6" stop-color="#cfefff" stop-opacity="0"/><stop offset="1" stop-color="#e8f7ff" stop-opacity=".85"/></radialGradient>
+    <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff1c2"/><stop offset=".35" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb36b" stop-opacity="0"/></radialGradient>
+  </defs>`;
+  g += `<rect width="${W}" height="${H}" fill="url(#sky)"/>`;
+  // stars (fade at dawn)
+  for (let i = 0; i < 70; i++) g += `<circle cx="${rnd(i) * W}" cy="${rnd(i + 99) * 900}" r="${1 + rnd(i + 7) * 2}" fill="#fff" opacity="${(1 - dawn) * (0.4 + 0.6 * Math.abs(Math.sin(t * 2 + i)))}"/>`;
+
+  // world (camera)
+  g += `<g transform="${cam}">`;
+  // sun rising
+  g += `<circle cx="820" cy="${lerp(1350, 980, dawn)}" r="260" fill="url(#sun)" opacity="${dawn}"/>`;
+  // far range
+  g += `<path d="M-600 1300 L-300 1000 L-80 1180 L160 900 L330 1080 L520 760 L700 1050 L900 880 L1150 1120 L1350 930 L1700 1300 Z" fill="${mtnDark}" opacity=".8"/>`;
+  // Everest
+  g += `<path d="M-200 1400 L280 900 L430 980 L560 560 L700 860 L820 800 L1250 1400 Z" fill="${mtn}"/>`;
+  g += `<path d="M560 560 L700 860 L820 800 L1250 1400 L760 1400 L620 900 Z" fill="${mtnDark}" opacity=".55"/>`;
+  g += `<path d="M560 560 L615 690 L585 670 L560 720 L530 680 L505 700 Z" fill="${snow}"/>`;
+  g += `<path d="M280 900 L330 950 L300 945 L270 970 L240 940 Z" fill="${snow}" opacity=".9"/>`;
+  // summit plume of wind-blown snow
+  g += `<path d="M565 565 Q700 ${520 + Math.sin(t * 3) * 10} 880 ${560 + Math.sin(t * 2) * 15}" stroke="#fff" stroke-width="${18 * storm + 4}" fill="none" opacity="${0.35 * storm + 0.1}" stroke-linecap="round"/>`;
+  // ground
+  g += `<path d="M-700 1440 Q200 1380 600 1430 T1800 1420 L1800 2600 L-700 2600 Z" fill="${snowShade}"/>`;
+  g += `<path d="M-700 1480 Q300 1440 700 1490 T1800 1470 L1800 2600 L-700 2600 Z" fill="${snow}"/>`;
+  // footprints behind him while walking
+  if (t > T3) for (let i = 0; i < 18; i++) { const fxp = LX + 40 + i * 45; if (fxp < cx - 30) g += `<ellipse cx="${fxp}" cy="${1492 + (i % 2) * 8}" rx="12" ry="5" fill="${snowShade}" opacity=".7"/>`; }
+  // camp
+  g += tent(1180, 1490, '#ffc233', '#e0a100') + tent(1400, 1480, '#3aa0ff', '#2b7fd1');
+  const sees = seg(t, T3 + (T4 - T3) * 0.55, T3 + (T4 - T3) * 0.62);
+  g += person(1100, 1430, '#7b4cc2', sees > 0, sees > 0 ? -6 : 0);
+  g += person(1290, 1425, '#2c9c6a', sees > 0, sees > 0 ? 6 : 0);
+  if (sees > 0) {
+    const b = back(clamp(sees * 1.0)) ;
+    g += `<g transform="translate(1230 1250) scale(${b})"><path d="M-120 -55 h240 a20 20 0 0 1 20 20 v60 a20 20 0 0 1 -20 20 h-150 l-30 35 l0 -35 h-60 a20 20 0 0 1 -20 -20 v-60 a20 20 0 0 1 20 -20z" fill="#fff" stroke="#1b1b2a" stroke-width="5"/>
+      <text x="10" y="12" font-size="46" text-anchor="middle" fill="#d62828">वो ज़िंदा है!</text></g>`;
+    g += `<text x="1340" y="1300" font-size="70" fill="#d62828" transform="rotate(12 1340 1300)" opacity="${b}">!</text>`;
+  }
+  // snow pile on him while lying, sliding off when he sits up
+  const pile = t < T2 ? seg(t, T1 * 0.3, T2) : 1;
+  const fall = sitP;
+  g += climber(cx, cy, pose);
+  if (pile > 0 && standP < 1) {
+    for (let i = 0; i < 9; i++) {
+      const px = LX - 70 + i * 20, py = LY - 30 - rnd(i + 3) * 10;
+      g += `<ellipse cx="${px + fall * (rnd(i) - .5) * 160}" cy="${py + fall * (40 + rnd(i + 1) * 30)}" rx="${(14 + rnd(i + 5) * 10) * pile}" ry="${(8 + rnd(i + 6) * 5) * pile}" fill="#f4f9ff" opacity="${1 - fall}"/>`;
+    }
+  }
+  g += `</g>`; // end camera
+
+  // heartbeat pulse (scene 2 -> wake): subtle red glow at edges
+  if (t > T1 && t < T2 + (T3 - T2) * 0.4) {
+    const beat = Math.pow(Math.max(0, Math.sin((t - T1) * Math.PI * 1.1)), 12);
+    g += `<rect width="${W}" height="${H}" fill="#ff2d2d" opacity="${0.18 * beat}"/>`;
+  }
+  // frost creeping in at the edges at night
+  const frostO = t < T2 ? seg(t, T1 * 0.5, T2) : 1 - dawn;
+  g += `<rect width="${W}" height="${H}" fill="url(#frost)" opacity="${frostO * 0.55}"/>`;
+
+  // snowfall (screen space): diagonal streaks in the storm
+  const n = Math.round(180 * storm) + 30;
+  for (let i = 0; i < n; i++) {
+    const sp = 260 + rnd(i) * 420, drift = 220 * storm + 40;
+    const y = ((rnd(i + 11) * 2100 + t * sp) % 2100) - 90;
+    const x = ((rnd(i + 23) * 1400 + t * drift + Math.sin(t + i) * 20) % 1400) - 160;
+    const r = 2 + rnd(i + 41) * 4.5, len = storm * 16;
+    g += len > 3 ? `<line x1="${x}" y1="${y}" x2="${x - len * .5}" y2="${y - len}" stroke="#fff" stroke-width="${r}" stroke-linecap="round" opacity=".85"/>`
+                 : `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".85"/>`;
+  }
+  g += `<rect width="${W}" height="${H}" fill="url(#vig)"/>`;
+
+  // lightning flashes in scene 1
+  if (sc.i === 0 && ((t > 1.2 && t < 1.32) || (t > 3.9 && t < 4.0))) g += `<rect width="${W}" height="${H}" fill="#fff" opacity=".55"/>`;
+
+  // top episode label
+  const lab = back(clamp(t / 0.6));
+  g += `<g transform="translate(540 150) scale(${lab})">
+     <rect x="-330" y="-46" width="660" height="80" rx="40" fill="#0d1224" opacity=".82" stroke="#ffffff33" stroke-width="2"/>
+     <circle cx="-282" cy="-6" r="11" fill="#ff3b3b" opacity="${0.5 + 0.5 * Math.abs(Math.sin(t * 3))}"/>
+     <text x="15" y="8" font-size="38" fill="#fff" text-anchor="middle">सच्ची कहानी • एवरेस्ट 1996 • भाग 1</text></g>`;
+
+  // year stamp in scene 1
+  if (sc.i === 0) {
+    const k = back(seg(t, 0.2, 0.8)), o = 1 - seg(t, T1 - 0.6, T1);
+    g += `<g transform="translate(540 430) scale(${k})" opacity="${o}"><text font-size="150" fill="#fff" text-anchor="middle" stroke="#0b1026" stroke-width="10" paint-order="stroke">1996</text>
+      <text y="70" font-size="48" fill="#ffd23f" text-anchor="middle" stroke="#0b1026" stroke-width="8" paint-order="stroke">माउंट एवरेस्ट</text></g>`;
+  }
+  // "next day" card at the start of scene 3
+  if (t > T2 && t < T2 + 1.6) {
+    const k = back(seg(t, T2, T2 + .4)), o = 1 - seg(t, T2 + 1.2, T2 + 1.6);
+    g += `<g transform="translate(540 430) scale(${k})" opacity="${o}"><rect x="-210" y="-60" width="420" height="96" rx="20" fill="#ffd23f"/>
+      <text y="8" font-size="56" fill="#1b1b2a" text-anchor="middle">अगले दिन...</text></g>`;
+  }
+  // end card
+  const endK = seg(t, T4 - 1.3, T4 - 0.3);
+  if (endK > 0) {
+    g += `<rect width="${W}" height="${H}" fill="#0b1026" opacity="${0.8 * endK}"/>
+      <g transform="translate(540 900) scale(${back(endK)})" opacity="${endK}">
+        <text font-size="96" fill="#ffd23f" text-anchor="middle" stroke="#000" stroke-width="8" paint-order="stroke">भाग 2 जल्द...</text>
+        <text y="90" font-size="48" fill="#fff" text-anchor="middle">Follow करें 🔔</text></g>`;
+  }
+  document.getElementById('s').innerHTML = g;
+}
+render(0);
+</script></body></html>

@@ -1,0 +1,89 @@
+# ---------------------------------------------------------------
+#  AutoReels configuration. Secrets (API keys, tokens) go in
+#  environment variables / GitHub Secrets, never in this file.
+# ---------------------------------------------------------------
+
+channel:
+  name: "Rochak Tathya"            # your channel / page name (used in prompts + CTA)
+  niche: "amazing facts, motivation and true stories"
+  audience: "Hindi-speaking viewers in India, age 16-35"
+  language: "hi"                    # narration language (hi = Hindi)
+  # How the narration is written. "hindi" = pure Devanagari Hindi,
+  # "hinglish" = conversational Hindi with common English words (in Devanagari).
+  style: "hinglish"
+
+# "animated" = AI-written animated story episodes (3 rotating series)
+# "stock"    = narration over Pexels stock footage (the original mode)
+style: "animated"
+
+series:
+  # one Short per day, rotating through these series (each runs as Part 1, 2, 3...)
+  rotation: ["true_story", "magic", "trending"]   # "horror" also available
+  target_seconds: 60
+  scenes_min: 11
+  scenes_max: 14
+  target_words: 150
+  voice_rate: "+15%"                # faster narration = less boring
+  sfx_volume: 0.35                  # wind / rain / thunder / heartbeat / whoosh
+
+llm:
+  # Claude (paid, best quality):  "claude-opus-5-5"  (cheaper: "claude-sonnet-5-5")
+  # Google Gemini (free tier):     "gemini-flash-latest" -> needs GEMINI_API_KEY in .env
+  model: "gemini-flash-latest"
+
+research:
+  geo: "IN"                         # Google Trends country
+  ideas_per_run: 8                  # how many ideas Claude ranks each run
+  avoid_repeats_days: 60            # don't reuse a topic made in the last N days
+  subreddits: ["todayilearned", "interestingasfuck", "Damnthatsinteresting", "GetMotivated", "india"]
+
+voice:
+  provider: "edge"                  # "edge" (free) or "elevenlabs" (paid, better)
+  edge_voice: "hi-IN-MadhurNeural"  # male. Female: hi-IN-SwaraNeural
+  edge_rate: "+8%"                  # slightly faster reads better on Shorts
+  elevenlabs_voice_id: ""           # set if provider = elevenlabs
+  elevenlabs_model: "eleven_multilingual_v2"
+
+captions:
+  # "hindi"   = word-by-word Devanagari captions synced to the voice
+  # "english" = English translation captions over the Hindi voice
+  # "none"    = no burned-in captions
+  mode: "hindi"
+  words_per_line: 3
+  font: "Noto Sans Devanagari"      # must support Devanagari for hindi mode
+  highlight_color: "&H0000E5FF"     # ASS BGR colour (yellow)
+
+footage:
+  provider: "pexels"                # free stock video (needs PEXELS_API_KEY)
+  music_dir: "assets/music"         # drop royalty-free .mp3 files here (optional)
+  music_volume: 0.10
+
+videos:
+  short:
+    enabled: true
+    target_seconds: 50              # Shorts/Reels sweet spot: 40-58s
+    width: 1080
+    height: 1920
+  long:
+    enabled: false                  # long videos paused for now; set true to turn back on
+    # Long video only on these weekdays (Mon..Sun). Shorts run every day.
+    days: ["Sun"]
+    target_minutes: 7
+    width: 1920
+    height: 1080
+
+publish:
+  youtube:
+    enabled: true
+    privacy: "public"               # public | unlisted | private
+    category_id: "27"               # 27 = Education, 22 = People & Blogs
+    # Tell YouTube the video has altered/synthetic content. AI voice over stock
+    # footage usually doesn't require it, but set true if you add realistic AI visuals.
+    contains_synthetic_media: false
+    upload_shorts: true
+    upload_long: true
+  instagram:
+    enabled: true
+    share_to_feed: true
+  # Set to false to render videos but not post them (review mode).
+  auto_post: false   # videos are made daily but NOT posted; set true once YouTube/Instagram are connected

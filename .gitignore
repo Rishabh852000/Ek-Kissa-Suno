@@ -1,0 +1,14 @@
+# secrets - never commit
+.env
+client_secret*.json
+*token*.json
+
+# generated
+output/
+__pycache__/
+*.pyc
+
+# test videos made on this computer
+/*.mp4
+/*.jpg
+/*_episode.json
