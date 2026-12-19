@@ -15,6 +15,10 @@ on:
         description: "Render only, don't post"
         type: boolean
         default: false
+      test:
+        description: "Test run: render only, does not count toward the 30 episodes"
+        type: boolean
+        default: false
 
 permissions:
   contents: write   # to commit data/history.json (topic dedup)
@@ -61,6 +65,7 @@ jobs:
           ARGS=""
           if [ -n "${{ inputs.series }}" ]; then ARGS="$ARGS --series ${{ inputs.series }}"; fi
           if [ "${{ inputs.no_upload }}" = "true" ]; then ARGS="$ARGS --no-upload"; fi
+          if [ "${{ inputs.test }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           python main.py $ARGS
 
       - name: Keep the rendered videos for 7 days
