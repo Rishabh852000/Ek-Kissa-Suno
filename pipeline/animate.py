@@ -14,7 +14,7 @@ from .voice import Word, synthesize
 
 FPS = 30
 GAP = 0.12        # tiny pause between scenes keeps it fast
-END_HOLD = 1.6    # end card
+END_HOLD = 3.4    # end card with Follow / Like / Share
 ENGINE = ROOT / "animation" / "engine.html"
 SPOOKY = {"haveli", "room", "forest"}
 

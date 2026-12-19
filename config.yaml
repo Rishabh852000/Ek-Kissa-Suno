@@ -28,7 +28,7 @@ series:
   voice_rate: "+15%"                # faster narration = less boring
   sfx_volume: 0.35                  # wind / rain / thunder / heartbeat / whoosh
 
-llm:
+llm:                                # not used day to day: Claude writes episodes in the app (python main.py --episode ...)
   # Claude (paid, best quality):  "claude-opus-5-5"  (cheaper: "claude-sonnet-5-5")
   # Google Gemini (free tier):     "gemini-flash-latest" -> needs GEMINI_API_KEY in .env
   model: "gemini-flash-latest"

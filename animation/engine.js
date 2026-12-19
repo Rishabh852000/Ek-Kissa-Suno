@@ -361,6 +361,58 @@ const SETTINGS = {
     },
     spooky: true,
   },
+  station: {   // Indian railway platform: a long train behind, canopy roof, pillars, name board, bench
+    far: t => { let s = ''; for (let i = 0; i < 22; i++) { const x = -900 + i * 190, h = 260 + rnd(i + 9) * 360; s += `<rect x="${x}" y="${GROUND - 330 - h}" width="170" height="${h}" fill="${tint('#4a5578')}"/>`; } return s; },
+    near: t => {
+      let s = '';
+      // train coaches (Indian Railways blue) on the track behind the platform
+      for (let i = 0; i < 7; i++) {
+        const x = -900 + i * 560;
+        s += `<rect x="${x}" y="${GROUND - 470}" width="540" height="300" rx="26" fill="${tint('#2b5aa8')}" stroke="${INK}" stroke-width="6"/>
+          <rect x="${x}" y="${GROUND - 300}" width="540" height="22" fill="${tint('#f2f2f2')}"/>
+          <rect x="${x + 470}" y="${GROUND - 440}" width="52" height="250" fill="${tint('#1d3f7a')}" stroke="${INK}" stroke-width="4"/>`;
+        for (let k = 0; k < 6; k++) { const lit = L.tint > .3 && rnd(i * 13 + k) > .3;
+          s += `<rect x="${x + 28 + k * 72}" y="${GROUND - 430}" width="54" height="70" rx="8" fill="${lit ? '#ffd56b' : tint('#cfe6ff')}" stroke="${INK}" stroke-width="3"/>
+            <line x1="${x + 28 + k * 72}" y1="${GROUND - 395}" x2="${x + 82 + k * 72}" y2="${GROUND - 395}" stroke="${INK}" stroke-width="3"/>`; }
+      }
+      // canopy roof and pillars
+      s += `<rect x="-900" y="${GROUND - 900}" width="4000" height="60" fill="${tint('#8a4b2a')}" stroke="${INK}" stroke-width="5"/>
+        <path d="M-900 ${GROUND - 840} L3100 ${GROUND - 840} L3100 ${GROUND - 810} L-900 ${GROUND - 810}Z" fill="${tint('#6b3a20')}"/>`;
+      for (let i = 0; i < 9; i++) s += `<rect x="${-700 + i * 460}" y="${GROUND - 840}" width="34" height="840" fill="${tint('#c9a14a')}" stroke="${INK}" stroke-width="4"/>`;
+      // yellow station name board
+      s += `<g transform="translate(1080 ${GROUND - 700})"><rect x="-230" y="-60" width="460" height="120" rx="8" fill="#ffd23f" stroke="${INK}" stroke-width="6"/>
+          <text y="18" font-size="${Math.min(54, 760 / Math.max([...(window.STATION_NAME || 'स्टेशन')].length, 1))}" text-anchor="middle" fill="${INK}" font-weight="bold">${window.STATION_NAME || 'स्टेशन'}</text>
+          <rect x="-150" y="60" width="12" height="140" fill="${INK}"/><rect x="138" y="60" width="12" height="140" fill="${INK}"/></g>`;
+      // platform: edge stripe and floor
+      s += `<rect x="-900" y="${GROUND - 170}" width="4000" height="170" fill="${tint('#9c968c')}"/><rect x="-900" y="${GROUND - 170}" width="4000" height="16" fill="#ffd23f"/>
+        <rect x="-900" y="${GROUND}" width="4000" height="1500" fill="${tint('#7d776e')}"/>`;
+      s += `<g transform="translate(560 ${GROUND})"><rect x="-120" y="-70" width="240" height="20" fill="${tint('#5b3a26')}" stroke="${INK}" stroke-width="4"/><rect x="-110" y="-50" width="12" height="50" fill="${INK}"/><rect x="98" y="-50" width="12" height="50" fill="${INK}"/></g>`;
+      return s;
+    },
+  },
+  train: {      // inside a moving coach: windows with scenery rushing past, berths, gentle rocking
+    interior: true,
+    near: t => {
+      const bob = Math.sin(t * 9) * 3;
+      let s = `<g transform="translate(0 ${bob})"><rect x="-900" y="0" width="4000" height="${GROUND}" fill="${tint('#5e8a8f')}"/>`;
+      for (let i = 0; i < 9; i++) {
+        const x = -800 + i * 440, wy = GROUND - 760;
+        // outside view: sky band, scrolling poles and trees
+        let out = `<rect x="${x}" y="${wy}" width="300" height="240" fill="${L.tint > .3 ? '#0b1026' : '#9fd3ff'}"/><rect x="${x}" y="${wy + 170}" width="300" height="70" fill="${L.tint > .3 ? '#1b2a1f' : '#6fbf6b'}"/>`;
+        for (let k = 0; k < 3; k++) { const px = x + ((k * 130 - t * 900) % 300 + 300) % 300;
+          out += `<rect x="${px}" y="${wy + 40}" width="10" height="200" fill="${INK}" opacity=".7"/>`; }
+        s += `<clipPath id="w${i}"><rect x="${x}" y="${wy}" width="300" height="240" rx="14"/></clipPath><g clip-path="url(#w${i})">${out}</g>
+          <rect x="${x}" y="${wy}" width="300" height="240" rx="14" fill="none" stroke="${INK}" stroke-width="8"/>
+          <line x1="${x}" y1="${wy + 80}" x2="${x + 300}" y2="${wy + 80}" stroke="${INK}" stroke-width="5"/><line x1="${x}" y1="${wy + 160}" x2="${x + 300}" y2="${wy + 160}" stroke="${INK}" stroke-width="5"/>`;
+      }
+      // upper berths and seats
+      s += `<rect x="-900" y="${GROUND - 1000}" width="4000" height="50" fill="${tint('#2f4f5a')}" stroke="${INK}" stroke-width="4"/>
+        <rect x="-900" y="${GROUND - 240}" width="4000" height="90" fill="${tint('#2b5aa8')}" stroke="${INK}" stroke-width="5"/>
+        <rect x="-900" y="${GROUND - 150}" width="4000" height="150" fill="${tint('#3a3f4a')}"/></g>
+        <rect x="-900" y="${GROUND}" width="4000" height="1500" fill="${tint('#4a4f5a')}"/>`;
+      return s;
+    },
+  },
   room: {
     interior: true,
     near: t => {
@@ -543,6 +595,8 @@ function foreground(setting, cx, z, t) {
 function render(t) {
   const EP = window.EP, S = window.SCENES, sc = sceneAt(t), spec = EP.scenes[sc.i];
   const set = SETTINGS[spec.setting] || SETTINGS.village;
+  // station name board: the latest station scene's card, e.g. "बुरहानपुर"
+  window.STATION_NAME = ''; for (let i = 0; i <= sc.i; i++) { const s_ = EP.scenes[i]; if (s_.setting === 'station' && s_.card) window.STATION_NAME = s_.card; }
   L = LIGHT[spec.time] || LIGHT.night;
   const cast = Object.fromEntries(EP.cast.map(c => [c.id, c]));
   const fx_ = spec.effects || [];
@@ -687,12 +741,24 @@ function render(t) {
     g += `<g transform="translate(540 520) scale(${ck})" opacity="${co}"><rect x="${-w / 2}" y="-62" width="${w}" height="100" rx="20" fill="#ffd23f" stroke="${INK}" stroke-width="5"/>
       <text y="8" font-size="56" fill="${INK}" text-anchor="middle">${spec.card}</text></g>`;
   }
-  const T = S[S.length - 1], endK = seg(t, T - 1.4, T - 0.4);
+  const T = S[S.length - 1], endK = seg(t, T - 3.1, T - 2.5);
   if (endK > 0) {
     const more = EP.part < EP.total_parts;
-    g += `<rect width="1080" height="1920" fill="#0b1026" opacity="${0.85 * endK}"/><g transform="translate(540 900) scale(${back(endK)})" opacity="${endK}">
-      <text font-size="${more ? 90 : 110}" fill="#ffd23f" text-anchor="middle" stroke="#000" stroke-width="8" paint-order="stroke">${more ? `Part ${EP.part + 1} जल्द...` : 'समाप्त'}</text>
-      <text y="90" font-size="48" fill="#fff" text-anchor="middle">Follow करें 🔔</text></g>`;
+    g += `<rect width="1080" height="1920" fill="#0b1026" opacity="${0.88 * endK}"/><g transform="translate(540 760) scale(${back(endK)})" opacity="${endK}">
+      <text font-size="${more ? 104 : 120}" fill="#ffd23f" text-anchor="middle" stroke="#000" stroke-width="9" paint-order="stroke">${more ? `Part ${EP.part + 1} जल्द...` : 'समाप्त'}</text></g>`;
+    // three action buttons pop in one after another: Follow, Like, Share
+    const icons = {
+      follow: `<path d="M0 -34 C-22 -34 -30 -16 -30 2 L-30 18 L-40 30 L40 30 L30 18 L30 2 C30 -16 22 -34 0 -34Z" fill="#fff"/><circle cy="40" r="9" fill="#fff"/>`,
+      like: `<path d="M-36 -2 h16 v40 h-16z M-14 38 V-2 L6 -36 C12 -44 24 -38 20 -26 L14 -8 H36 C44 -8 48 0 46 8 L38 32 C36 38 32 40 26 40 Z" fill="#fff"/>`,
+      share: `<g transform="rotate(-20)"><path d="M-44 -6 L44 -40 L14 42 L2 8 Z" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/>
+        <path d="M2 8 L44 -40" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g>` };   // Instagram-style paper plane
+    [['follow', 'Follow करें', '#e63946'], ['like', 'Like करें', '#2f6bff'], ['share', 'Share करें', '#1fa95b']].forEach(([k, label, col], i) => {
+      const bk = seg(t, T - 2.6 + i * 0.28, T - 2.2 + i * 0.28);
+      if (bk <= 0) return;
+      const x = 540 + (i - 1) * 320, pulse = 1 + 0.06 * Math.sin(t * 9 + i);
+      g += `<g transform="translate(${x} 1060) scale(${back(bk) * pulse})"><circle r="98" fill="${col}" stroke="#fff" stroke-width="8"/>${icons[k]}
+        <text y="170" font-size="46" fill="#fff" text-anchor="middle" stroke="#000" stroke-width="6" paint-order="stroke">${label}</text></g>`;
+    });
   }
   if (window.COVER) {               // thumbnail / Reels cover: no part stamp, big hook text
     const txt = window.COVER, n = [...txt].length, fs = clamp(2100 / Math.max(n, 1), 120, 210);

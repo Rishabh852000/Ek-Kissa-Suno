@@ -70,6 +70,26 @@ def _eleven(text: str, voice_id: str, model: str, out: Path) -> list[Word]:
     return words
 
 
+# words the Hindi voice mispronounces: spoken form -> written form (captions keep the written form)
+PRONOUNCE = {"हँसी": "हसी", "हँसियाँ": "हसियाँ", "हँसियों": "हसियों", "हँसना": "हसना", "हँसमुख": "हसमुख", "हँसते": "हसते",
+             "हँसने": "हसने", "हँसा": "हसा", "हँसी।": "हसी।"}
+
+
+def _spoken(text: str) -> str:
+    for written, spoken in PRONOUNCE.items():
+        text = text.replace(written, spoken)
+    return text
+
+
+def _written(words: list[Word], original: str) -> list[Word]:
+    back = {v: k for k, v in PRONOUNCE.items()}
+    for w in words:
+        for spoken, written in back.items():
+            if spoken in w.text:
+                w.text = w.text.replace(spoken, written)
+    return words
+
+
 def synthesize(cfg: dict, text: str, out: Path, voice: str | None = None, rate: str | None = None,
                pitch: str = "+0Hz", volume: str = "+0%") -> SceneAudio:
     """voice/rate/pitch/volume override the config (edge only): used for moods and character voices."""
@@ -79,7 +99,7 @@ def synthesize(cfg: dict, text: str, out: Path, voice: str | None = None, rate: 
             if vc["provider"] == "elevenlabs":
                 words = _eleven(text, vc["elevenlabs_voice_id"], vc["elevenlabs_model"], out)
             else:
-                words = asyncio.run(asyncio.wait_for(_edge(text, voice or vc["edge_voice"], rate or vc.get("edge_rate", "+0%"), out, pitch, volume), timeout=45))
+                words = _written(asyncio.run(asyncio.wait_for(_edge(_spoken(text), voice or vc["edge_voice"], rate or vc.get("edge_rate", "+0%"), out, pitch, volume), timeout=45)), text)
             return SceneAudio(out, media_duration(out), words)
         except Exception as e:
             log.warning("TTS attempt %d failed: %r", attempt + 1, e)

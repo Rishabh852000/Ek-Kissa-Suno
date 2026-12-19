@@ -92,6 +92,24 @@ def run_animated(cfg: dict, args, run_dir: Path, upload: bool) -> None:
 
 
 # ---------------------------------------------------------------- stock-footage mode (original)
+def publish_approved(cfg: dict, run: Path) -> None:
+    """Post a video the user has approved: run = an output folder holding episode.json, final_short.mp4 and cover.jpg.
+    Then the series memory moves forward (next part / next story)."""
+    from pipeline.series import Episode, load_state, record_episode, save_state
+    ep = Episode.model_validate_json((run / "episode.json").read_text(encoding="utf-8"))
+    video, cover = run / "final_short.mp4", run / "cover.jpg"
+    if not video.exists():
+        raise SystemExit(f"no video in {run}")
+    links = publish(cfg, episode_meta(ep), {"video": video, "thumbnail": cover if cover.exists() else None})
+    log.info("posted: %s", links or "nothing (check accounts / publish settings)")
+    if not links:
+        raise SystemExit("nothing was posted; series memory not changed")
+    state = load_state()
+    record_episode(state, ep, links)
+    save_state(state)
+    add_history({"topic": f"{ep.story_title} part {ep.part}", "kind": f"short/{ep.series_type}", "title": ep.youtube_title, "links": links})
+
+
 def run_stock(cfg: dict, args, run_dir: Path, upload: bool) -> None:
     from pipeline.render import cleanup, render
     from pipeline.research import pick_topics
@@ -134,6 +152,7 @@ def main() -> None:
     ap.add_argument("--model", help="override llm.model for this run, e.g. gemini-flash-latest")
     ap.add_argument("--research-only", action="store_true")
     ap.add_argument("--demo", action="store_true")
+    ap.add_argument("--publish", metavar="RUN_DIR", help="post an approved, already rendered video (output/<run>) and advance the series")
     args = ap.parse_args()
 
     setup_logging()
@@ -146,6 +165,8 @@ def main() -> None:
 
     if args.demo:
         return run_demo(cfg, run_dir)
+    if args.publish:
+        return publish_approved(cfg, Path(args.publish))
     if args.research_only:
         from pipeline.research import pick_topics
         pick_topics(cfg)

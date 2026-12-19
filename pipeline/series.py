@@ -21,7 +21,7 @@ SeriesType = Literal["true_story", "magic", "trending", "horror"]
 
 # ---------------------------------------------------------------- episode format (what the AI writes)
 Color = Literal["red", "orange", "yellow", "green", "teal", "blue", "navy", "purple", "pink", "brown", "black", "white", "grey", "maroon"]
-Setting = Literal["mountain_snow", "city", "village", "haveli", "room", "forest", "office", "palace", "magic_forest"]
+Setting = Literal["mountain_snow", "city", "village", "haveli", "room", "forest", "office", "palace", "magic_forest", "station", "train"]
 Action = Literal["stand", "walk", "run", "talk", "point", "shock", "scared", "fall", "lie", "sleep", "sit", "get_up", "kneel", "cry",
                  "look_back", "cast_spell", "appear", "float", "approach", "vanish"]
 Expression = Literal["neutral", "happy", "sad", "scared", "shocked", "angry", "determined", "sleeping"]
@@ -179,7 +179,11 @@ def record_episode(state: dict, ep: Episode, links: dict) -> None:
 # ---------------------------------------------------------------- writing an episode
 KIT = """ANIMATION KIT (you can only use these building blocks):
 - settings: mountain_snow, city, village, haveli (old haunted mansion, outside), room (old bedroom interior with window, bed, door, portrait), forest, office,
-  palace (fairy-tale castle outside), magic_forest (glowing mushrooms, fireflies)
+  palace (fairy-tale castle outside), magic_forest (glowing mushrooms, fireflies),
+  station (railway platform with a blue train, canopy, yellow name board showing the scene's card text), train (inside a moving coach: windows with scenery rushing past)
+- THE SETTING MUST MATCH THE WORDS: if the line mentions a forest show forest, a station -> station, a train/coach -> train (inside)
+  or station, a palace -> palace, a home/bedroom -> room, an office/orphanage/hospital/lab -> office, a street/market -> city.
+  Never show a random place that the line does not imply.
 - time: day | dusk | night. weather: none | rain | snow | blizzard | fog
 - camera: wide (establishing), medium (slow push-in), close (face), zoom_in (slow dramatic push), zoom_out (reveal: from a face
   out to the whole scene), crash_zoom (sudden fast zoom onto the focus: shocks, twists), pan, dolly (sideways tracking with
@@ -306,6 +310,10 @@ full of feeling and rhythm:
   emotional reactions true to the facts, never invented facts or quotes presented as real statements.
 - Set mood on every scene to match the line (suspense, whisper, excited, sad, shout, scary, wonder, happy, angry, normal) and vary it:
   never the same mood more than 2 scenes in a row. Build the energy up toward the cliffhanger.
+
+ENDING (not the final part): the LAST scene's narration asks the open question and sends viewers to the next part, e.g.
+"क्या सरू कभी अपनी माँ से मिल पाएगा? जानने के लिए Part 2 ज़रूर देखिए!" (always the English word Part and the next number).
+Final part: end with a warm one-line moral or payoff, then "ऐसी और कहानियों के लिए Follow करें!".
 
 HOOK: scene 1 must stop the scroll in under 2 seconds: start mid-action or with a shocking fact/question
 (e.g. "1996 में एवरेस्ट पर एक आदमी मरा हुआ मान लिया गया... फिर वो खुद चलकर लौटा।"). Never start with "आज हम..." or greetings.

@@ -1,10 +1,7 @@
 name: Daily videos
 
 on:
-  schedule:
-    # 13:07 UTC = 6:37 PM IST start; render takes ~6-10 min, so the video goes live around 7 PM IST,
-    # the start of India's evening peak for Reels/Shorts. (Not on the hour: GitHub delays :00 jobs.)
-    - cron: "7 13 * * *"
+  # No daily schedule: stories are now written by Claude in the desktop app, and posted after the owner approves.
   workflow_dispatch:
     inputs:
       series:

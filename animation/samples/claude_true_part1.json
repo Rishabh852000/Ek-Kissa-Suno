@@ -56,9 +56,9 @@
  ],
  "scenes": [
   {
-   "narration": "एक पाँच साल का बच्चा... ट्रेन में सोया, और 25 साल तक घर नहीं लौटा!",
+   "narration": "एक पाँच साल का बच्चा... ट्रेन में सोया, और 25 साल घर नहीं लौटा!",
    "caption_en": "A 5-year-old fell asleep on a train and couldn't return home for 25 years!",
-   "setting": "city",
+   "setting": "train",
    "time": "night",
    "weather": "none",
    "camera": "crash_zoom",
@@ -87,7 +87,7 @@
    "mood": "excited"
   },
   {
-   "narration": "मध्य प्रदेश के खंडवा में रहता था नन्हा सरू, अपने बड़े भाई गुड्डू के साथ।",
+   "narration": "खंडवा में रहता था नन्हा सरू, अपने बड़े भाई गुड्डू के साथ।",
    "caption_en": "Little Saroo lived in Khandwa, Madhya Pradesh, with his big brother Guddu.",
    "setting": "village",
    "time": "day",
@@ -128,7 +128,7 @@
   {
    "narration": "एक रात गुड्डू उसे अपने साथ बुरहानपुर स्टेशन ले गया।",
    "caption_en": "One night Guddu took him along to Burhanpur station.",
-   "setting": "city",
+   "setting": "station",
    "time": "night",
    "weather": "none",
    "camera": "pan",
@@ -151,14 +151,9 @@
      "expression": "happy"
     }
    ],
-   "props": [
-    {
-     "type": "lamp_post",
-     "x": 0.25
-    }
-   ],
+   "props": [],
    "effects": [],
-   "card": "बुरहानपुर स्टेशन",
+   "card": "बुरहानपुर",
    "bubble": null,
    "headline": null,
    "speaker": "narrator",
@@ -167,7 +162,7 @@
   {
    "narration": "तू यहीं बैठ... मैं अभी आता हूँ!",
    "caption_en": "You sit right here... I'll be back soon!",
-   "setting": "city",
+   "setting": "station",
    "time": "night",
    "weather": "none",
    "camera": "medium",
@@ -205,7 +200,7 @@
   {
    "narration": "सरू इंतज़ार करता रहा... और पास खड़ी एक ट्रेन में जाकर सो गया।",
    "caption_en": "Saroo kept waiting, then fell asleep on a train standing nearby.",
-   "setting": "city",
+   "setting": "train",
    "time": "night",
    "weather": "none",
    "camera": "zoom_in",
@@ -235,7 +230,7 @@
   {
    "narration": "आँख खुली... तो ट्रेन चल रही थी, और डिब्बे में कोई नहीं था!",
    "caption_en": "When he woke up, the train was moving, and the coach was empty!",
-   "setting": "city",
+   "setting": "train",
    "time": "night",
    "weather": "none",
    "camera": "crash_zoom",
@@ -263,7 +258,7 @@
   {
    "narration": "भैया! भैया, कहाँ हो आप?",
    "caption_en": "Brother! Brother, where are you?",
-   "setting": "city",
+   "setting": "train",
    "time": "night",
    "weather": "none",
    "camera": "close",
@@ -289,9 +284,9 @@
    "mood": "shout"
   },
   {
-   "narration": "ट्रेन रुकी कोलकाता में... घर से क़रीब डेढ़ हज़ार किलोमीटर दूर।",
+   "narration": "ट्रेन रुकी कोलकाता के हावड़ा स्टेशन पर... घर से क़रीब डेढ़ हज़ार किलोमीटर दूर।",
    "caption_en": "The train stopped in Kolkata, about 1,500 km from home.",
-   "setting": "city",
+   "setting": "station",
    "time": "day",
    "weather": "none",
    "camera": "wide",
@@ -306,18 +301,9 @@
      "expression": "scared"
     }
    ],
-   "props": [
-    {
-     "type": "car",
-     "x": 0.75
-    },
-    {
-     "type": "lamp_post",
-     "x": 0.3
-    }
-   ],
+   "props": [],
    "effects": [],
-   "card": "कोलकाता",
+   "card": "हावड़ा, कोलकाता",
    "bubble": null,
    "headline": null,
    "speaker": "narrator",
@@ -356,9 +342,9 @@
   {
    "narration": "कई हफ़्ते वो स्टेशन और सड़कों पर अकेला भटकता रहा।",
    "caption_en": "For weeks he wandered the station and streets alone.",
-   "setting": "city",
+   "setting": "station",
    "time": "night",
-   "weather": "rain",
+   "weather": "none",
    "camera": "dolly",
    "focus": "saroo",
    "characters": [
@@ -371,12 +357,7 @@
      "expression": "sad"
     }
    ],
-   "props": [
-    {
-     "type": "lamp_post",
-     "x": 0.62
-    }
-   ],
+   "props": [],
    "effects": [],
    "card": null,
    "bubble": null,
@@ -385,7 +366,7 @@
    "mood": "sad"
   },
   {
-   "narration": "फिर एक अनाथालय पहुँचा... और ऑस्ट्रेलिया के एक परिवार ने उसे गोद ले लिया।",
+   "narration": "फिर एक अनाथालय... और ऑस्ट्रेलिया के एक परिवार ने उसे गोद ले लिया।",
    "caption_en": "Then he reached an orphanage, and an Australian family adopted him.",
    "setting": "office",
    "time": "day",
@@ -452,6 +433,32 @@
    "time": "night",
    "weather": "none",
    "camera": "crane_up",
+   "focus": "saroo_big",
+   "characters": [
+    {
+     "id": "saroo_big",
+     "x": 0.5,
+     "action": "point",
+     "to_x": null,
+     "facing": "right",
+     "expression": "determined"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "क्या सरू कभी अपनी माँ से मिल पाएगा? जानने के लिए Part 2 ज़रूर देखिए!",
+   "caption_en": "Will Saroo ever find his mother? Watch Part 2 to find out!",
+   "setting": "office",
+   "time": "night",
+   "weather": "none",
+   "camera": "zoom_in",
    "focus": "saroo_big",
    "characters": [
     {

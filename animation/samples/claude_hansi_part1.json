@@ -89,7 +89,7 @@
    "mood": "suspense"
   },
   {
-   "narration": "और सुबह... वो इंसान कभी मुस्कुरा ही नहीं पाता था।",
+   "narration": "सुबह वो इंसान... फिर कभी मुस्कुरा नहीं पाता था।",
    "caption_en": "And by morning, that person could never smile again.",
    "setting": "village",
    "time": "day",
@@ -494,6 +494,39 @@
    "headline": null,
    "speaker": "narrator",
    "mood": "wonder"
+  },
+  {
+   "narration": "आख़िर ये जिन्न हँसियाँ क्यों चुराता है? जानने के लिए Part 2 ज़रूर देखिए!",
+   "caption_en": "Why does this genie steal laughter? Watch Part 2 to find out!",
+   "setting": "palace",
+   "time": "night",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "gudiya",
+   "characters": [
+    {
+     "id": "gudiya",
+     "x": 0.45,
+     "action": "look_back",
+     "to_x": null,
+     "facing": "right",
+     "expression": "determined"
+    }
+   ],
+   "props": [
+    {
+     "type": "treasure",
+     "x": 0.62
+    }
+   ],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
   }
  ],
  "youtube_title": "रात 12 बजे चोरी होती थी लोगों की हँसी 😱 | Part 1",
