@@ -73,7 +73,7 @@ def run_animated(cfg: dict, args, run_dir: Path, upload: bool) -> None:
         signals = ""
         if stype == "trending":
             from pipeline.research import collect_signals
-            sig = collect_signals(cfg)
+            sig = {k: v for k, v in collect_signals(cfg).items() if k in ("Google Trends (today)", "YouTube trending")}
             signals = "\n\n".join(f"## {k}\n" + "\n".join(f"- {i}" for i in v) for k, v in sig.items())
         ep = write_episode(cfg, stype, state, signals)
     run_dir.mkdir(parents=True, exist_ok=True)

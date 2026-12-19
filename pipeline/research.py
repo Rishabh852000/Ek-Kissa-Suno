@@ -28,6 +28,33 @@ def google_trends(geo: str) -> list[str]:
     return out
 
 
+def trends_with_news(geo: str, limit: int = 20) -> list[dict]:
+    """Google Trends daily RSS with every attached news item (title, source, snippet)."""
+    import xml.etree.ElementTree as ET
+    r = requests.get(f"https://trends.google.com/trending/rss?geo={geo}", headers=UA, timeout=TIMEOUT)
+    r.raise_for_status()
+    ns = {"ht": "https://trends.google.com/trending/rss"}
+    out = []
+    for it in list(ET.fromstring(r.content).iter("item"))[:limit]:
+        news = [{"title": n.findtext("ht:news_item_title", default="", namespaces=ns),
+                 "source": n.findtext("ht:news_item_source", default="", namespaces=ns),
+                 "snippet": n.findtext("ht:news_item_snippet", default="", namespaces=ns)}
+                for n in it.findall("ht:news_item", ns)]
+        out.append({"title": it.findtext("title", default=""), "traffic": it.findtext("ht:approx_traffic", default="", namespaces=ns),
+                    "date": it.findtext("pubDate", default=""), "news": news})
+    return out
+
+
+def google_news(query: str, n: int = 15) -> list[str]:
+    """Latest Google News (India) headlines for a query: 'headline - outlet (date)'."""
+    import xml.etree.ElementTree as ET
+    r = requests.get("https://news.google.com/rss/search", params={"q": query + " when:3d", "hl": "en-IN", "gl": "IN", "ceid": "IN:en"},
+                     headers=UA, timeout=TIMEOUT)
+    r.raise_for_status()
+    return [f"{it.findtext('title', default='')} ({it.findtext('pubDate', default='')[:16]})"
+            for it in list(ET.fromstring(r.content).iter("item"))[:n]]
+
+
 def wikipedia_most_viewed() -> list[str]:
     day = datetime.now(timezone.utc) - timedelta(days=1)
     url = f"https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/{day:%Y/%m/%d}"

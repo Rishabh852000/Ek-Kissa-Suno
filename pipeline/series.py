@@ -11,9 +11,10 @@ from datetime import datetime, timezone
 from typing import Literal, Optional
 
 from pydantic import BaseModel, Field
+from pydantic.json_schema import SkipJsonSchema
 
 from .common import DATA, log
-from .llm import ask_structured
+from .llm import ask_structured, research_with_search
 
 SERIES_FILE = DATA / "series.json"
 SeriesType = Literal["true_story", "magic", "trending", "horror"]
@@ -25,7 +26,7 @@ Action = Literal["stand", "walk", "run", "talk", "point", "shock", "scared", "fa
                  "look_back", "cast_spell", "appear", "float", "approach", "vanish"]
 Expression = Literal["neutral", "happy", "sad", "scared", "shocked", "angry", "determined", "sleeping"]
 Effect = Literal["shake", "lightning", "flicker", "heartbeat", "red_flash", "darkness", "sparkles", "magic_burst"]
-PropType = Literal["tree", "dead_tree", "car", "lamp_post", "tent", "rock", "campfire", "candle", "magic_lamp", "treasure"]
+PropType = Literal["tree", "dead_tree", "car", "lamp_post", "tent", "rock", "campfire", "candle", "magic_lamp", "treasure", "phone_viral", "tv_news", "trophy", "rocket"]
 
 
 class Look(BaseModel):
@@ -43,7 +44,7 @@ class Look(BaseModel):
 class CastMember(BaseModel):
     id: str = Field(description="short lowercase latin id, e.g. 'ravi'")
     name: str = Field(description="name as said in the story, in Devanagari")
-    kind: Literal["person", "ghost", "genie"]
+    kind: Literal["person", "robot", "ghost", "genie"]
     look: Look
 
 
@@ -98,6 +99,7 @@ class Episode(BaseModel):
     instagram_caption: str = Field(description="see PACKAGING rules")
     cover_scene: int = Field(description="0-based index of the most dramatic, visually striking scene: used as the cover image")
     cover_text: str = Field(description="2-4 word Devanagari cover hook, huge text on the thumbnail, e.g. 'वो ज़िंदा था!'")
+    research_brief: SkipJsonSchema[str] = ""   # filled by code (trending), not by the model
     story_so_far: str = Field(description="English summary of everything that happened up to the end of THIS part (for writing the next part)")
     next_part_plan: str = Field(description="English: what happens in the next part (empty if final part)")
     sources: list[str] = Field(description="true_story/trending: where the facts are documented; horror: empty")
@@ -129,7 +131,7 @@ def record_episode(state: dict, ep: Episode, links: dict) -> None:
         state["active"][ep.series_type] = {
             "story_title": ep.story_title, "part": ep.part, "total_parts": ep.total_parts, "is_fiction": ep.is_fiction,
             "cast": [c.model_dump() for c in ep.cast], "story_so_far": ep.story_so_far, "next_part_plan": ep.next_part_plan,
-            "sources": ep.sources, "updated": datetime.now(timezone.utc).isoformat(),
+            "sources": ep.sources, "research_brief": ep.research_brief, "updated": datetime.now(timezone.utc).isoformat(),
         }
     state.setdefault("log", []).append({"date": datetime.now(timezone.utc).isoformat(), "type": ep.series_type,
                                          "title": ep.story_title, "part": ep.part, "links": links})
@@ -150,11 +152,14 @@ KIT = """ANIMATION KIT (you can only use these building blocks):
 - actions (people): stand, walk, run (use to_x), talk (mouth + gestures), point, shock (jump, arms up), scared (trembling crouch),
   fall (collapses), lie, sleep, sit, get_up, kneel, cry, look_back
 - cast_spell (person raises a hand, glitter swirls from it)
-- cast kinds: person, ghost (white faceless spirit), genie (friendly blue genie with a turban). person hair 'crown' = king/queen/prince/princess
+- cast kinds: person, robot (metal humanoid robot; uses all person actions), ghost (white faceless spirit), genie (friendly blue genie with a turban). person hair 'crown' = king/queen/prince/princess
 - actions (ghost/genie only): appear (fades in), float, approach (use to_x), vanish
 - expressions: neutral, happy, sad, scared, shocked, angry, determined, sleeping
 - effects: shake, lightning, flicker (lights going off/on), heartbeat (red pulse), red_flash, darkness, sparkles (floating glitter), magic_burst (glowing ring + glitter at the focus character)
-- props: tree, dead_tree, car, lamp_post, tent, rock, campfire, candle, magic_lamp (glowing genie lamp), treasure (glowing chest)
+- props: tree, dead_tree, car, lamp_post, tent, rock, campfire, candle, magic_lamp (glowing genie lamp), treasure (glowing chest),
+  phone_viral (big phone playing a video with hearts and view count: anything going viral online), tv_news (TV with BREAKING NEWS),
+  trophy (wins, records, awards), rocket (space launches, ISRO)
+- Show the subject of the story: if it is about a robot, use a robot; viral video -> phone_viral; launch -> rocket.
 - character x positions: 0 = left .. 1 = right; keep people 0.15 apart. A character with no matching action just stands.
 - bubble: tiny speech bubble (max 4 words). card: big time-jump card ("अगली सुबह...", "1996"). headline: news banner (trending only)."""
 
@@ -171,10 +176,13 @@ Set is_fiction = true.""",
     "horror": """HORROR series: an ORIGINAL fictional Indian horror story (haveli, village, highway, hostel, old house...).
 Build dread and end every part on a cliffhanger. Spooky, not gory. No real people, places named as real crime scenes, or religion-mocking.
 Set is_fiction = true and say "काल्पनिक कहानी" in the description.""",
-    "trending": """TRENDING NEWS series: an animated explainer of a real news story that is trending NOW (use the signals below).
-Use only facts reported by major outlets; phrase allegations as "रिपोर्ट्स के मुताबिक" / "आरोप है". Never add invented details,
-private conversations, or affairs/crimes that are not confirmed. Skip stories about deaths of private people, minors, sexual content,
-communal/religious conflict, or elections. 1-2 parts. Use the headline field on the first scene.""",
+    "trending": """TRENDING NEWS series: an animated explainer of the real news story in the VERIFIED NEWS BRIEF below.
+Use ONLY facts from that brief (you may add widely known background, e.g. what ISRO is). Phrase claims as "रिपोर्ट्स के मुताबिक"
+where the brief does. Never invent numbers, quotes, dates, motives or "secret" angles, and never exaggerate danger or fear
+("सबका पासवर्ड ख़तरे में" style fear-bait is forbidden). The story must be news from the last few days, not an old topic.
+Usually total_parts = 1 (a complete explainer); use 2 only for a big story with genuinely more to tell.
+Use the headline field on the first scene (short and factual). sources = the outlets in the brief.
+Vague big numbers ("लाखों लोग", "पूरी दुनिया") are allowed only if a headline says so.""",
 }
 
 
@@ -191,6 +199,12 @@ Reuse EXACTLY this cast (same ids, names and looks), adding new members only if 
 Scene 1 is a 1-line fast recap starting with "पिछले भाग में..."; then continue the story."""
     else:
         task = f"""Start a NEW story (part 1). Choose total_parts. Do not repeat these earlier stories: {done or 'none'}."""
+    brief = ""
+    if series_type == "trending":
+        brief = (active or {}).get("research_brief", "") or news_brief(cfg, signals_text)
+        if not brief:
+            raise RuntimeError("trending: could not build a verified news brief today; refusing to write news without facts")
+        signals_text = "VERIFIED NEWS BRIEF (use ONLY these facts):\n" + brief
     final_rule = "If this is the final part, give a satisfying ending." if active and active['part'] + 1 >= active['total_parts'] else \
         "End on a strong cliffhanger that makes people follow for the next part."
 
@@ -224,9 +238,98 @@ so the next part of this story comes out in {len(cfg['series']['rotation'])} day
 
 {KIT}
 
-{('LIVE TREND SIGNALS:' + chr(10) + signals_text) if series_type == 'trending' else ''}
+{signals_text if series_type == 'trending' else ''}
 
 Set series_type="{series_type}", part={(active['part'] + 1) if active else 1}."""
     ep = ask_structured(system, prompt, Episode, model=cfg["llm"]["model"], max_tokens=16000)
+    # length guard: ~60 s. Too many words -> one rewrite with shorter narration
+    words = sum(len(s.narration.split()) for s in ep.scenes)
+    limit = int(sc["target_words"] * 1.1)
+    if words > limit:
+        log.info("episode has %d words (limit %d): asking for a shorter version", words, limit)
+        fix = (prompt + f"\n\nYOUR PREVIOUS DRAFT WAS TOO LONG ({words} words). HARD LIMIT: {sc['target_words']} words of narration in total, "
+               f"max 12 words per scene. Return the same episode (same story, scenes, cast, packaging) with shorter narration:\n"
+               + ep.model_dump_json())
+        shorter = ask_structured(system, fix, Episode, model=cfg["llm"]["model"], max_tokens=16000)
+        if sum(len(s.narration.split()) for s in shorter.scenes) < words:
+            ep = shorter
+    ep.research_brief = brief
     log.info("episode: [%s] %s - part %d/%d, %d scenes", ep.series_type, ep.story_title, ep.part, ep.total_parts, len(ep.scenes))
     return ep
+
+
+def news_brief(cfg: dict, signals_text: str) -> str:
+    """Step 1 for the trending series: Gemini + Google Search picks ONE fresh Indian trending story and returns checked facts."""
+    prompt = f"""Today is {datetime.now(timezone.utc):%d %B %Y}. Using Google Search, pick ONE news story that is trending in India
+right now (reported in the last 72 hours). These live trend signals are hints:
+{signals_text or '(none)'}
+
+Choose a story that suits a family audience and a 60-second animated explainer: science, space, technology, sports achievements,
+records, discoveries, weather/nature events, big launches, economy, viral positive stories, celebrities' public achievements.
+SKIP: deaths or crimes involving private people, minors, sexual content, communal/religious conflict, elections and party politics,
+ongoing court cases, medical advice, war casualties, and anything you cannot confirm from at least two reputable outlets.
+
+Reply in English, plain text, exactly these sections:
+HEADLINE: one factual line
+DATE: when it happened
+WHAT HAPPENED: 6-10 bullet facts, each ending with (outlet, date)
+KEY NUMBERS: bullets, only numbers stated by outlets
+NOT CONFIRMED: claims that are rumours or disputed (do not use them)
+WHY TRENDING: one line
+BACKGROUND: 2-3 bullets of well-known context"""
+    text, sources = research_with_search(prompt, cfg["llm"]["model"])
+    if not text or "HEADLINE" not in text:
+        log.info("news brief: Google Search grounding not available (free tier); using Google Trends + Google News headlines")
+        return headlines_brief(cfg)
+    if sources:
+        text += "\nSOURCES: " + "; ".join(sources[:8])
+    log.info("news brief: %s", text.splitlines()[0][:150])
+    return text
+
+
+class PickTrend(BaseModel):
+    index: int = Field(description="index of the chosen trend in the list, or -1 if none is suitable")
+    search_query: str = Field(description="short English Google News query for this story, e.g. 'ISRO Gaganyaan test'")
+    reason: str
+
+
+def headlines_brief(cfg: dict) -> str:
+    """Free path: Gemini picks one safe trend; the brief is the real headlines about it (outlet + date)."""
+    from .research import google_news, trends_with_news
+    try:
+        items = trends_with_news(cfg["research"]["geo"])
+    except Exception as e:
+        log.warning("news brief: Google Trends failed: %s", e)
+        return ""
+    if not items:
+        return ""
+    listing = "\n".join(f"[{i}] {it['title']} ({it['traffic']} searches) - " + " | ".join(f"{n['title']} ({n['source']})" for n in it["news"][:3])
+                         for i, it in enumerate(items))
+    pick = ask_structured(
+        "You pick news stories for a Hindi animated explainer Short (audience: India, 16-35, family-safe).",
+        f"""Today's Google Trends India with attached headlines:
+{listing}
+
+Pick the ONE story that makes the most interesting 60-second animated explainer for Indian viewers and that is a clear, factual
+news event. Prefer science, space, tech, sports achievements, records, nature/weather events, launches, economy, positive viral stories,
+public achievements of famous people. SKIP: gossip and 'spotted' celebrity items, TV episode recaps, film reviews, deaths or crimes of
+private people, minors, sexual content, communal/religious conflict, elections/party politics, court cases, war casualties.
+If nothing qualifies, index = -1.""",
+        PickTrend, model=cfg["llm"]["model"], max_tokens=2000)
+    if pick.index < 0 or pick.index >= len(items):
+        log.warning("news brief: no suitable trend today")
+        return ""
+    it = items[pick.index]
+    try:
+        heads = google_news(pick.search_query)
+    except Exception as e:
+        log.warning("news brief: Google News failed: %s", e)
+        heads = []
+    lines = [f"- {n['title']} ({n['source']}){': ' + n['snippet'] if n['snippet'] else ''}" for n in it["news"]] + [f"- {h}" for h in heads]
+    if len(lines) < 3:
+        log.warning("news brief: too few headlines for '%s'", it["title"])
+        return ""
+    log.info("news brief: picked '%s' (%s) - %s", it["title"], pick.search_query, pick.reason[:100])
+    return (f"TOPIC: {it['title']} (Google Trends India, {it['traffic']} searches, {it['date']})\n"
+            "REPORTED HEADLINES (the ONLY source of facts; each line = one outlet's headline, with date):\n" + "\n".join(lines[:20]) +
+            "\nRULE: if headlines disagree or a detail is not in them, leave it out.")

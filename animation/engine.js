@@ -77,9 +77,18 @@ function head(look, ex, eyesOpen, talking, t) {
     ${eye(4)}${eye(20)}${brows}<circle cx="25" cy="-88" r="4" fill="#ff8a8a" opacity=".45"/>${mouth}${extra}`;
 }
 
+function robotHead(t, ex) {
+  const eye = ex === 'happy' ? '#6bff9e' : ex === 'angry' ? '#ff4d4d' : '#5fe3ff', blink = Math.sin(t * 2.3) > 0.97 ? 0.2 : 1;
+  return `<line x1="6" y1="-128" x2="6" y2="-150" stroke="${INK}" stroke-width="4"/><circle cx="6" cy="-154" r="7" fill="#ff4d4d" opacity="${0.5 + 0.5 * Math.sin(t * 6)}"/>
+    <rect x="-24" y="-128" width="60" height="54" rx="12" fill="#c9d2de" stroke="${INK}" stroke-width="3.5"/>
+    <rect x="-16" y="-116" width="44" height="22" rx="8" fill="#1b2433"/>
+    <rect x="-10" y="-110" width="10" height="${10 * blink}" rx="3" fill="${eye}"/><rect x="12" y="-110" width="10" height="${10 * blink}" rx="3" fill="${eye}"/>
+    <rect x="-6" y="-86" width="24" height="5" rx="2" fill="#8792a3"/><circle cx="-26" cy="-100" r="6" fill="#8792a3" stroke="${INK}" stroke-width="2.5"/>`;
+}
+
 function person(x, ground, P, look, o) {
-  const outfit = COLORS[look.outfit] || COLORS.blue, pants = COLORS[look.pants] || COLORS.navy;
-  const dark = mix(outfit, '#000000', .25), skin = SKIN[look.skin] || SKIN.medium;
+  const outfit = o.robot ? '#aab4c3' : (COLORS[look.outfit] || COLORS.blue), pants = o.robot ? '#7d8797' : (COLORS[look.pants] || COLORS.navy);
+  const dark = mix(outfit, '#000000', .25), skin = o.robot ? '#c9d2de' : (SKIN[look.skin] || SKIN.medium);
   const boot = l => `<rect x="-11" y="${l - 6}" width="30" height="15" rx="7" fill="${INK}"/>`;
   const hand = l => `<circle cx="0" cy="${l + 4}" r="9.5" fill="${INK}"/><circle cx="0" cy="${l + 4}" r="7" fill="${skin}"/>`;
   const fem = look.gender === 'female';
@@ -95,7 +104,7 @@ function person(x, ground, P, look, o) {
   }
   const scale = look.age === 'child' ? 0.72 : 1;
   const torso = `${limb(-4, -58, P.uB, 30, P.fB, 26, 14, dark, hand)}${torsoShape}${scarf}
-    ${head(look, o.ex, o.eyes, o.talking, o.t)}${limb(6, -58, P.uA, 30, P.fA, 26, 14, dark, hand)}`;
+    ${o.robot ? robotHead(o.t, o.ex) : head(look, o.ex, o.eyes, o.talking, o.t)}${limb(6, -58, P.uA, 30, P.fA, 26, 14, dark, hand)}`;
   return `<ellipse cx="${x}" cy="${ground + 4}" rx="${(44 + Math.abs(P.body) * .5) * scale}" ry="9" fill="#000" opacity=".2"/>
   <g transform="translate(${x} ${ground - P.hipH * scale}) scale(${o.flip * scale} ${scale})" opacity="${o.opacity ?? 1}">
     ${limb(-8, 0, P.tB, 38, P.sB, 34, 20, mix(pants, '#000000', .2), boot)}
@@ -264,9 +273,41 @@ function candle(x, y, t) {
   return `<g transform="translate(${x} ${y})"><circle cx="0" cy="-70" r="70" fill="#ffcf6b" opacity=".18"/><rect x="-9" y="-50" width="18" height="50" fill="#f5efe0" stroke="${INK}" stroke-width="2"/>
     <path d="M0 ${-78 + Math.sin(t * 15) * 2} Q7 -62 0 -54 Q-7 -62 0 ${-78 + Math.sin(t * 15) * 2}Z" fill="#ffb347"/></g>`;
 }
+function phoneViral(x, y, t) {
+  let hearts = '';
+  for (let i = 0; i < 6; i++) { const ph = (t * 0.6 + i / 6) % 1;
+    hearts += `<path transform="translate(${70 + Math.sin(i * 2 + t) * 30} ${-260 - ph * 260}) scale(${1.4 * (1 - ph * .4)})" d="M0 6 C-12 -6 -6 -16 0 -8 C6 -16 12 -6 0 6Z" fill="#ff3b5c" opacity="${1 - ph}"/>`; }
+  return `<g transform="translate(${x} ${y})"><rect x="-80" y="-330" width="160" height="300" rx="22" fill="#1b1d26" stroke="${INK}" stroke-width="5"/>
+    <rect x="-68" y="-312" width="136" height="252" rx="10" fill="#2f6bff"/><circle cx="0" cy="-186" r="34" fill="#fff" opacity=".9"/>
+    <path d="M-10 -204 L18 -186 L-10 -168Z" fill="#2f6bff"/><text x="0" y="-80" font-size="26" fill="#fff" text-anchor="middle">${Math.floor(1 + t * 37) % 990}K 👁</text>
+    <rect x="-12" y="-30" width="24" height="30" fill="${INK}"/><rect x="-40" y="0" width="80" height="10" rx="5" fill="${INK}"/>${hearts}</g>`;
+}
+function tvNews(x, y, t) {
+  return `<g transform="translate(${x} ${y})"><rect x="-150" y="-330" width="300" height="200" rx="14" fill="#1b1d26" stroke="${INK}" stroke-width="5"/>
+    <rect x="-136" y="-316" width="272" height="150" fill="#14306b"/><rect x="-136" y="-200" width="272" height="34" fill="#e63946"/>
+    <text x="0" y="-176" font-size="24" fill="#fff" text-anchor="middle" font-family="sans-serif">BREAKING NEWS</text>
+    <circle cx="-100" cy="-290" r="7" fill="#ff3b3b" opacity="${0.4 + 0.6 * Math.abs(Math.sin(t * 3))}"/>
+    <rect x="-90" y="-130" width="16" height="130" fill="${INK}"/><rect x="74" y="-130" width="16" height="130" fill="${INK}"/></g>`;
+}
+function trophy(x, y, t) {
+  return `<g transform="translate(${x} ${y})"><circle cx="0" cy="-150" r="${110 + 8 * Math.sin(t * 4)}" fill="#ffd23f" opacity=".18"/>
+    <rect x="-60" y="-40" width="120" height="40" rx="6" fill="#8d5a3b" stroke="${INK}" stroke-width="4"/><rect x="-14" y="-100" width="28" height="60" fill="#e0a100" stroke="${INK}" stroke-width="4"/>
+    <path d="M-70 -230 L70 -230 Q66 -110 0 -100 Q-66 -110 -70 -230Z" fill="#ffc233" stroke="${INK}" stroke-width="4"/>
+    <path d="M-70 -210 Q-115 -200 -100 -160 Q-90 -140 -62 -150 M70 -210 Q115 -200 100 -160 Q90 -140 62 -150" fill="none" stroke="#e0a100" stroke-width="10"/>
+    ${sparkle(-40, -250, 10, '#fff', t * 90)}${sparkle(50, -200, 8, '#fff', -t * 70)}</g>`;
+}
+function rocket(x, y, t) {
+  const f = 1 + 0.15 * Math.sin(t * 30);
+  return `<g transform="translate(${x} ${y})"><rect x="-110" y="-30" width="220" height="30" fill="#7d8597" stroke="${INK}" stroke-width="4"/>
+    <path d="M0 -620 Q60 -520 60 -380 L60 -120 L-60 -120 L-60 -380 Q-60 -520 0 -620Z" fill="#f2f4f8" stroke="${INK}" stroke-width="5"/>
+    <path d="M-60 -200 L-110 -100 L-60 -120Z M60 -200 L110 -100 L60 -120Z" fill="#e63946" stroke="${INK}" stroke-width="4"/>
+    <circle cx="0" cy="-420" r="26" fill="#5fb8ff" stroke="${INK}" stroke-width="4"/><text x="0" y="-260" font-size="30" fill="#ff7b1a" text-anchor="middle" font-family="sans-serif" transform="rotate(-90 0 -260)">INDIA</text>
+    <path transform="scale(1 ${f})" d="M-40 -120 Q0 -10 40 -120Z" fill="#ffb347" opacity=".9"/></g>`;
+}
 const PROPS = { tree: (x, t) => tree(x, GROUND), dead_tree: (x, t) => deadTree(x, GROUND, 1.2), car: (x, t) => car(x, GROUND), lamp_post: (x, t) => lampPost(x, GROUND),
   tent: (x, t) => tent(x, GROUND + 4, tint('#ffc233'), tint('#e0a100')), rock: (x, t) => rock(x, GROUND), campfire: (x, t) => campfire(x, GROUND, t), candle: (x, t) => candle(x, GROUND - 160, t),
-  magic_lamp: (x, t) => magicLamp(x, GROUND, t), treasure: (x, t) => treasure(x, GROUND, t), castle: (x, t) => castle(x, GROUND - 20) };
+  magic_lamp: (x, t) => magicLamp(x, GROUND, t), treasure: (x, t) => treasure(x, GROUND, t), castle: (x, t) => castle(x, GROUND - 20),
+  phone_viral: (x, t) => phoneViral(x, GROUND, t), tv_news: (x, t) => tvNews(x, GROUND, t), trophy: (x, t) => trophy(x, GROUND, t), rocket: (x, t) => rocket(x, GROUND, t) };
 
 function moon(x, y) { return `<circle cx="${x}" cy="${y}" r="190" fill="#fff8dc" opacity=".12"/><circle cx="${x}" cy="${y}" r="80" fill="#fff6d5"/><circle cx="${x - 22}" cy="${y - 15}" r="14" fill="#e9e0bb"/><circle cx="${x + 25}" cy="${y + 20}" r="10" fill="#e9e0bb"/>`; }
 
@@ -510,7 +551,7 @@ function render(t) {
   const actors = (spec.characters || []).filter(c => cast[c.id]).map(c => {
     const cm = cast[c.id];
     if (cm.kind === 'ghost' || cm.kind === 'genie') return { id: c.id, ghost: true, genie: cm.kind === 'genie', action: c.action, ...ghostState(c, sc, t) };
-    return { id: c.id, look: cm.look, action: c.action, ...actorState(c, sc, t) };
+    return { id: c.id, look: cm.look, robot: cm.kind === 'robot', action: c.action, ...actorState(c, sc, t) };
   });
   const focus = actors.find(a => a.id === spec.focus) || actors[0];
   const avgX = actors.length ? actors.reduce((s, a) => s + a.x, 0) / actors.length : 1080;
@@ -536,8 +577,10 @@ function render(t) {
   let rot = spec.camera === 'orbit' ? lerp(-4, 4, k) : 0;
   if (fx_.some(e => ['shake', 'heartbeat', 'red_flash'].includes(e))) rot += 3 * Math.sin(sc.p * Math.PI);
   // keep everyone in frame (except in close-ups)
-  if (actors.length > 1 && !['close', 'crash_zoom'].includes(spec.camera)) {
-    const xs = actors.map(a => a.x), lo = Math.min(...xs), hi = Math.max(...xs);
+  const HERO = ['phone_viral', 'tv_news', 'rocket', 'trophy', 'magic_lamp', 'treasure', 'car'];
+  const heroX = (spec.props || []).filter(p => HERO.includes(p.type)).map(p => sx(p.x));
+  if (actors.length + heroX.length > 1 && !['close', 'crash_zoom'].includes(spec.camera)) {
+    const xs = actors.map(a => a.x).concat(heroX), lo = Math.min(...xs), hi = Math.max(...xs);
     z = Math.min(z, 1080 / (hi - lo + 420)); cx = (lo + hi) / 2;
   }
   z *= 1 + 0.09 * (1 - easeOut(seg(sc.dt, 0, 0.35)));              // punch-in on every cut
@@ -567,7 +610,7 @@ function render(t) {
   if (!set.interior && (spec.weather === 'fog' || set.spooky)) g += fogLayer(t);   // fog behind the actors
   // people first, ghosts on top
   for (const a of actors.filter(a => !a.ghost)) {
-    g += person(a.x, GROUND, a.P, a.look, { flip: a.flip, ex: a.ex, eyes: a.eyes, talking: a.talking, t, cold: set.cold });
+    g += person(a.x, GROUND, a.P, a.look, { flip: a.flip, ex: a.ex, eyes: a.eyes, talking: a.talking, t, cold: set.cold && !a.robot, robot: a.robot });
     if (set.cold && a.eyes > 0.3 && Math.abs(a.P.body) < 25) g += breath(a.x + 30 * a.flip, GROUND - a.P.hipH - 82, t, a.flip);
   }
   for (const a of actors.filter(a => a.ghost)) g += a.genie ? genie(a.x, GROUND, { t, flip: a.flip, opacity: a.op })
