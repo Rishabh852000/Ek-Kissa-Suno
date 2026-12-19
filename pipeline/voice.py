@@ -31,8 +31,8 @@ class SceneAudio:
     words: list[Word]
 
 
-async def _edge(text: str, voice: str, rate: str, out: Path) -> list[Word]:
-    comm = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
+async def _edge(text: str, voice: str, rate: str, out: Path, pitch: str = "+0Hz", volume: str = "+0%") -> list[Word]:
+    comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, volume=volume, boundary="WordBoundary")
     words: list[Word] = []
     with open(out, "wb") as f:
         async for chunk in comm.stream():
@@ -70,14 +70,16 @@ def _eleven(text: str, voice_id: str, model: str, out: Path) -> list[Word]:
     return words
 
 
-def synthesize(cfg: dict, text: str, out: Path) -> SceneAudio:
+def synthesize(cfg: dict, text: str, out: Path, voice: str | None = None, rate: str | None = None,
+               pitch: str = "+0Hz", volume: str = "+0%") -> SceneAudio:
+    """voice/rate/pitch/volume override the config (edge only): used for moods and character voices."""
     vc = cfg["voice"]
     for attempt in range(5):
         try:
             if vc["provider"] == "elevenlabs":
                 words = _eleven(text, vc["elevenlabs_voice_id"], vc["elevenlabs_model"], out)
             else:
-                words = asyncio.run(asyncio.wait_for(_edge(text, vc["edge_voice"], vc.get("edge_rate", "+0%"), out), timeout=45))
+                words = asyncio.run(asyncio.wait_for(_edge(text, voice or vc["edge_voice"], rate or vc.get("edge_rate", "+0%"), out, pitch, volume), timeout=45))
             return SceneAudio(out, media_duration(out), words)
         except Exception as e:
             log.warning("TTS attempt %d failed: %r", attempt + 1, e)

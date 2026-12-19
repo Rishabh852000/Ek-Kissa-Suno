@@ -82,6 +82,9 @@ class SceneSpec(BaseModel):
     card: Optional[str] = Field(description="optional time-jump card like 'अगली रात...' or a year; else null")
     bubble: Optional[Bubble]
     headline: Optional[str] = Field(description="trending series only: short factual headline banner; else null")
+    speaker: str = Field("narrator", description="'narrator', or the cast id when the narration is that character speaking in first person")
+    mood: Literal["normal", "excited", "happy", "suspense", "whisper", "sad", "angry", "shout", "scary", "wonder"] = Field(
+        "normal", description="how the line is spoken: sets the voice's speed, pitch and loudness")
 
 
 class Episode(BaseModel):
@@ -159,6 +162,8 @@ KIT = """ANIMATION KIT (you can only use these building blocks):
 - props: tree, dead_tree, car, lamp_post, tent, rock, campfire, candle, magic_lamp (glowing genie lamp), treasure (glowing chest),
   phone_viral (big phone playing a video with hearts and view count: anything going viral online), tv_news (TV with BREAKING NEWS),
   trophy (wins, records, awards), rocket (space launches, ISRO)
+- When speaker is a character, that character MUST be in the scene's characters (talking or reacting); the camera moves in on them.
+- Keep small props (lamp, chest, candle) at least 0.1 away from any character's x so nobody stands on them.
 - Show the subject of the story: if it is about a robot, use a robot; viral video -> phone_viral; launch -> rocket.
 - character x positions: 0 = left .. 1 = right; keep people 0.15 apart. A character with no matching action just stands.
 - bubble: tiny speech bubble (max 4 words). card: big time-jump card ("अगली सुबह...", "1996"). headline: news banner (trending only)."""
@@ -225,6 +230,18 @@ setting often, use actions and expressions, a bubble now and then, effects for t
 VISUAL VARIETY: use at least 3 different settings (and change time of day) across the episode; never more than 4 scenes in a row
 in the same setting. Characters who share a scene stand close together (x values within 0.35 of each other) so they stay big on screen.
 {final_rule}
+
+STORYTELLER VOICE (very important): this is NOT a news bulletin. Narrate like a gripping desi storyteller talking to a friend,
+full of feeling and rhythm:
+- Use spoken interjections and reactions: "अरे!", "हाय राम!", "अरे बाप रे!", "ओहो!", "उफ़्फ़...", "बस फिर क्या था...",
+  "और तभी... धड़ाम!", "सोचो ज़रा!", "पता है फिर क्या हुआ?". Use them naturally, about 1 in every 2-3 scenes.
+- Rhythm: mix very short punchy lines ("सन्नाटा।") with flowing ones; use "..." for dramatic pauses and "!" for punch.
+- Talk to the viewer sometimes ("आप ही बताओ...", "यक़ीन नहीं होगा...").
+- At least 3 scenes are a CHARACTER speaking their own line in first person, full of emotion (set speaker = that cast id),
+  e.g. "हाय! मेरा घर... सब ख़त्म हो गया!" or "डरो मत, मैं तुम्हारी मदद करूँगी!". In true_story these are only simple
+  emotional reactions true to the facts, never invented facts or quotes presented as real statements.
+- Set mood on every scene to match the line (suspense, whisper, excited, sad, shout, scary, wonder, happy, angry, normal) and vary it:
+  never the same mood more than 2 scenes in a row. Build the energy up toward the cliffhanger.
 
 HOOK: scene 1 must stop the scroll in under 2 seconds: start mid-action or with a shocking fact/question
 (e.g. "1996 में एवरेस्ट पर एक आदमी मरा हुआ मान लिया गया... फिर वो खुद चलकर लौटा।"). Never start with "आज हम..." or greetings.

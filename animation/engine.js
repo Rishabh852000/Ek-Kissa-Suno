@@ -553,6 +553,11 @@ function render(t) {
     if (cm.kind === 'ghost' || cm.kind === 'genie') return { id: c.id, ghost: true, genie: cm.kind === 'genie', action: c.action, ...ghostState(c, sc, t) };
     return { id: c.id, look: cm.look, robot: cm.kind === 'robot', action: c.action, ...actorState(c, sc, t) };
   });
+  // characters in one scene always stand close enough to stay big on screen (max ~320 px apart: a vertical frame is narrow)
+  if (actors.length > 1) {
+    const xs = actors.map(a => a.x), mid = (Math.min(...xs) + Math.max(...xs)) / 2, spread = Math.max(...xs) - Math.min(...xs);
+    if (spread > 260) for (const a of actors) a.x = mid + (a.x - mid) * 260 / spread;
+  }
   const focus = actors.find(a => a.id === spec.focus) || actors[0];
   const avgX = actors.length ? actors.reduce((s, a) => s + a.x, 0) / actors.length : 1080;
   const fX = focus ? focus.x : 1080, k = ease(sc.p);
@@ -560,7 +565,7 @@ function render(t) {
   // camera
   let cx, cy, z;
   switch (spec.camera) {
-    case 'wide': cx = avgX; cy = GROUND - 260; z = lerp(1.2, 1.3, k); break;
+    case 'wide': cx = avgX; cy = GROUND - 240; z = lerp(1.35, 1.5, k); break;
     case 'close': cx = fX + 10; cy = GROUND - (focus && focus.P ? focus.P.hipH + 100 : 180); z = lerp(2.45, 2.75, k); break;
     case 'zoom_in': cx = lerp(avgX, fX + 10, k); cy = lerp(GROUND - 280, GROUND - 170, k); z = lerp(1.2, 2.4, k); break;
     case 'pan': cx = lerp(fX - 380, fX + 380, k); cy = GROUND - 180; z = 1.35; break;
@@ -573,19 +578,31 @@ function render(t) {
     case 'orbit': cx = fX + Math.sin(sc.p * Math.PI - Math.PI / 2) * 260; cy = GROUND - 170; z = 1.7 + 0.15 * Math.sin(sc.p * Math.PI); break;
     default: cx = fX + 10; cy = GROUND - 150; z = lerp(1.55, 1.72, k);
   }
-  // dutch angle: orbit swings, tense scenes lean
-  let rot = spec.camera === 'orbit' ? lerp(-4, 4, k) : 0;
+  // dialogue: the camera moves in on whoever is speaking (over-the-shoulder style)
+  const spk = actors.find(a => a.id === spec.speaker);
+  const talkShot = spk && ['medium', 'wide', 'follow', 'pan'].includes(spec.camera);
+  if (talkShot) { const side = sc.i % 2 ? 1 : -1; cx = lerp(spk.x + side * 140, spk.x + side * 40, k); cy = GROUND - 175; z = lerp(1.95, 2.3, k); }
+  // camera roll: every move carries a slow tilt so no shot is ever flat; orbit swings, tense scenes lean
+  const sgn = sc.i % 2 ? 1 : -1;
+  const ROLL = { orbit: lerp(-5, 5, k), dolly: lerp(-2.5, 2.5, k) * sgn, crane_up: lerp(0, -3.5, k) * sgn, crane_down: lerp(4, 0, k) * sgn,
+    zoom_in: lerp(0, 2.5, k) * sgn, zoom_out: lerp(-3, 0, k) * sgn, pan: lerp(-1.8, 1.8, k), close: 1.5 * sgn, crash_zoom: 3 * sgn * easeOut(seg(sc.p, 0.02, 0.22)),
+    follow: Math.sin(t * 1.3) * 1.2, wide: lerp(-1, 1, k) * sgn };
+  let rot = talkShot ? lerp(2, 0.5, k) * sgn : (ROLL[spec.camera] ?? lerp(-1.2, 1.2, k) * sgn);
   if (fx_.some(e => ['shake', 'heartbeat', 'red_flash'].includes(e))) rot += 3 * Math.sin(sc.p * Math.PI);
   // keep everyone in frame (except in close-ups)
   const HERO = ['phone_viral', 'tv_news', 'rocket', 'trophy', 'magic_lamp', 'treasure', 'car'];
   const heroX = (spec.props || []).filter(p => HERO.includes(p.type)).map(p => sx(p.x));
-  if (actors.length + heroX.length > 1 && !['close', 'crash_zoom'].includes(spec.camera)) {
+  if (!talkShot && actors.length + heroX.length > 1 && !['close', 'crash_zoom'].includes(spec.camera)) {
     const xs = actors.map(a => a.x).concat(heroX), lo = Math.min(...xs), hi = Math.max(...xs);
-    z = Math.min(z, 1080 / (hi - lo + 420)); cx = (lo + hi) / 2;
+    z = Math.max(Math.min(z, 1080 / (hi - lo + 340)), 1.7); cx = (lo + hi) / 2;
   }
   z *= 1 + 0.09 * (1 - easeOut(seg(sc.dt, 0, 0.35)));              // punch-in on every cut
-  const whip = sc.i > 0 ? 1 - easeOut(seg(sc.dt, 0, 0.22)) : 0;       // whip-pan into every new scene
-  cx += whip * (sc.i % 2 ? 1 : -1) * 420 / z;
+  // transitions into every new scene, in rotation: whip-pan, spin-zoom, vertical whip
+  const whip = sc.i > 0 ? 1 - easeOut(seg(sc.dt, 0, sc.i % 3 === 1 ? 0.32 : 0.22)) : 0;
+  const tr = sc.i % 3;
+  if (tr === 0) cx += whip * sgn * 420 / z;
+  else if (tr === 1) { rot += whip * 16 * sgn; z *= 1 + 0.35 * whip; }
+  else cy += whip * 380 / z;
   cx += Math.sin(t * 0.7) * 8; cy += Math.cos(t * 0.9) * 6;           // handheld drift
   const half = 540 / z; cx = clamp(cx, WORLD_L + half, WORLD_R - half);
   const shake = fx_.includes('shake') ? 9 * (1 - seg(sc.p, 0.2, 1) * .6) : 0;
@@ -596,7 +613,7 @@ function render(t) {
     <radialGradient id="vig" cx=".5" cy=".47" r=".78"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="${set.spooky ? .82 : .55}"/></radialGradient>
     <filter id="farblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="${(2 + z) .toFixed(1)}"/></filter>
     <filter id="fgblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
-    <filter id="whipblur" x="-10%" y="0" width="120%" height="100%"><feGaussianBlur stdDeviation="${(whip * 38).toFixed(1)} 0"/></filter></defs>
+    <filter id="whipblur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${tr === 0 ? (whip * 38).toFixed(1) + ' 0' : tr === 1 ? (whip * 14).toFixed(1) : '0 ' + (whip * 34).toFixed(1)}"/></filter></defs>
     <rect width="1080" height="1920" fill="url(#sky)"/>`;
   if (!set.interior && spec.time === 'night') {
     for (let i = 0; i < 60; i++) g += `<circle cx="${rnd(i) * 1080}" cy="${rnd(i + 99) * 900}" r="${1 + rnd(i + 7) * 2}" fill="#fff" opacity="${0.4 + 0.6 * Math.abs(Math.sin(t * 2 + i))}"/>`;
@@ -606,7 +623,12 @@ function render(t) {
   g += `<g ${whip > 0.04 ? 'filter="url(#whipblur)"' : ''}><g transform="${cam}">`;
   if (set.far) g += `<g transform="translate(${(cx - 1080) * 0.45} ${(cy - 1300) * 0.3})" filter="url(#farblur)">${set.far(t)}</g>`;
   g += set.near(t);
-  for (const pr of spec.props || []) if (PROPS[pr.type]) g += PROPS[pr.type](sx(pr.x), t);
+  for (const pr of spec.props || []) if (PROPS[pr.type]) {
+    let px = sx(pr.x);
+    if (['magic_lamp', 'treasure', 'candle', 'rock', 'campfire', 'trophy', 'phone_viral', 'tv_news'].includes(pr.type))
+      for (const a of actors) if (Math.abs(a.x - px) < 110) px = a.x + (px >= a.x ? 110 : -110);
+    g += PROPS[pr.type](px, t);
+  }
   if (!set.interior && (spec.weather === 'fog' || set.spooky)) g += fogLayer(t);   // fog behind the actors
   // people first, ghosts on top
   for (const a of actors.filter(a => !a.ghost)) {

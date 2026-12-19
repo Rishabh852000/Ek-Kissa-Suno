@@ -137,6 +137,34 @@ def _sound(ep: Episode, starts: list[float], durs: list[float], total: float, wo
     return work / "sfx.wav"
 
 
+# ---------------------------------------------------------------- voice acting
+# mood -> (rate change in %, pitch in Hz, volume in %) on top of the base voice rate
+MOODS = {"normal": (0, 0, 0), "excited": (8, 6, 10), "happy": (4, 5, 5), "wonder": (-6, 3, 0), "suspense": (-12, -4, -6),
+         "whisper": (-14, -3, -25), "sad": (-16, -7, -8), "angry": (4, -5, 15), "shout": (6, 4, 20), "scary": (-14, -9, -4)}
+
+
+def voice_for(cfg: dict, ep: Episode, sc) -> dict:
+    """Edge voice settings for one scene: the narrator, or a character's own voice, coloured by the scene's mood."""
+    base = int(str(cfg["series"].get("voice_rate", "+15%")).strip("%+") or 0)
+    rate, pitch, vol = MOODS.get(getattr(sc, "mood", "normal"), (0, 0, 0))
+    voice = cfg["voice"]["edge_voice"]
+    who = next((c for c in ep.cast if c.id == getattr(sc, "speaker", "narrator")), None)
+    if who is not None:
+        if who.kind == "genie":
+            pitch -= 14; rate -= 4
+        elif who.kind == "ghost":
+            pitch -= 18; rate -= 10
+        elif who.kind == "robot":
+            pitch -= 8; rate -= 6
+        else:
+            if who.look.gender == "female":
+                voice = cfg["voice"].get("edge_voice_female", "hi-IN-SwaraNeural")
+            pitch += {"child": 22, "young": 6, "adult": 0, "old": -10}[who.look.age]
+            rate += {"child": 4, "young": 2, "adult": 0, "old": -10}[who.look.age]
+    r = base + rate
+    return {"voice": voice, "rate": f"{r:+d}%", "pitch": f"{pitch:+d}Hz", "volume": f"{vol:+d}%"}
+
+
 # ---------------------------------------------------------------- main
 def render_episode(cfg: dict, ep: Episode, work: Path) -> dict:
     work.mkdir(parents=True, exist_ok=True)
@@ -146,7 +174,7 @@ def render_episode(cfg: dict, ep: Episode, work: Path) -> dict:
     # 1) voice per scene -> timeline
     t, scenes, starts, durs, scene_words, wavs, spans = 0.0, [], [], [], [], [], []
     for i, sc in enumerate(ep.scenes):
-        a = synthesize(vcfg_all, sc.narration, work / f"v{i:02d}.mp3")
+        a = synthesize(vcfg_all, sc.narration, work / f"v{i:02d}.mp3", **voice_for(cfg, ep, sc))
         d = a.duration + GAP + (END_HOLD if i == len(ep.scenes) - 1 else 0)
         wav = work / f"v{i:02d}.wav"
         run(["ffmpeg", "-y", "-v", "error", "-i", a.path, "-af", f"apad=whole_dur={d:.3f}", "-t", f"{d:.3f}", "-ar", "48000", "-ac", "2", wav])
