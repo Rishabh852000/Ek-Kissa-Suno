@@ -566,7 +566,9 @@ function render(t) {
   let cx, cy, z;
   switch (spec.camera) {
     case 'wide': cx = avgX; cy = GROUND - 240; z = lerp(1.35, 1.5, k); break;
-    case 'close': cx = fX + 10; cy = GROUND - (focus && focus.P ? focus.P.hipH + 100 : 180); z = lerp(2.45, 2.75, k); break;
+    case 'close': cx = fX + 10;
+      if (focus && focus.ghost) { cy = GROUND - 330; z = lerp(1.75, 1.95, k); }                    // genies/ghosts are tall: frame the face
+      else { cy = GROUND - (focus && focus.P ? focus.P.hipH + 100 : 180); z = lerp(2.45, 2.75, k); } break;
     case 'zoom_in': cx = lerp(avgX, fX + 10, k); cy = lerp(GROUND - 280, GROUND - 170, k); z = lerp(1.2, 2.4, k); break;
     case 'pan': cx = lerp(fX - 380, fX + 380, k); cy = GROUND - 180; z = 1.35; break;
     case 'follow': cx = fX + 60; cy = GROUND - 150; z = 1.55; break;
@@ -647,9 +649,11 @@ function render(t) {
       const think = spec.bubble.kind === 'think';
       const bs = clamp(1.5 / z + .3, .55, 1.1) * (think ? .72 : 1), half = (bw / 2 + (think ? 80 : 34)) * bs, pad = 24 / z;
       const bx = clamp(who.x + 40, cx - 540 / z + half + pad, cx + 540 / z - half - pad);   // never cut at the screen edge
+      // never above the title plate (screen y ~360): clamp in world units
+      const topY = cy + (360 - 960) / z + (think ? 115 : 80) * bs;
       g += think
-        ? thought(bx, GROUND - (who.ghost ? 440 : 345), spec.bubble.text, bk * bs, bw, (who.x - bx) / Math.max(bs, .3), t)
-        : bubble(bx, GROUND - (who.ghost ? 430 : 330), spec.bubble.text, bk * bs, bw); }
+        ? thought(bx, Math.max(GROUND - (who.ghost ? 440 : 345), topY), spec.bubble.text, bk * bs, bw, (who.x - bx) / Math.max(bs, .3), t)
+        : bubble(bx, Math.max(GROUND - (who.ghost ? 430 : 330), topY), spec.bubble.text, bk * bs, bw); }
   }
   g += `</g>`;
   g += foreground(spec.setting, cx, z, t) + `</g>`;
