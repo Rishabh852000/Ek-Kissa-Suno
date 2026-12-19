@@ -17,12 +17,14 @@ channel:
 style: "animated"
 
 series:
-  # one Short per day, rotating through these series (each runs as Part 1, 2, 3...)
-  rotation: ["true_story", "magic", "trending"]   # "horror" also available
+  # one Short per day, alternating these series (each story runs as Part 1, 2, 3...)
+  rotation: ["true_story", "trending"]   # also available: "magic", "horror"
+  stop_after_episodes: 30   # 30-day trial: stops making videos after 30 (0 = never stop)
+  post_time_ist: "7 PM"     # told to the AI for captions ("Part 2 परसों शाम 7 बजे"); the real time is the cron in daily.yml
   target_seconds: 60
   scenes_min: 11
   scenes_max: 14
-  target_words: 150
+  target_words: 135                 # ~60 s at the +15% voice rate
   voice_rate: "+15%"                # faster narration = less boring
   sfx_volume: 0.35                  # wind / rain / thunder / heartbeat / whoosh
 

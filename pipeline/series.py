@@ -72,7 +72,8 @@ class SceneSpec(BaseModel):
     setting: Setting
     time: Literal["day", "dusk", "night"]
     weather: Literal["none", "rain", "snow", "blizzard", "fog"]
-    camera: Literal["wide", "medium", "close", "zoom_in", "pan", "follow"]
+    camera: Literal["wide", "medium", "close", "zoom_in", "zoom_out", "crash_zoom", "pan", "dolly", "follow",
+                    "crane_up", "crane_down", "orbit"]
     focus: str = Field(description="cast id the camera focuses on")
     characters: list[SceneChar] = Field(description="1-3 characters visible in this scene")
     props: list[Prop]
@@ -90,11 +91,13 @@ class Episode(BaseModel):
     is_fiction: bool
     cast: list[CastMember]
     scenes: list[SceneSpec]
-    youtube_title: str = Field(description="curiosity title in Hindi, include 'Part N' (English word 'Part'), under 70 characters")
-    description: str
-    tags: list[str]
-    hashtags: list[str]
-    instagram_caption: str
+    youtube_title: str = Field(description="see PACKAGING rules")
+    description: str = Field(description="2-3 short Hindi lines teasing the story (no spoilers of the twist) + question for comments")
+    tags: list[str] = Field(description="10-15 search tags, Hindi + Hinglish + English")
+    hashtags: list[str] = Field(description="see PACKAGING rules")
+    instagram_caption: str = Field(description="see PACKAGING rules")
+    cover_scene: int = Field(description="0-based index of the most dramatic, visually striking scene: used as the cover image")
+    cover_text: str = Field(description="2-4 word Devanagari cover hook, huge text on the thumbnail, e.g. 'वो ज़िंदा था!'")
     story_so_far: str = Field(description="English summary of everything that happened up to the end of THIS part (for writing the next part)")
     next_part_plan: str = Field(description="English: what happens in the next part (empty if final part)")
     sources: list[str] = Field(description="true_story/trending: where the facts are documented; horror: empty")
@@ -138,7 +141,12 @@ KIT = """ANIMATION KIT (you can only use these building blocks):
 - settings: mountain_snow, city, village, haveli (old haunted mansion, outside), room (old bedroom interior with window, bed, door, portrait), forest, office,
   palace (fairy-tale castle outside), magic_forest (glowing mushrooms, fireflies)
 - time: day | dusk | night. weather: none | rain | snow | blizzard | fog
-- camera: wide (establishing), medium, close (face), zoom_in (dramatic push), pan, follow (moving character)
+- camera: wide (establishing), medium (slow push-in), close (face), zoom_in (slow dramatic push), zoom_out (reveal: from a face
+  out to the whole scene), crash_zoom (sudden fast zoom onto the focus: shocks, twists), pan, dolly (sideways tracking with
+  strong parallax), follow (moving character), crane_up (camera rises away: endings, loneliness, scale), crane_down (descends
+  onto the subject: arrivals, openings), orbit (swings around the focus with a tilt: tension, big decisions)
+  Use at least 6 different camera moves per episode and never the same move twice in a row. Scene 1 should usually be
+  crash_zoom, crane_down or zoom_out for a strong opening.
 - actions (people): stand, walk, run (use to_x), talk (mouth + gestures), point, shock (jump, arms up), scared (trembling crouch),
   fall (collapses), lie, sleep, sit, get_up, kneel, cry, look_back
 - cast_spell (person raises a hand, glitter swirls from it)
@@ -199,6 +207,20 @@ setting often, use actions and expressions, a bubble now and then, effects for t
 VISUAL VARIETY: use at least 3 different settings (and change time of day) across the episode; never more than 4 scenes in a row
 in the same setting. Characters who share a scene stand close together (x values within 0.35 of each other) so they stay big on screen.
 {final_rule}
+
+HOOK: scene 1 must stop the scroll in under 2 seconds: start mid-action or with a shocking fact/question
+(e.g. "1996 में एवरेस्ट पर एक आदमी मरा हुआ मान लिया गया... फिर वो खुद चलकर लौटा।"). Never start with "आज हम..." or greetings.
+
+PACKAGING (for maximum reach in India; videos go out on alternate days at {cfg['series'].get('post_time_ist', '7 PM')} IST,
+so the next part of this story comes out in {len(cfg['series']['rotation'])} days):
+- youtube_title: under 60 characters, Hindi (Devanagari) with a curiosity gap, ends with "| Part N" (English word Part), max 1 emoji.
+  Do not reveal the twist. Example: "मरा हुआ आदमी बर्फ़ से उठकर चल पड़ा 😱 | Part 1"
+- instagram_caption: line 1 = a hook under 90 characters; line 2-3 = teaser; then a question that invites comments
+  (e.g. "आप उसकी जगह होते तो क्या करते? 👇"); then when the next part comes ("Part 2 परसों शाम 7 बजे"); no hashtags inside.
+- hashtags: 6-8 total: #shorts and #reels, 2 broad Hindi ones (#hindi #hindikahani or #hindinews), 2-3 topic-specific ones
+  (person/place/event, Latin letters, no spaces). No banned/spammy tags like #viral #fyp #foryou.
+- cover_scene and cover_text: the single most dramatic moment and a 2-4 word hook that makes people tap.
+- Facts in packaging follow the same rules as the story: true stories and news must stay accurate; never clickbait with false claims.
 
 {KIT}
 

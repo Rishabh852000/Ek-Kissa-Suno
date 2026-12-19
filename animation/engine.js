@@ -446,6 +446,59 @@ function partStamp(EP, t) {
 }
 
 // ---------------------------------------------------------------- frame
+// ---------------------------------------------------------------- cinematic layers
+const GRADE = { day: ['#ffb36b', 0.07, '#2b6cff', 0.05], dusk: ['#ff6a3d', 0.16, '#5b2b8c', 0.14], night: ['#1fa3a3', 0.10, '#0b1240', 0.22] };
+function grade(time) {           // warm top / cool bottom colour grade
+  const [c1, a1, c2, a2] = GRADE[time] || GRADE.night;
+  return `<defs><linearGradient id="grd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}" stop-opacity="${a1}"/>
+    <stop offset=".5" stop-color="${c1}" stop-opacity="0"/><stop offset="1" stop-color="${c2}" stop-opacity="${a2}"/></linearGradient></defs>
+    <rect width="1080" height="1920" fill="url(#grd)"/>`;
+}
+function godRays(t, time) {
+  if (time === 'night') return '';
+  const c = time === 'dusk' ? '#ffd08a' : '#fffbe0';
+  let s = '';
+  for (let i = 0; i < 5; i++) {
+    const x = 120 + i * 210 + Math.sin(t * 0.3 + i) * 40, w = 70 + rnd(i + 3) * 90;
+    s += `<path d="M${x - 260} -40 L${x - 260 + w} -40 L${x + 260 + w * 2} 1500 L${x + 260} 1500 Z" fill="${c}" opacity="${0.05 + 0.03 * Math.sin(t * 0.8 + i * 2)}"/>`;
+  }
+  return s;
+}
+let GRAIN = '';
+function grain(t) {              // light film grain: cheap random specks, new pattern every 2 frames
+  const f = Math.floor(t * 15);
+  let s = '';
+  for (let i = 0; i < 220; i++) {
+    const x = rnd(i * 7 + f * 131) * 1080, y = rnd(i * 13 + f * 71) * 1920, w = 2 + rnd(i + f) * 3;
+    s += `<rect x="${x}" y="${y}" width="${w}" height="${w}" fill="${i % 2 ? '#fff' : '#000'}" opacity=".10"/>`;
+  }
+  return s;
+}
+// blurred foreground silhouettes that slide faster than the world: 2D parallax that reads as 3D depth
+function foreground(setting, cx, z, t) {
+  const shapes = {
+    forest: i => `<path d="M0 0 Q60 -260 20 -520 Q120 -300 150 0 Z" fill="#0d1a12"/><ellipse cx="60" cy="-520" rx="120" ry="90" fill="#0f2416"/>`,
+    magic_forest: i => `<path d="M0 0 Q60 -260 20 -520 Q120 -300 150 0 Z" fill="#160f2e"/><ellipse cx="60" cy="-520" rx="120" ry="90" fill="#1f1646"/>`,
+    village: i => i % 2 ? `<path d="M0 0 Q40 -160 10 -300 M30 0 Q90 -200 70 -330 M60 0 Q120 -150 140 -260" stroke="#2e4a1d" stroke-width="16" fill="none" stroke-linecap="round"/>`
+                        : `<ellipse cx="60" cy="-40" rx="170" ry="80" fill="#3b2a1a"/>`,
+    mountain_snow: i => `<path d="M-60 0 Q0 -200 120 -230 Q230 -180 260 0 Z" fill="#dfe6f7"/>`,
+    city: i => i % 2 ? `<rect x="0" y="-700" width="44" height="700" fill="#14161f"/><rect x="-30" y="-720" width="110" height="24" fill="#14161f"/>`
+                     : `<rect x="-40" y="-120" width="260" height="120" rx="20" fill="#1a1c26"/>`,
+    palace: i => `<ellipse cx="60" cy="-60" rx="180" ry="110" fill="#24461f"/>`,
+    haveli: i => `<path d="M0 0 L10 -380 M10 -250 L-60 -330 M8 -300 L70 -380" stroke="#07060b" stroke-width="22" stroke-linecap="round"/>`,
+    room: i => i % 2 ? `<rect x="0" y="-900" width="140" height="900" fill="#1a1020"/>` : `<rect x="-40" y="-260" width="300" height="260" rx="30" fill="#1d1418"/>`,
+    office: i => `<rect x="0" y="-380" width="60" height="380" fill="#1b2230"/><ellipse cx="30" cy="-420" rx="110" ry="70" fill="#1f3b2a"/>`,
+  }[setting];
+  if (!shapes) return '';
+  let s = '';
+  const period = 3400, speed = 1.7 * z;
+  for (let i = 0; i < 2; i++) {                      // two shapes, low in the frame, sliding past the corners
+    const x = ((i * 1700 - cx * speed) % period + period) % period - 600;
+    s += `<g transform="translate(${x} ${2080 + i * 30}) scale(${0.85 + i * 0.2})">${shapes(i)}</g>`;
+  }
+  return `<g filter="url(#fgblur)" opacity=".85">${s}</g>`;
+}
+
 function render(t) {
   const EP = window.EP, S = window.SCENES, sc = sceneAt(t), spec = EP.scenes[sc.i];
   const set = SETTINGS[spec.setting] || SETTINGS.village;
@@ -471,30 +524,44 @@ function render(t) {
     case 'zoom_in': cx = lerp(avgX, fX + 10, k); cy = lerp(GROUND - 280, GROUND - 170, k); z = lerp(1.2, 2.4, k); break;
     case 'pan': cx = lerp(fX - 380, fX + 380, k); cy = GROUND - 180; z = 1.35; break;
     case 'follow': cx = fX + 60; cy = GROUND - 150; z = 1.55; break;
+    case 'zoom_out': cx = lerp(fX + 10, avgX, k); cy = lerp(GROUND - 190, GROUND - 300, k); z = lerp(2.6, 1.15, k); break;      // reveal
+    case 'crane_up': cx = avgX; cy = lerp(GROUND - 40, GROUND - 480, k); z = lerp(1.6, 1.2, k); break;                         // rise up and away
+    case 'crane_down': cx = fX; cy = lerp(GROUND - 620, GROUND - 170, k); z = lerp(1.15, 1.7, k); break;                       // descend onto the subject
+    case 'dolly': cx = lerp(fX - 300, fX + 220, k); cy = GROUND - 170; z = lerp(1.65, 1.95, k); break;                          // sideways track + push
+    case 'crash_zoom': { const q = easeOut(seg(sc.p, 0.02, 0.22)); cx = lerp(avgX, fX + 10, q); cy = lerp(GROUND - 280, GROUND - 175, q); z = lerp(1.15, 2.7, q); break; }
+    case 'orbit': cx = fX + Math.sin(sc.p * Math.PI - Math.PI / 2) * 260; cy = GROUND - 170; z = 1.7 + 0.15 * Math.sin(sc.p * Math.PI); break;
     default: cx = fX + 10; cy = GROUND - 150; z = lerp(1.55, 1.72, k);
   }
+  // dutch angle: orbit swings, tense scenes lean
+  let rot = spec.camera === 'orbit' ? lerp(-4, 4, k) : 0;
+  if (fx_.some(e => ['shake', 'heartbeat', 'red_flash'].includes(e))) rot += 3 * Math.sin(sc.p * Math.PI);
   // keep everyone in frame (except in close-ups)
-  if (actors.length > 1 && spec.camera !== 'close') {
+  if (actors.length > 1 && !['close', 'crash_zoom'].includes(spec.camera)) {
     const xs = actors.map(a => a.x), lo = Math.min(...xs), hi = Math.max(...xs);
     z = Math.min(z, 1080 / (hi - lo + 420)); cx = (lo + hi) / 2;
   }
   z *= 1 + 0.09 * (1 - easeOut(seg(sc.dt, 0, 0.35)));              // punch-in on every cut
+  const whip = sc.i > 0 ? 1 - easeOut(seg(sc.dt, 0, 0.22)) : 0;       // whip-pan into every new scene
+  cx += whip * (sc.i % 2 ? 1 : -1) * 420 / z;
   cx += Math.sin(t * 0.7) * 8; cy += Math.cos(t * 0.9) * 6;           // handheld drift
   const half = 540 / z; cx = clamp(cx, WORLD_L + half, WORLD_R - half);
   const shake = fx_.includes('shake') ? 9 * (1 - seg(sc.p, 0.2, 1) * .6) : 0;
-  const cam = `translate(${540 + Math.sin(t * 41) * shake} ${960 + Math.cos(t * 33) * shake}) scale(${z}) translate(${-cx} ${-cy})`;
+  const cam = `translate(${540 + Math.sin(t * 41) * shake} ${960 + Math.cos(t * 33) * shake}) rotate(${rot}) scale(${z}) translate(${-cx} ${-cy})`;
 
   // ---- draw
   let g = `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L.top}"/><stop offset="1" stop-color="${L.bot}"/></linearGradient>
-    <radialGradient id="vig" cx=".5" cy=".47" r=".78"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="${set.spooky ? .8 : .45}"/></radialGradient></defs>
+    <radialGradient id="vig" cx=".5" cy=".47" r=".78"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="${set.spooky ? .82 : .55}"/></radialGradient>
+    <filter id="farblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="${(2 + z) .toFixed(1)}"/></filter>
+    <filter id="fgblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="whipblur" x="-10%" y="0" width="120%" height="100%"><feGaussianBlur stdDeviation="${(whip * 38).toFixed(1)} 0"/></filter></defs>
     <rect width="1080" height="1920" fill="url(#sky)"/>`;
   if (!set.interior && spec.time === 'night') {
     for (let i = 0; i < 60; i++) g += `<circle cx="${rnd(i) * 1080}" cy="${rnd(i + 99) * 900}" r="${1 + rnd(i + 7) * 2}" fill="#fff" opacity="${0.4 + 0.6 * Math.abs(Math.sin(t * 2 + i))}"/>`;
     g += moon(800 - (cx - 1080) * 0.05, 330);
   }
   if (!set.interior && spec.time === 'dusk') g += `<circle cx="${760 - (cx - 1080) * 0.05}" cy="900" r="260" fill="#ffcf7a" opacity=".45"/>`;
-  g += `<g transform="${cam}">`;
-  if (set.far) g += `<g transform="translate(${(cx - 1080) * 0.45} ${(cy - 1300) * 0.3})">${set.far(t)}</g>`;
+  g += `<g ${whip > 0.04 ? 'filter="url(#whipblur)"' : ''}><g transform="${cam}">`;
+  if (set.far) g += `<g transform="translate(${(cx - 1080) * 0.45} ${(cy - 1300) * 0.3})" filter="url(#farblur)">${set.far(t)}</g>`;
   g += set.near(t);
   for (const pr of spec.props || []) if (PROPS[pr.type]) g += PROPS[pr.type](sx(pr.x), t);
   if (!set.interior && (spec.weather === 'fog' || set.spooky)) g += fogLayer(t);   // fog behind the actors
@@ -517,6 +584,8 @@ function render(t) {
       g += bubble(bx, GROUND - (who.ghost ? 430 : 330), spec.bubble.text, bk * bs, bw); }
   }
   g += `</g>`;
+  g += foreground(spec.setting, cx, z, t) + `</g>`;
+  if (!set.interior) g += godRays(t, spec.time);
 
   // ---- screen overlays
   g += weather(spec.weather, t);
@@ -531,8 +600,8 @@ function render(t) {
     g += sparkle(x, y, 6 + rnd(i + 9) * 10, ['#fff6b0', '#ff9ff3', '#7fd8ff'][i % 3], t * 60 + i * 40).replace('<path', `<path opacity="${0.4 + 0.6 * Math.abs(Math.sin(t * 3 + i))}"`);
   }
   if (fx_.includes('lightning')) for (const lp of [0.12, 0.55]) if (sc.p > lp && sc.p < lp + 0.1 / sc.dur) g += `<rect width="1080" height="1920" fill="#fff" opacity=".7"/>`;
+  g += grade(spec.time) + grain(t);
   g += `<rect width="1080" height="1920" fill="url(#vig)"/>`;
-  if (sc.dt < 0.06 && sc.i > 0) g += `<rect width="1080" height="1920" fill="#fff" opacity="${0.35 * (1 - sc.dt / 0.06)}"/>`;  // cut flash
 
   // title, cards, headline
   g += titleBlock(EP, t);
@@ -553,6 +622,13 @@ function render(t) {
       <text font-size="${more ? 90 : 110}" fill="#ffd23f" text-anchor="middle" stroke="#000" stroke-width="8" paint-order="stroke">${more ? `Part ${EP.part + 1} जल्द...` : 'समाप्त'}</text>
       <text y="90" font-size="48" fill="#fff" text-anchor="middle">Follow करें 🔔</text></g>`;
   }
-  g += partStamp(EP, t);
+  if (window.COVER) {               // thumbnail / Reels cover: no part stamp, big hook text
+    const txt = window.COVER, n = [...txt].length, fs = clamp(2100 / Math.max(n, 1), 120, 210);
+    g += `<defs><linearGradient id="cvg" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".9"/></linearGradient></defs>
+      <rect width="1080" height="1920" fill="url(#cvg)"/>
+      <g transform="translate(540 1430) rotate(-4)">
+        <rect x="${-Math.min(1000, n * fs * 0.5 + 80) / 2}" y="${fs * 0.25}" width="${Math.min(1000, n * fs * 0.5 + 80)}" height="${fs * 0.22}" fill="#e63946"/>
+        <text font-size="${fs}" font-weight="900" text-anchor="middle" fill="#ffd23f" stroke="#000" stroke-width="${fs * 0.13}" stroke-linejoin="round" paint-order="stroke">${txt}</text></g>`;
+  } else g += partStamp(EP, t);
   document.getElementById('s').innerHTML = g;
 }

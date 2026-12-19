@@ -5,77 +5,470 @@
   "total_parts": 3,
   "is_fiction": true,
   "cast": [
-    {"id": "ravi", "name": "रवि", "kind": "person",
-     "look": {"gender": "male", "age": "young", "skin": "medium", "hair": "short", "outfit": "teal", "pants": "navy", "mustache": false, "beard": false, "glasses": false}},
-    {"id": "aman", "name": "अमन", "kind": "person",
-     "look": {"gender": "male", "age": "young", "skin": "light", "hair": "cap", "outfit": "yellow", "pants": "brown", "mustache": false, "beard": false, "glasses": true}},
-    {"id": "dadi", "name": "दादी", "kind": "person",
-     "look": {"gender": "female", "age": "old", "skin": "medium", "hair": "bun", "outfit": "maroon", "pants": "maroon", "mustache": false, "beard": false, "glasses": true}},
-    {"id": "saaya", "name": "सफ़ेद साया", "kind": "ghost",
-     "look": {"gender": "female", "age": "adult", "skin": "light", "hair": "long", "outfit": "white", "pants": "white", "mustache": false, "beard": false, "glasses": false}}
+    {
+      "id": "ravi",
+      "name": "रवि",
+      "kind": "person",
+      "look": {
+        "gender": "male",
+        "age": "young",
+        "skin": "medium",
+        "hair": "short",
+        "outfit": "teal",
+        "pants": "navy",
+        "mustache": false,
+        "beard": false,
+        "glasses": false
+      }
+    },
+    {
+      "id": "aman",
+      "name": "अमन",
+      "kind": "person",
+      "look": {
+        "gender": "male",
+        "age": "young",
+        "skin": "light",
+        "hair": "cap",
+        "outfit": "yellow",
+        "pants": "brown",
+        "mustache": false,
+        "beard": false,
+        "glasses": true
+      }
+    },
+    {
+      "id": "dadi",
+      "name": "दादी",
+      "kind": "person",
+      "look": {
+        "gender": "female",
+        "age": "old",
+        "skin": "medium",
+        "hair": "bun",
+        "outfit": "maroon",
+        "pants": "maroon",
+        "mustache": false,
+        "beard": false,
+        "glasses": true
+      }
+    },
+    {
+      "id": "saaya",
+      "name": "सफ़ेद साया",
+      "kind": "ghost",
+      "look": {
+        "gender": "female",
+        "age": "adult",
+        "skin": "light",
+        "hair": "long",
+        "outfit": "white",
+        "pants": "white",
+        "mustache": false,
+        "beard": false,
+        "glasses": false
+      }
+    }
   ],
   "scenes": [
-    {"narration": "गाँव वाले कहते हैं, इस हवेली में रात को कोई ज़िंदा नहीं लौटता।", "caption_en": "Villagers say no one comes back alive from this mansion at night.",
-     "setting": "haveli", "time": "night", "weather": "fog", "camera": "zoom_in", "focus": "ravi", "characters": [], "props": [], "effects": ["lightning"], "card": null, "bubble": null, "headline": null},
-    {"narration": "लेकिन रवि ने अपने दोस्त अमन से शर्त लगा ली।", "caption_en": "But Ravi made a bet with his friend Aman.",
-     "setting": "village", "time": "dusk", "weather": "none", "camera": "medium", "focus": "ravi",
-     "characters": [{"id": "ravi", "x": 0.42, "action": "talk", "to_x": null, "facing": "right", "expression": "determined"},
-                    {"id": "aman", "x": 0.6, "action": "stand", "to_x": null, "facing": "left", "expression": "scared"}],
-     "props": [], "effects": [], "card": null, "bubble": {"by": "ravi", "text": "मैं नहीं डरता!"}, "headline": null},
-    {"narration": "दादी ने रोका, बेटा, उस हवेली के पास भी मत जाना!", "caption_en": "Grandma warned him: son, don't even go near that mansion!",
-     "setting": "village", "time": "dusk", "weather": "none", "camera": "close", "focus": "dadi",
-     "characters": [{"id": "dadi", "x": 0.5, "action": "point", "to_x": null, "facing": "right", "expression": "angry"}],
-     "props": [], "effects": [], "card": null, "bubble": {"by": "dadi", "text": "मत जाना!"}, "headline": null},
-    {"narration": "पर आधी रात को, रवि अकेला जंगल के रास्ते निकल पड़ा।", "caption_en": "But at midnight, Ravi set off alone through the forest.",
-     "setting": "forest", "time": "night", "weather": "fog", "camera": "follow", "focus": "ravi",
-     "characters": [{"id": "ravi", "x": 0.2, "action": "walk", "to_x": 0.7, "facing": "auto", "expression": "determined"}],
-     "props": [], "effects": [], "card": "आधी रात...", "bubble": null, "headline": null},
-    {"narration": "हवेली के पास पहुँचते ही, दरवाज़ा अपने आप खुल गया।", "caption_en": "As he reached the mansion, the door opened by itself.",
-     "setting": "haveli", "time": "night", "weather": "fog", "camera": "medium", "focus": "ravi",
-     "characters": [{"id": "ravi", "x": 0.3, "action": "shock", "to_x": null, "facing": "right", "expression": "shocked"}],
-     "props": [{"type": "dead_tree", "x": 0.05}], "effects": ["shake", "lightning"], "card": null, "bubble": null, "headline": null},
-    {"narration": "अंदर कदम रखते ही, बत्तियाँ टिमटिमाने लगीं।", "caption_en": "The moment he stepped in, the lights began to flicker.",
-     "setting": "room", "time": "night", "weather": "none", "camera": "wide", "focus": "ravi",
-     "characters": [{"id": "ravi", "x": 0.75, "action": "walk", "to_x": 0.5, "facing": "auto", "expression": "scared"}],
-     "props": [{"type": "candle", "x": 0.3}], "effects": ["flicker"], "card": null, "bubble": null, "headline": null},
-    {"narration": "तभी खिड़की के पास, उसे कोई खड़ा दिखाई दिया।", "caption_en": "Just then, he saw someone standing by the window.",
-     "setting": "room", "time": "night", "weather": "none", "camera": "wide", "focus": "saaya",
-     "characters": [{"id": "ravi", "x": 0.25, "action": "scared", "to_x": null, "facing": "right", "expression": "scared"},
-                    {"id": "saaya", "x": 0.55, "action": "appear", "to_x": null, "facing": "left", "expression": "neutral"}],
-     "props": [], "effects": ["heartbeat"], "card": null, "bubble": null, "headline": null},
-    {"narration": "सफ़ेद कपड़े, लंबे बाल... और चेहरा पूरी तरह ढका हुआ।", "caption_en": "White clothes, long hair... and a face completely hidden.",
-     "setting": "room", "time": "night", "weather": "none", "camera": "close", "focus": "saaya",
-     "characters": [{"id": "saaya", "x": 0.55, "action": "float", "to_x": null, "facing": "left", "expression": "neutral"}],
-     "props": [], "effects": ["heartbeat", "darkness"], "card": null, "bubble": null, "headline": null},
-    {"narration": "रवि ने काँपती आवाज़ में पूछा, कौन है वहाँ?", "caption_en": "Ravi asked in a trembling voice, who's there?",
-     "setting": "room", "time": "night", "weather": "none", "camera": "close", "focus": "ravi",
-     "characters": [{"id": "ravi", "x": 0.35, "action": "talk", "to_x": null, "facing": "right", "expression": "scared"}],
-     "props": [], "effects": [], "card": null, "bubble": {"by": "ravi", "text": "क... कौन है?"}, "headline": null},
-    {"narration": "जवाब में वो साया तेज़ी से उसकी तरफ़ बढ़ने लगा!", "caption_en": "In reply, the shadow rushed towards him!",
-     "setting": "room", "time": "night", "weather": "none", "camera": "medium", "focus": "saaya",
-     "characters": [{"id": "ravi", "x": 0.2, "action": "scared", "to_x": null, "facing": "right", "expression": "scared"},
-                    {"id": "saaya", "x": 0.7, "action": "approach", "to_x": 0.38, "facing": "left", "expression": "angry"}],
-     "props": [], "effects": ["red_flash", "shake"], "card": null, "bubble": null, "headline": null},
-    {"narration": "रवि दरवाज़े की तरफ़ भागा, पर दरवाज़ा बंद हो चुका था!", "caption_en": "Ravi ran for the door, but it had already shut!",
-     "setting": "room", "time": "night", "weather": "none", "camera": "follow", "focus": "ravi",
-     "characters": [{"id": "ravi", "x": 0.45, "action": "run", "to_x": 0.88, "facing": "auto", "expression": "scared"}],
-     "props": [], "effects": ["shake"], "card": null, "bubble": null, "headline": null},
-    {"narration": "और तभी, पीछे से किसी ने धीरे से उसका नाम पुकारा... रवि...", "caption_en": "And then, someone softly called his name from behind... Ravi...",
-     "setting": "room", "time": "night", "weather": "none", "camera": "zoom_in", "focus": "ravi",
-     "characters": [{"id": "ravi", "x": 0.7, "action": "look_back", "to_x": null, "facing": "right", "expression": "shocked"},
-                    {"id": "saaya", "x": 0.45, "action": "float", "to_x": null, "facing": "right", "expression": "angry"}],
-     "props": [], "effects": ["heartbeat", "darkness", "lightning"], "card": null, "bubble": null, "headline": null},
-    {"narration": "वो आवाज़... उसकी दादी की थी! आगे क्या हुआ, पार्ट दो में।", "caption_en": "That voice... was his grandmother's! What happened next, in part two.",
-     "setting": "room", "time": "night", "weather": "none", "camera": "close", "focus": "ravi",
-     "characters": [{"id": "ravi", "x": 0.7, "action": "shock", "to_x": null, "facing": "left", "expression": "shocked"}],
-     "props": [], "effects": ["red_flash"], "card": null, "bubble": null, "headline": null}
+    {
+      "narration": "गाँव वाले कहते हैं, इस हवेली में रात को कोई ज़िंदा नहीं लौटता।",
+      "caption_en": "Villagers say no one comes back alive from this mansion at night.",
+      "setting": "haveli",
+      "time": "night",
+      "weather": "fog",
+      "camera": "zoom_in",
+      "focus": "ravi",
+      "characters": [],
+      "props": [],
+      "effects": [
+        "lightning"
+      ],
+      "card": null,
+      "bubble": null,
+      "headline": null
+    },
+    {
+      "narration": "लेकिन रवि ने अपने दोस्त अमन से शर्त लगा ली।",
+      "caption_en": "But Ravi made a bet with his friend Aman.",
+      "setting": "village",
+      "time": "dusk",
+      "weather": "none",
+      "camera": "medium",
+      "focus": "ravi",
+      "characters": [
+        {
+          "id": "ravi",
+          "x": 0.42,
+          "action": "talk",
+          "to_x": null,
+          "facing": "right",
+          "expression": "determined"
+        },
+        {
+          "id": "aman",
+          "x": 0.6,
+          "action": "stand",
+          "to_x": null,
+          "facing": "left",
+          "expression": "scared"
+        }
+      ],
+      "props": [],
+      "effects": [],
+      "card": null,
+      "bubble": {
+        "by": "ravi",
+        "text": "मैं नहीं डरता!"
+      },
+      "headline": null
+    },
+    {
+      "narration": "दादी ने रोका, बेटा, उस हवेली के पास भी मत जाना!",
+      "caption_en": "Grandma warned him: son, don't even go near that mansion!",
+      "setting": "village",
+      "time": "dusk",
+      "weather": "none",
+      "camera": "close",
+      "focus": "dadi",
+      "characters": [
+        {
+          "id": "dadi",
+          "x": 0.5,
+          "action": "point",
+          "to_x": null,
+          "facing": "right",
+          "expression": "angry"
+        }
+      ],
+      "props": [],
+      "effects": [],
+      "card": null,
+      "bubble": {
+        "by": "dadi",
+        "text": "मत जाना!"
+      },
+      "headline": null
+    },
+    {
+      "narration": "पर आधी रात को, रवि अकेला जंगल के रास्ते निकल पड़ा।",
+      "caption_en": "But at midnight, Ravi set off alone through the forest.",
+      "setting": "forest",
+      "time": "night",
+      "weather": "fog",
+      "camera": "follow",
+      "focus": "ravi",
+      "characters": [
+        {
+          "id": "ravi",
+          "x": 0.2,
+          "action": "walk",
+          "to_x": 0.7,
+          "facing": "auto",
+          "expression": "determined"
+        }
+      ],
+      "props": [],
+      "effects": [],
+      "card": "आधी रात...",
+      "bubble": null,
+      "headline": null
+    },
+    {
+      "narration": "हवेली के पास पहुँचते ही, दरवाज़ा अपने आप खुल गया।",
+      "caption_en": "As he reached the mansion, the door opened by itself.",
+      "setting": "haveli",
+      "time": "night",
+      "weather": "fog",
+      "camera": "medium",
+      "focus": "ravi",
+      "characters": [
+        {
+          "id": "ravi",
+          "x": 0.3,
+          "action": "shock",
+          "to_x": null,
+          "facing": "right",
+          "expression": "shocked"
+        }
+      ],
+      "props": [
+        {
+          "type": "dead_tree",
+          "x": 0.05
+        }
+      ],
+      "effects": [
+        "shake",
+        "lightning"
+      ],
+      "card": null,
+      "bubble": null,
+      "headline": null
+    },
+    {
+      "narration": "अंदर कदम रखते ही, बत्तियाँ टिमटिमाने लगीं।",
+      "caption_en": "The moment he stepped in, the lights began to flicker.",
+      "setting": "room",
+      "time": "night",
+      "weather": "none",
+      "camera": "wide",
+      "focus": "ravi",
+      "characters": [
+        {
+          "id": "ravi",
+          "x": 0.75,
+          "action": "walk",
+          "to_x": 0.5,
+          "facing": "auto",
+          "expression": "scared"
+        }
+      ],
+      "props": [
+        {
+          "type": "candle",
+          "x": 0.3
+        }
+      ],
+      "effects": [
+        "flicker"
+      ],
+      "card": null,
+      "bubble": null,
+      "headline": null
+    },
+    {
+      "narration": "तभी खिड़की के पास, उसे कोई खड़ा दिखाई दिया।",
+      "caption_en": "Just then, he saw someone standing by the window.",
+      "setting": "room",
+      "time": "night",
+      "weather": "none",
+      "camera": "wide",
+      "focus": "saaya",
+      "characters": [
+        {
+          "id": "ravi",
+          "x": 0.25,
+          "action": "scared",
+          "to_x": null,
+          "facing": "right",
+          "expression": "scared"
+        },
+        {
+          "id": "saaya",
+          "x": 0.55,
+          "action": "appear",
+          "to_x": null,
+          "facing": "left",
+          "expression": "neutral"
+        }
+      ],
+      "props": [],
+      "effects": [
+        "heartbeat"
+      ],
+      "card": null,
+      "bubble": null,
+      "headline": null
+    },
+    {
+      "narration": "सफ़ेद कपड़े, लंबे बाल... और चेहरा पूरी तरह ढका हुआ।",
+      "caption_en": "White clothes, long hair... and a face completely hidden.",
+      "setting": "room",
+      "time": "night",
+      "weather": "none",
+      "camera": "close",
+      "focus": "saaya",
+      "characters": [
+        {
+          "id": "saaya",
+          "x": 0.55,
+          "action": "float",
+          "to_x": null,
+          "facing": "left",
+          "expression": "neutral"
+        }
+      ],
+      "props": [],
+      "effects": [
+        "heartbeat",
+        "darkness"
+      ],
+      "card": null,
+      "bubble": null,
+      "headline": null
+    },
+    {
+      "narration": "रवि ने काँपती आवाज़ में पूछा, कौन है वहाँ?",
+      "caption_en": "Ravi asked in a trembling voice, who's there?",
+      "setting": "room",
+      "time": "night",
+      "weather": "none",
+      "camera": "close",
+      "focus": "ravi",
+      "characters": [
+        {
+          "id": "ravi",
+          "x": 0.35,
+          "action": "talk",
+          "to_x": null,
+          "facing": "right",
+          "expression": "scared"
+        }
+      ],
+      "props": [],
+      "effects": [],
+      "card": null,
+      "bubble": {
+        "by": "ravi",
+        "text": "क... कौन है?"
+      },
+      "headline": null
+    },
+    {
+      "narration": "जवाब में वो साया तेज़ी से उसकी तरफ़ बढ़ने लगा!",
+      "caption_en": "In reply, the shadow rushed towards him!",
+      "setting": "room",
+      "time": "night",
+      "weather": "none",
+      "camera": "medium",
+      "focus": "saaya",
+      "characters": [
+        {
+          "id": "ravi",
+          "x": 0.2,
+          "action": "scared",
+          "to_x": null,
+          "facing": "right",
+          "expression": "scared"
+        },
+        {
+          "id": "saaya",
+          "x": 0.7,
+          "action": "approach",
+          "to_x": 0.38,
+          "facing": "left",
+          "expression": "angry"
+        }
+      ],
+      "props": [],
+      "effects": [
+        "red_flash",
+        "shake"
+      ],
+      "card": null,
+      "bubble": null,
+      "headline": null
+    },
+    {
+      "narration": "रवि दरवाज़े की तरफ़ भागा, पर दरवाज़ा बंद हो चुका था!",
+      "caption_en": "Ravi ran for the door, but it had already shut!",
+      "setting": "room",
+      "time": "night",
+      "weather": "none",
+      "camera": "follow",
+      "focus": "ravi",
+      "characters": [
+        {
+          "id": "ravi",
+          "x": 0.45,
+          "action": "run",
+          "to_x": 0.88,
+          "facing": "auto",
+          "expression": "scared"
+        }
+      ],
+      "props": [],
+      "effects": [
+        "shake"
+      ],
+      "card": null,
+      "bubble": null,
+      "headline": null
+    },
+    {
+      "narration": "और तभी, पीछे से किसी ने धीरे से उसका नाम पुकारा... रवि...",
+      "caption_en": "And then, someone softly called his name from behind... Ravi...",
+      "setting": "room",
+      "time": "night",
+      "weather": "none",
+      "camera": "zoom_in",
+      "focus": "ravi",
+      "characters": [
+        {
+          "id": "ravi",
+          "x": 0.7,
+          "action": "look_back",
+          "to_x": null,
+          "facing": "right",
+          "expression": "shocked"
+        },
+        {
+          "id": "saaya",
+          "x": 0.45,
+          "action": "float",
+          "to_x": null,
+          "facing": "right",
+          "expression": "angry"
+        }
+      ],
+      "props": [],
+      "effects": [
+        "heartbeat",
+        "darkness",
+        "lightning"
+      ],
+      "card": null,
+      "bubble": null,
+      "headline": null
+    },
+    {
+      "narration": "वो आवाज़... उसकी दादी की थी! आगे क्या हुआ, पार्ट दो में।",
+      "caption_en": "That voice... was his grandmother's! What happened next, in part two.",
+      "setting": "room",
+      "time": "night",
+      "weather": "none",
+      "camera": "close",
+      "focus": "ravi",
+      "characters": [
+        {
+          "id": "ravi",
+          "x": 0.7,
+          "action": "shock",
+          "to_x": null,
+          "facing": "left",
+          "expression": "shocked"
+        }
+      ],
+      "props": [],
+      "effects": [
+        "red_flash"
+      ],
+      "card": null,
+      "bubble": null,
+      "headline": null
+    }
   ],
   "youtube_title": "पुरानी हवेली का रहस्य 😱 | Part 1 | Hindi Horror Story",
   "description": "रवि ने शर्त लगाई कि वो हवेली में पूरी रात रुकेगा... पर वहाँ कोई उसका इंतज़ार कर रहा था। (काल्पनिक कहानी)",
-  "tags": ["horror story", "hindi horror", "bhoot ki kahani", "animated story", "haveli"],
-  "hashtags": ["#HorrorStory", "#HindiStory", "#BhootKiKahani", "#AnimatedStory", "#Shorts"],
+  "tags": [
+    "horror story",
+    "hindi horror",
+    "bhoot ki kahani",
+    "animated story",
+    "haveli"
+  ],
+  "hashtags": [
+    "#HorrorStory",
+    "#HindiStory",
+    "#BhootKiKahani",
+    "#AnimatedStory",
+    "#Shorts"
+  ],
   "instagram_caption": "क्या रवि हवेली से बच पाएगा? 😨 Part 2 के लिए follow करो! 👇",
   "story_so_far": "Ravi bets Aman he will spend the night in the haunted haveli despite Grandma's warning. Inside, lights flicker, a faceless woman in white appears and rushes at him, the door shuts, and a voice calls his name - it sounds like his grandmother.",
   "next_part_plan": "Part 2: Ravi turns to find no one; he discovers an old portrait of a young woman who looks like his grandmother and learns the haveli's secret.",
-  "sources": []
+  "sources": [],
+  "cover_scene": 9,
+  "cover_text": "वो आ रही है!"
 }

@@ -39,7 +39,18 @@ def _frames(ep: Episode, scenes: list[float], total: float, out: Path) -> None:
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(ENGINE.as_uri())
         page.evaluate(f"window.EP = {ep.model_dump_json()}; window.SCENES = {json.dumps(scenes)};")
+        # cover: the most dramatic scene + big hook text. Saved as cover.jpg and used as frame 0,
+        # so Instagram/YouTube pick it as the default cover (1 frame = invisible to viewers).
+        ci = min(max(ep.cover_scene, 0), len(scenes) - 1)
+        a0 = scenes[ci - 1] if ci else 0.0
+        page.evaluate(f"window.COVER = {json.dumps(ep.cover_text)}; render({a0 + (scenes[ci] - a0) * 0.6})")
+        cover = page.screenshot(type="jpeg", quality=95)
+        (out.parent / "cover.jpg").write_bytes(cover)
+        page.evaluate("window.COVER = null")
         for i in range(n):
+            if i == 0:
+                ff.stdin.write(cover)
+                continue
             page.evaluate(f"render({i / FPS})")
             ff.stdin.write(page.screenshot(type="jpeg", quality=92))
             if errors:
@@ -65,6 +76,8 @@ AMBIENCE = {
 EVENTS = {
     "whoosh": "anoisesrc=c=white:a=0.6:r=48000:d=0.45,highpass=f=1200,lowpass=f=6000,afade=t=in:d=0.3,afade=t=out:st=0.3:d=0.15,volume=0.22",
     "thunder": "anoisesrc=c=brown:a=1:r=48000:d=2.4,lowpass=f=260,afade=t=in:d=0.05,afade=t=out:st=0.2:d=2.2,volume=1.6",
+    "boom": "aevalsrc='0.9*sin(2*PI*(70-35*t)*t)*exp(-3.2*t)':s=48000:d=1.6,lowpass=f=300",
+    "riser": "anoisesrc=c=white:a=0.5:r=48000:d=1.0,highpass=f=600,afade=t=in:d=0.95,volume=0.35",
     "chime": "aevalsrc='0.35*sin(2*PI*(1400+900*t)*t)*exp(-4*t)+0.2*sin(2*PI*2100*t)*exp(-6*t)':s=48000:d=1.2",
     "heartbeat": "aevalsrc='0.9*sin(2*PI*52*t)*exp(-22*mod(t,0.87))+0.6*sin(2*PI*48*t)*exp(-22*mod(t+0.65,0.87))':s=48000:d={d}",
 }
@@ -103,6 +116,10 @@ def _sound(ep: Episode, starts: list[float], durs: list[float], total: float, wo
     for i, (sc, a, d) in enumerate(zip(ep.scenes, starts, durs)):
         if i > 0:
             events.append(("whoosh", max(a - 0.3, 0), 0))
+        if i == 0 or sc.camera == "crash_zoom" or "shake" in sc.effects:      # cinematic impact hits
+            events.append(("boom", a + (0.05 if sc.camera != "crash_zoom" else d * 0.08), 0))
+        if i == len(ep.scenes) - 1:                                            # build-up into the cliffhanger card
+            events.append(("riser", max(a + d - 2.6, 0), 0))
         if "lightning" in sc.effects:
             events += [("thunder", a + d * 0.12 + 0.25, 0), ("thunder", a + d * 0.55 + 0.25, 0)]
         if "magic_burst" in sc.effects or any(c.action == "cast_spell" for c in sc.characters):
@@ -172,4 +189,4 @@ def render_episode(cfg: dict, ep: Episode, work: Path) -> dict:
          "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(FPS),
          "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{total:.3f}", "-movflags", "+faststart", out.name], cwd=work)
     log.info("rendered %s (%.1fs)", out, total)
-    return {"video": out, "duration": total, "thumbnail": None}
+    return {"video": out, "duration": total, "thumbnail": work / "cover.jpg"}

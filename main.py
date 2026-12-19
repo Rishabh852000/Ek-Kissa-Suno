@@ -62,6 +62,10 @@ def run_animated(cfg: dict, args, run_dir: Path, upload: bool) -> None:
     from pipeline.series import Episode, load_state, record_episode, save_state, todays_type, write_episode
 
     state = load_state()
+    limit = cfg["series"].get("stop_after_episodes", 0)
+    if limit and state["episode_count"] >= limit and not (args.episode or args.dry_run):
+        log.info("stop_after_episodes=%d reached (%d made): nothing to do. Raise it in config.yaml to continue.", limit, state["episode_count"])
+        return
     if args.episode:
         ep = Episode.model_validate_json(Path(args.episode).read_text(encoding="utf-8"))
     else:
