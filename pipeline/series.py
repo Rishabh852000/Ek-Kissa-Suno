@@ -234,7 +234,8 @@ in the same setting. Characters who share a scene stand close together (x values
 STORYTELLER VOICE (very important): this is NOT a news bulletin. Narrate like a gripping desi storyteller talking to a friend,
 full of feeling and rhythm:
 - Use spoken interjections and reactions: "अरे!", "हाय राम!", "अरे बाप रे!", "ओहो!", "उफ़्फ़...", "बस फिर क्या था...",
-  "और तभी... धड़ाम!", "सोचो ज़रा!", "पता है फिर क्या हुआ?". Use them naturally, about 1 in every 2-3 scenes.
+  "और तभी... धड़ाम!", "सोचो ज़रा!", "पता है फिर क्या हुआ?". Only 2-3 per episode, where they feel natural; never "अबे" or slang,
+  never two in a row. Correct, simple, warm Hindi (like a dadi-nani story), no made-up words.
 - Rhythm: mix very short punchy lines ("सन्नाटा।") with flowing ones; use "..." for dramatic pauses and "!" for punch.
 - Talk to the viewer sometimes ("आप ही बताओ...", "यक़ीन नहीं होगा...").
 - At least 3 scenes are a CHARACTER speaking their own line in first person, full of emotion (set speaker = that cast id),

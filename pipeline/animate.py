@@ -139,8 +139,8 @@ def _sound(ep: Episode, starts: list[float], durs: list[float], total: float, wo
 
 # ---------------------------------------------------------------- voice acting
 # mood -> (rate change in %, pitch in Hz, volume in %) on top of the base voice rate
-MOODS = {"normal": (0, 0, 0), "excited": (8, 6, 10), "happy": (4, 5, 5), "wonder": (-6, 3, 0), "suspense": (-12, -4, -6),
-         "whisper": (-14, -3, -25), "sad": (-16, -7, -8), "angry": (4, -5, 15), "shout": (6, 4, 20), "scary": (-14, -9, -4)}
+MOODS = {"normal": (0, 0, 0), "excited": (8, 6, 10), "happy": (4, 5, 5), "wonder": (-3, 3, 0), "suspense": (-6, -4, -6),
+         "whisper": (-7, -3, -25), "sad": (-8, -7, -8), "angry": (4, -5, 15), "shout": (6, 4, 20), "scary": (-7, -9, -4)}
 
 
 def voice_for(cfg: dict, ep: Episode, sc) -> dict:

@@ -1,0 +1,523 @@
+{
+ "series_type": "magic",
+ "story_title": "बादल बाबा",
+ "part": 1,
+ "total_parts": 5,
+ "is_fiction": true,
+ "cast": [
+  {
+   "id": "gauri",
+   "name": "गौरी",
+   "kind": "person",
+   "look": {
+    "gender": "female",
+    "age": "child",
+    "skin": "medium",
+    "hair": "long",
+    "outfit": "yellow",
+    "pants": "red",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "maa",
+   "name": "माँ",
+   "kind": "person",
+   "look": {
+    "gender": "female",
+    "age": "adult",
+    "skin": "medium",
+    "hair": "bun",
+    "outfit": "pink",
+    "pants": "maroon",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "badal",
+   "name": "बादल बाबा",
+   "kind": "genie",
+   "look": {
+    "gender": "male",
+    "age": "old",
+    "skin": "light",
+    "hair": "turban",
+    "outfit": "blue",
+    "pants": "blue",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "zamindar",
+   "name": "ज़मींदार",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "light",
+    "hair": "turban",
+    "outfit": "maroon",
+    "pants": "black",
+    "mustache": true,
+    "beard": false,
+    "glasses": false
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "narration": "सोचो... एक गाँव, जहाँ तीन साल से बारिश नहीं हुई।",
+   "caption_en": "Imagine a village where not one drop of rain fell for three years.",
+   "setting": "village",
+   "time": "day",
+   "weather": "none",
+   "camera": "crane_down",
+   "focus": "gauri",
+   "characters": [
+    {
+     "id": "gauri",
+     "x": 0.5,
+     "action": "stand",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "dead_tree",
+     "x": 0.3
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "वहीं रहती थी गौरी... सबसे नेकदिल फूलवाली।",
+   "caption_en": "In that village lived Gauri, the kindest flower girl.",
+   "setting": "village",
+   "time": "day",
+   "weather": "none",
+   "camera": "dolly",
+   "focus": "gauri",
+   "characters": [
+    {
+     "id": "gauri",
+     "x": 0.42,
+     "action": "walk",
+     "to_x": 0.55,
+     "facing": "right",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "tree",
+     "x": 0.75
+    }
+   ],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy"
+  },
+  {
+   "narration": "पर आज उसके सारे फूल सूखकर काले पड़ गए।",
+   "caption_en": "But today, every flower in her basket had dried up.",
+   "setting": "village",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "gauri",
+   "characters": [
+    {
+     "id": "gauri",
+     "x": 0.5,
+     "action": "kneel",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "dead_tree",
+     "x": 0.68
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad"
+  },
+  {
+   "narration": "माँ... कल भी कुछ नहीं बिका, तो खाएँगे क्या?",
+   "caption_en": "Mother, if nothing sells tomorrow, what will we eat?",
+   "setting": "room",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "gauri",
+   "characters": [
+    {
+     "id": "gauri",
+     "x": 0.45,
+     "action": "talk",
+     "to_x": null,
+     "facing": "right",
+     "expression": "sad"
+    },
+    {
+     "id": "maa",
+     "x": 0.6,
+     "action": "sit",
+     "to_x": null,
+     "facing": "left",
+     "expression": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "candle",
+     "x": 0.75
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "gauri",
+   "mood": "sad"
+  },
+  {
+   "narration": "तभी... जंगल की तरफ़ से एक नीली रोशनी चमकी!",
+   "caption_en": "Just then, a blue light flashed from the forest!",
+   "setting": "forest",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "gauri",
+   "characters": [
+    {
+     "id": "gauri",
+     "x": 0.5,
+     "action": "shock",
+     "to_x": null,
+     "facing": "right",
+     "expression": "shocked"
+    }
+   ],
+   "props": [
+    {
+     "type": "tree",
+     "x": 0.25
+    }
+   ],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited"
+  },
+  {
+   "narration": "गौरी दबे पाँव रोशनी के पीछे चल पड़ी।",
+   "caption_en": "Gauri quietly followed the light into the forest.",
+   "setting": "magic_forest",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "follow",
+   "focus": "gauri",
+   "characters": [
+    {
+     "id": "gauri",
+     "x": 0.35,
+     "action": "walk",
+     "to_x": 0.55,
+     "facing": "right",
+     "expression": "determined"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "whisper"
+  },
+  {
+   "narration": "और वहाँ... एक सुनहरा संदूक अपने आप चमक रहा था!",
+   "caption_en": "And there, between the trees, a golden chest was glowing.",
+   "setting": "magic_forest",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "zoom_out",
+   "focus": "gauri",
+   "characters": [
+    {
+     "id": "gauri",
+     "x": 0.45,
+     "action": "point",
+     "to_x": null,
+     "facing": "right",
+     "expression": "shocked"
+    }
+   ],
+   "props": [
+    {
+     "type": "treasure",
+     "x": 0.6
+    }
+   ],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder"
+  },
+  {
+   "narration": "ये किसका है? किसी का खो तो नहीं गया?",
+   "caption_en": "Whose is this? Did some poor soul lose it?",
+   "setting": "magic_forest",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "close",
+   "focus": "gauri",
+   "characters": [
+    {
+     "id": "gauri",
+     "x": 0.45,
+     "action": "talk",
+     "to_x": null,
+     "facing": "right",
+     "expression": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "treasure",
+     "x": 0.6
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "gauri",
+   "mood": "normal"
+  },
+  {
+   "narration": "उसने जैसे ही संदूक को छुआ... धड़ाम! ढक्कन खुल गया!",
+   "caption_en": "The moment she touched it - boom! The lid flew open!",
+   "setting": "magic_forest",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "gauri",
+   "characters": [
+    {
+     "id": "gauri",
+     "x": 0.42,
+     "action": "shock",
+     "to_x": null,
+     "facing": "right",
+     "expression": "shocked"
+    }
+   ],
+   "props": [
+    {
+     "type": "treasure",
+     "x": 0.6
+    }
+   ],
+   "effects": [
+    "magic_burst",
+    "shake"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "shout"
+  },
+  {
+   "narration": "बाहर निकले बादल बाबा... नन्हे, नीले और बहुत उदास।",
+   "caption_en": "Out came Badal Baba, tiny, blue and very sad.",
+   "setting": "magic_forest",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "orbit",
+   "focus": "badal",
+   "characters": [
+    {
+     "id": "gauri",
+     "x": 0.42,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "shocked"
+    },
+    {
+     "id": "badal",
+     "x": 0.58,
+     "action": "appear",
+     "to_x": null,
+     "facing": "left",
+     "expression": "sad"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder"
+  },
+  {
+   "narration": "बिटिया... तुम्हारी सारी बारिश एक लालची ज़मींदार ने चुरा ली है।",
+   "caption_en": "Child, a greedy landlord has stolen all your village's rain.",
+   "setting": "magic_forest",
+   "time": "night",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "badal",
+   "characters": [
+    {
+     "id": "gauri",
+     "x": 0.42,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "sad"
+    },
+    {
+     "id": "badal",
+     "x": 0.56,
+     "action": "float",
+     "to_x": null,
+     "facing": "left",
+     "expression": "sad"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "badal",
+   "mood": "sad"
+  },
+  {
+   "narration": "उसे सिर्फ़ एक नेक दिल वापस ला सकता है... तुम्हारा।",
+   "caption_en": "Only one true, kind heart can bring it back. Yours.",
+   "setting": "magic_forest",
+   "time": "night",
+   "weather": "none",
+   "camera": "close",
+   "focus": "badal",
+   "characters": [
+    {
+     "id": "badal",
+     "x": 0.5,
+     "action": "float",
+     "to_x": null,
+     "facing": "left",
+     "expression": "determined"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "badal",
+   "mood": "whisper"
+  },
+  {
+   "narration": "पर वो ज़मींदार आम इंसान नहीं था... उसके पास भी जादू था!",
+   "caption_en": "But the landlord was no ordinary man... he had magic too!",
+   "setting": "palace",
+   "time": "night",
+   "weather": "none",
+   "camera": "crane_up",
+   "focus": "zamindar",
+   "characters": [
+    {
+     "id": "zamindar",
+     "x": 0.5,
+     "action": "cast_spell",
+     "to_x": null,
+     "facing": "left",
+     "expression": "angry"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "lightning"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  }
+ ],
+ "youtube_title": "तीन साल से सूखे गाँव में खुला जादुई संदूक ✨ | Part 1",
+ "description": "एक नन्ही फूलवाली, एक जादुई संदूक और चोरी हुई बारिश की कहानी। (यह एक काल्पनिक कहानी है।)\nPart 2 परसों शाम 7 बजे।",
+ "tags": [
+  "jaaduikahani",
+  "hindikahani",
+  "fairytale",
+  "pariyonkikahani",
+  "magicstory",
+  "hindistory",
+  "kahani",
+  "animation"
+ ],
+ "hashtags": [
+  "#shorts",
+  "#reels",
+  "#hindi",
+  "#hindikahani",
+  "#jaaduikahani",
+  "#fairytale",
+  "#baadalbaba"
+ ],
+ "instagram_caption": "तीन साल से एक बूँद बारिश नहीं... और फिर जंगल में चमका एक सुनहरा संदूक ✨\nनन्ही गौरी ने उसे छुआ, और बाहर निकले बादल बाबा।\nआप गौरी की जगह होते, तो संदूक खोलते या नहीं? 👇\nPart 2 परसों शाम 7 बजे",
+ "cover_scene": 9,
+ "cover_text": "बारिश चोरी हो गई!",
+ "story_so_far": "Village dry for 3 years. Kind flower girl Gauri (and her mother) are struggling. Gauri follows a blue light into the magic forest, opens a glowing golden chest, and tiny sad cloud-spirit Badal Baba comes out: a greedy zamindar stole the village's rain, and only Gauri's kind heart can bring it back. Cliffhanger: the zamindar has magic too.",
+ "next_part_plan": "Part 2: Badal Baba and Gauri travel to the zamindar's palace; Gauri sneaks in disguised as a flower seller; she sees the rain locked in giant jars; the zamindar's magic guard spots her.",
+ "sources": []
+}
