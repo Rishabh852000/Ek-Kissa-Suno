@@ -513,7 +513,7 @@ function pill(text, y, t, delay = 0) {
 // channel handle watermark: small, semi-transparent, hops between corners every 8 s so it can't simply be cropped out
 function watermark(t) {
   const h = window.HANDLE; if (!h) return '';
-  const spots = [[1040, 330, 'end'], [40, 1250, 'start'], [40, 330, 'start']];   // clear of captions and the app's buttons
+  const spots = [[1000, 420, 'end'], [60, 1250, 'start'], [80, 420, 'start']];   // clear of captions and the app's buttons
   const i = Math.floor(t / 8) % spots.length, k = t % 8, op = 0.55 * Math.min(1, k / 0.4, (8 - k) / 0.4);
   const [x, y, anchor] = spots[i];
   return `<text x="${x}" y="${y}" font-size="34" text-anchor="${anchor}" fill="#fff" opacity="${op}" stroke="#000" stroke-width="5" paint-order="stroke" font-family="Arial, sans-serif">${h}</text>`;
@@ -522,6 +522,7 @@ function watermark(t) {
 // on-screen words per language (episode.language)
 const I18N = {
   hi: { part: 'Part', soon: n => `Part ${n} जल्द...`, end: 'समाप्त', follow: 'Follow करें', like: 'Like करें', share: 'Share करें', station: 'स्टेशन', latin: false },
+  en: { part: 'Part', soon: n => `Part ${n} coming soon...`, end: 'The End', follow: 'Follow', like: 'Like', share: 'Share', station: 'Station', latin: true },
   de: { part: 'Teil', soon: n => `Teil ${n} kommt bald...`, end: 'Ende', follow: 'Folgen', like: 'Liken', share: 'Teilen', station: 'Bahnhof', latin: true } };
 const TX = () => I18N[(window.EP && window.EP.language) || 'hi'] || I18N.hi;
 const SERIAL = () => window.EP && window.EP.total_parts > 1;     // one-video stories show no part label
@@ -530,15 +531,15 @@ const SERIAL = () => window.EP && window.EP.total_parts > 1;     // one-video st
 const TITLE_COLORS = { horror: ['#ff3b3b', '#ff9a1a'], true_story: ['#ffe14d', '#ff8a00'], trending: ['#4de1ff', '#2f7bff'], magic: ['#ff9ff3', '#a259ff'] };
 function titleBlock(EP, t) {
   const [c1, c2] = TITLE_COLORS[EP.series_type] || TITLE_COLORS.true_story;
-  const n = [...EP.story_title].length, cw = TX().latin ? 0.6 : 0.52, fs = clamp((TX().latin ? 1800 : 1650) / Math.max(n, 1), 76, 136), w = Math.min(1060, n * fs * cw + 90);
+  const n = [...EP.story_title].length, cw = TX().latin ? 0.6 : 0.52, fs = clamp((TX().latin ? 1450 : 1350) / Math.max(n, 1), 64, 104), w = Math.min(900, n * fs * cw + 80);   // fits under TikTok/Reels top bar, inside the side margins
   const k = back(clamp((t - 0.1) / 0.45)), wob = Math.sin(t * 2.2) * 1.0, pulse = 1 + 0.015 * Math.sin(t * 3);
   const badgeK = SERIAL() ? back(clamp((t - 1.55) / 0.35)) : 0;
   return `<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
-    <g transform="translate(540 190) rotate(${wob}) scale(${k * pulse})">
+    <g transform="translate(540 285) rotate(${wob}) scale(${k * pulse})">
       <rect x="${-w / 2}" y="${-fs * 0.95}" width="${w}" height="${fs * 1.3}" rx="${fs * 0.3}" fill="#0b0618" opacity=".78" stroke="${c1}" stroke-width="7"/>
       <text y="${fs * 0.08}" font-size="${fs}" font-weight="900" text-anchor="middle" fill="#000" opacity=".55" transform="translate(7 8)">${EP.story_title}</text>
       <text y="${fs * 0.08}" font-size="${fs}" font-weight="900" text-anchor="middle" fill="url(#tg)" stroke="#120a0a" stroke-width="${fs * 0.14}" stroke-linejoin="round" paint-order="stroke">${EP.story_title}</text></g>
-    <g transform="translate(540 ${190 + fs * 0.62}) scale(${badgeK})"><rect x="-105" y="-36" width="210" height="68" rx="18" fill="${c1}" stroke="#120a0a" stroke-width="6"/>
+    <g transform="translate(540 ${285 + fs * 0.62}) scale(${badgeK})"><rect x="-105" y="-36" width="210" height="68" rx="18" fill="${c1}" stroke="#120a0a" stroke-width="6"/>
       <text y="15" font-size="46" fill="#fff" text-anchor="middle" stroke="#120a0a" stroke-width="6" paint-order="stroke">${TX().part} ${EP.part}</text></g>`;
 }
 function partStamp(EP, t) {
@@ -715,12 +716,12 @@ function render(t) {
     g += `<circle cx="${focus.x}" cy="${GROUND - 140}" r="${bk * 700}" fill="none" stroke="#fff3a0" stroke-width="${30 * (1 - bk)}" opacity="${1 - bk}"/>` + spellBurst(focus.x, GROUND - 160, t, sc.p); }
   if (spec.bubble && spec.bubble.text) {
     const who = actors.find(a => a.id === spec.bubble.by) || focus;
-    if (who) { const bk = back(seg(sc.p, 0.12, 0.3)); const bw = Math.max(200, [...spec.bubble.text].length * 24);
+    if (who) { const bk = back(seg(sc.p, 0.12, 0.3)); const bw = Math.max(200, [...spec.bubble.text].length * (TX().latin ? 29 : 24));
       const think = spec.bubble.kind === 'think';
-      const bs = clamp(1.5 / z + .3, .55, 1.1) * (think ? .72 : 1), half = (bw / 2 + (think ? 80 : 34)) * bs, pad = 24 / z;
+      const bs = Math.min(clamp(1.5 / z + .3, .55, 1.1) * (think ? .72 : 1), 470 / z / (bw / 2 + (think ? 80 : 50))), half = (bw / 2 + (think ? 80 : 50)) * bs, pad = 40 / z;
       const bx = clamp(who.x + 40, cx - 540 / z + half + pad, cx + 540 / z - half - pad);   // never cut at the screen edge
       // never above the title plate (screen y ~360): clamp in world units
-      const topY = cy + (360 - 960) / z + (think ? 115 : 80) * bs;
+      const topY = cy + (420 - 960) / z + (think ? 115 : 80) * bs;
       g += think
         ? thought(bx, Math.max(GROUND - (who.ghost ? 440 : 345), topY), spec.bubble.text, bk * bs, bw, (who.x - bx) / Math.max(bs, .3), t)
         : bubble(bx, Math.max(GROUND - (who.ghost ? 430 : 330), topY), spec.bubble.text, bk * bs, bw); }

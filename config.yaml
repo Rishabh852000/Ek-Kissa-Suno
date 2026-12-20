@@ -6,6 +6,7 @@
 watermark:                          # your handle, shown small on every video (moves between corners). Empty = none
   hi: ""                            # e.g. "@yourname" (YouTube/Instagram)
   de: "@geschichtenauski"           # TikTok
+  en: "@geschichtenauski"           # TikTok
 
 channel:
   name: "Rochak Tathya"            # your channel / page name (used in prompts + CTA)
@@ -50,6 +51,7 @@ voice:
   languages:                        # per episode.language
     hi: {male: "hi-IN-MadhurNeural", female: "hi-IN-SwaraNeural", rate: "+15%"}
     de: {male: "de-DE-ChristophNeural", female: "de-DE-TanjaNeural", rate: "+6%"}
+    en: {male: "en-US-AndrewNeural", female: "en-US-AvaNeural", rate: "+4%"}
   edge_rate: "+8%"                  # slightly faster reads better on Shorts
   elevenlabs_voice_id: ""           # set if provider = elevenlabs
   elevenlabs_model: "eleven_multilingual_v2"

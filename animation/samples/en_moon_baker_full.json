@@ -1,0 +1,1101 @@
+{
+ "language": "en",
+ "series_type": "magic",
+ "story_title": "The Moon Baker",
+ "part": 1,
+ "total_parts": 1,
+ "is_fiction": true,
+ "cast": [
+  {
+   "id": "mira",
+   "name": "Mira",
+   "kind": "person",
+   "look": {
+    "gender": "female",
+    "age": "child",
+    "skin": "medium",
+    "hair": "long",
+    "outfit": "yellow",
+    "pants": "teal",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "grandma",
+   "name": "Grandma",
+   "kind": "person",
+   "look": {
+    "gender": "female",
+    "age": "old",
+    "skin": "medium",
+    "hair": "bun",
+    "outfit": "purple",
+    "pants": "maroon",
+    "mustache": false,
+    "beard": false,
+    "glasses": true
+   }
+  },
+  {
+   "id": "pip",
+   "name": "Pip",
+   "kind": "person",
+   "look": {
+    "gender": "female",
+    "age": "young",
+    "skin": "light",
+    "hair": "long",
+    "outfit": "pink",
+    "pants": "white",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "king",
+   "name": "King",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "light",
+    "hair": "crown",
+    "outfit": "maroon",
+    "pants": "black",
+    "mustache": true,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "baker",
+   "name": "Neighbour",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "dark",
+    "hair": "cap",
+    "outfit": "green",
+    "pants": "brown",
+    "mustache": false,
+    "beard": true,
+    "glasses": false
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "narration": "One night, the Moon began to disappear... and only one little girl could save it!",
+   "caption_en": "One night, the Moon began to disappear... and only one little girl could save it!",
+   "setting": "magic_forest",
+   "time": "night",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "mira",
+   "characters": [
+    {
+     "id": "mira",
+     "x": 0.5,
+     "action": "shock",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited"
+  },
+  {
+   "narration": "Mira lived with her Grandma in a tiny village at the edge of the forest.",
+   "caption_en": "Mira lived with her Grandma in a tiny village at the edge of the forest.",
+   "setting": "village",
+   "time": "day",
+   "weather": "none",
+   "camera": "dolly",
+   "focus": "mira",
+   "characters": [
+    {
+     "id": "grandma",
+     "x": 0.44,
+     "action": "walk",
+     "to_x": 0.5,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "mira",
+     "x": 0.56,
+     "action": "walk",
+     "to_x": 0.62,
+     "facing": "right",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "tree",
+     "x": 0.84
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy"
+  },
+  {
+   "narration": "Every night, she left one warm bun on her window... for anyone who was hungry.",
+   "caption_en": "Every night, she left one warm bun on her window... for anyone who was hungry.",
+   "setting": "room",
+   "time": "night",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "mira",
+   "characters": [
+    {
+     "id": "mira",
+     "x": 0.5,
+     "action": "point",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "candle",
+     "x": 0.7
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy"
+  },
+  {
+   "narration": "Kindness is a little bit of magic, my dear.",
+   "caption_en": "Kindness is a little bit of magic, my dear.",
+   "setting": "room",
+   "time": "night",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "grandma",
+   "characters": [
+    {
+     "id": "grandma",
+     "x": 0.44,
+     "action": "talk",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "mira",
+     "x": 0.58,
+     "action": "sit",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "candle",
+     "x": 0.78
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "grandma",
+    "text": "Kindness is magic!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "grandma",
+   "mood": "wonder"
+  },
+  {
+   "narration": "But one morning... the bun was gone! And the window sparkled with glitter!",
+   "caption_en": "But one morning... the bun was gone! And the window sparkled with glitter!",
+   "setting": "room",
+   "time": "day",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "mira",
+   "characters": [
+    {
+     "id": "mira",
+     "x": 0.5,
+     "action": "shock",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles",
+    "shake"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "shout"
+  },
+  {
+   "narration": "Who eats a bun... and leaves stardust behind?",
+   "caption_en": "Who eats a bun... and leaves stardust behind?",
+   "setting": "room",
+   "time": "day",
+   "weather": "none",
+   "camera": "close",
+   "focus": "mira",
+   "characters": [
+    {
+     "id": "mira",
+     "x": 0.5,
+     "action": "stand",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "neutral"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": {
+    "by": "mira",
+    "text": "Who took it?",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "whisper"
+  },
+  {
+   "narration": "That night, Mira followed the glittering trail deep into the forest.",
+   "caption_en": "That night, Mira followed the glittering trail deep into the forest.",
+   "setting": "magic_forest",
+   "time": "night",
+   "weather": "none",
+   "camera": "follow",
+   "focus": "mira",
+   "characters": [
+    {
+     "id": "mira",
+     "x": 0.4,
+     "action": "walk",
+     "to_x": 0.6,
+     "facing": "right",
+     "expression": "determined"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "Suddenly, a tiny fairy appeared... and she was crying!",
+   "caption_en": "Suddenly, a tiny fairy appeared... and she was crying!",
+   "setting": "magic_forest",
+   "time": "night",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "pip",
+   "characters": [
+    {
+     "id": "pip",
+     "x": 0.46,
+     "action": "appear",
+     "to_x": null,
+     "facing": "right",
+     "expression": "sad"
+    },
+    {
+     "id": "mira",
+     "x": 0.6,
+     "action": "shock",
+     "to_x": null,
+     "facing": "left",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "magic_burst"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder"
+  },
+  {
+   "narration": "The Moon is fading! It is so hungry, it is losing its light!",
+   "caption_en": "The Moon is fading! It is so hungry, it is losing its light!",
+   "setting": "magic_forest",
+   "time": "night",
+   "weather": "none",
+   "camera": "close",
+   "focus": "pip",
+   "characters": [
+    {
+     "id": "pip",
+     "x": 0.46,
+     "action": "cry",
+     "to_x": null,
+     "facing": "right",
+     "expression": "sad"
+    },
+    {
+     "id": "mira",
+     "x": 0.6,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "pip",
+    "text": "The Moon is fading!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "pip",
+   "mood": "sad"
+  },
+  {
+   "narration": "For a hundred years, nobody had baked for the Moon.",
+   "caption_en": "For a hundred years, nobody had baked for the Moon.",
+   "setting": "magic_forest",
+   "time": "night",
+   "weather": "none",
+   "camera": "orbit",
+   "focus": "pip",
+   "characters": [
+    {
+     "id": "pip",
+     "x": 0.46,
+     "action": "float",
+     "to_x": null,
+     "facing": "right",
+     "expression": "sad"
+    },
+    {
+     "id": "mira",
+     "x": 0.6,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "sad"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad"
+  },
+  {
+   "narration": "Then I will bake for the Moon!",
+   "caption_en": "Then I will bake for the Moon!",
+   "setting": "magic_forest",
+   "time": "night",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "mira",
+   "characters": [
+    {
+     "id": "mira",
+     "x": 0.5,
+     "action": "point",
+     "to_x": null,
+     "facing": "right",
+     "expression": "determined"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "mira",
+    "text": "I will bake!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "mira",
+   "mood": "excited"
+  },
+  {
+   "narration": "But there was a problem. The greedy King had taken all the flour in the land.",
+   "caption_en": "But there was a problem. The greedy King had taken all the flour in the land.",
+   "setting": "palace",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "king",
+   "characters": [
+    {
+     "id": "king",
+     "x": 0.5,
+     "action": "stand",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "angry"
+    }
+   ],
+   "props": [
+    {
+     "type": "treasure",
+     "x": 0.66
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "Bread for the Moon? Ha! Go home, little girl!",
+   "caption_en": "Bread for the Moon? Ha! Go home, little girl!",
+   "setting": "palace",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "king",
+   "characters": [
+    {
+     "id": "king",
+     "x": 0.44,
+     "action": "point",
+     "to_x": null,
+     "facing": "right",
+     "expression": "angry"
+    },
+    {
+     "id": "mira",
+     "x": 0.58,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "treasure",
+     "x": 0.3
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "king",
+    "text": "Go home!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "king",
+   "mood": "angry"
+  },
+  {
+   "narration": "Mira walked home with empty hands... and a heavy heart.",
+   "caption_en": "Mira walked home with empty hands... and a heavy heart.",
+   "setting": "village",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "follow",
+   "focus": "mira",
+   "characters": [
+    {
+     "id": "mira",
+     "x": 0.42,
+     "action": "walk",
+     "to_x": 0.58,
+     "facing": "right",
+     "expression": "sad"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad"
+  },
+  {
+   "narration": "Night after night, the Moon grew thinner... and the world grew darker.",
+   "caption_en": "Night after night, the Moon grew thinner... and the world grew darker.",
+   "setting": "village",
+   "time": "night",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "mira",
+   "characters": [
+    {
+     "id": "mira",
+     "x": 0.5,
+     "action": "sit",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sad"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "darkness"
+   ],
+   "card": null,
+   "bubble": {
+    "by": "mira",
+    "text": "Hold on, Moon!",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "Even the King was scared. Without the Moon, his golden palace was pitch black!",
+   "caption_en": "Even the King was scared. Without the Moon, his golden palace was pitch black!",
+   "setting": "palace",
+   "time": "night",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "king",
+   "characters": [
+    {
+     "id": "king",
+     "x": 0.5,
+     "action": "scared",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "scared"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "darkness",
+    "heartbeat"
+   ],
+   "card": null,
+   "bubble": {
+    "by": "king",
+    "text": "So dark!",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "scary"
+  },
+  {
+   "narration": "Then Mira had an idea. She knocked on every door in the village.",
+   "caption_en": "Then Mira had an idea. She knocked on every door in the village.",
+   "setting": "village",
+   "time": "night",
+   "weather": "none",
+   "camera": "dolly",
+   "focus": "mira",
+   "characters": [
+    {
+     "id": "mira",
+     "x": 0.44,
+     "action": "walk",
+     "to_x": 0.52,
+     "facing": "right",
+     "expression": "determined"
+    },
+    {
+     "id": "baker",
+     "x": 0.62,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "normal"
+  },
+  {
+   "narration": "Here! One spoon of flour, from my family!",
+   "caption_en": "Here! One spoon of flour, from my family!",
+   "setting": "village",
+   "time": "night",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "baker",
+   "characters": [
+    {
+     "id": "baker",
+     "x": 0.58,
+     "action": "talk",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    },
+    {
+     "id": "mira",
+     "x": 0.44,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "baker",
+    "text": "One spoon for you!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "baker",
+   "mood": "happy"
+  },
+  {
+   "narration": "One spoon here, one spoon there... and soon her bowl was full!",
+   "caption_en": "One spoon here, one spoon there... and soon her bowl was full!",
+   "setting": "village",
+   "time": "night",
+   "weather": "none",
+   "camera": "zoom_out",
+   "focus": "mira",
+   "characters": [
+    {
+     "id": "grandma",
+     "x": 0.4,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "mira",
+     "x": 0.5,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "baker",
+     "x": 0.6,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy"
+  },
+  {
+   "narration": "Pip sprinkled stardust into the dough... and Mira baked all night long.",
+   "caption_en": "Pip sprinkled stardust into the dough... and Mira baked all night long.",
+   "setting": "room",
+   "time": "night",
+   "weather": "none",
+   "camera": "orbit",
+   "focus": "pip",
+   "characters": [
+    {
+     "id": "pip",
+     "x": 0.44,
+     "action": "cast_spell",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "mira",
+     "x": 0.58,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "candle",
+     "x": 0.8
+    }
+   ],
+   "effects": [
+    "magic_burst"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder"
+  },
+  {
+   "narration": "At sunrise... out came a giant bun, glowing like gold!",
+   "caption_en": "At sunrise... out came a giant bun, glowing like gold!",
+   "setting": "room",
+   "time": "day",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "mira",
+   "characters": [
+    {
+     "id": "mira",
+     "x": 0.5,
+     "action": "shock",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "magic_burst",
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited"
+  },
+  {
+   "narration": "Pip lifted it high... higher... all the way up into the sky!",
+   "caption_en": "Pip lifted it high... higher... all the way up into the sky!",
+   "setting": "magic_forest",
+   "time": "night",
+   "weather": "none",
+   "camera": "crane_up",
+   "focus": "pip",
+   "characters": [
+    {
+     "id": "pip",
+     "x": 0.5,
+     "action": "float",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited"
+  },
+  {
+   "narration": "And the Moon took one big bite... and shone brighter than ever before!",
+   "caption_en": "And the Moon took one big bite... and shone brighter than ever before!",
+   "setting": "village",
+   "time": "night",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "mira",
+   "characters": [
+    {
+     "id": "grandma",
+     "x": 0.42,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "mira",
+     "x": 0.52,
+     "action": "point",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "baker",
+     "x": 0.62,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "magic_burst"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder"
+  },
+  {
+   "narration": "I was wrong. Take all the flour you need!",
+   "caption_en": "I was wrong. Take all the flour you need!",
+   "setting": "palace",
+   "time": "night",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "king",
+   "characters": [
+    {
+     "id": "king",
+     "x": 0.44,
+     "action": "kneel",
+     "to_x": null,
+     "facing": "right",
+     "expression": "sad"
+    },
+    {
+     "id": "mira",
+     "x": 0.58,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "treasure",
+     "x": 0.3
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "king",
+    "text": "I was wrong!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "king",
+   "mood": "sad"
+  },
+  {
+   "narration": "Then Pip whispered a little secret into Mira's ear...",
+   "caption_en": "Then Pip whispered a little secret into Mira's ear...",
+   "setting": "village",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "close",
+   "focus": "pip",
+   "characters": [
+    {
+     "id": "pip",
+     "x": 0.46,
+     "action": "float",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "mira",
+     "x": 0.58,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "whisper"
+  },
+  {
+   "narration": "It was the Moon who ate your buns every night. It came to say thank you!",
+   "caption_en": "It was the Moon who ate your buns every night. It came to say thank you!",
+   "setting": "village",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "pip",
+   "characters": [
+    {
+     "id": "pip",
+     "x": 0.46,
+     "action": "talk",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "mira",
+     "x": 0.58,
+     "action": "shock",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": {
+    "by": "pip",
+    "text": "Thank you, Mira!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "pip",
+   "mood": "wonder"
+  },
+  {
+   "narration": "Now Mira leaves two buns on her window. One for anyone... and one for the Moon.",
+   "caption_en": "Now Mira leaves two buns on her window. One for anyone... and one for the Moon.",
+   "setting": "room",
+   "time": "night",
+   "weather": "none",
+   "camera": "zoom_out",
+   "focus": "mira",
+   "characters": [
+    {
+     "id": "mira",
+     "x": 0.5,
+     "action": "point",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "candle",
+     "x": 0.7
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy"
+  },
+  {
+   "narration": "A little kindness can light up the whole sky. Follow for more magical stories!",
+   "caption_en": "A little kindness can light up the whole sky. Follow for more magical stories!",
+   "setting": "village",
+   "time": "night",
+   "weather": "none",
+   "camera": "crane_up",
+   "focus": "mira",
+   "characters": [
+    {
+     "id": "grandma",
+     "x": 0.42,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "mira",
+     "x": 0.52,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "pip",
+     "x": 0.62,
+     "action": "float",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy"
+  }
+ ],
+ "youtube_title": "The Moon was disappearing... until she baked this 🌙",
+ "description": "An original fairy tale: a kind little baker, a crying fairy, a greedy king and a hungry Moon.",
+ "tags": [
+  "fairytale",
+  "bedtimestory",
+  "magic",
+  "kindness",
+  "moon"
+ ],
+ "hashtags": [
+  "#fyp",
+  "#fairytale",
+  "#bedtimestory",
+  "#magic",
+  "#story",
+  "#animation",
+  "#foryou"
+ ],
+ "instagram_caption": "The Moon was disappearing... and only one little girl could save it 🌙✨\nWould you share your last spoon of flour? 👇",
+ "cover_scene": 20,
+ "cover_text": "Save the Moon!",
+ "story_so_far": "",
+ "next_part_plan": "",
+ "sources": []
+}

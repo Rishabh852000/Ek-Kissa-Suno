@@ -89,7 +89,7 @@ class SceneSpec(BaseModel):
 
 
 class Episode(BaseModel):
-    language: Literal["hi", "de"] = Field("hi", description="hi = Hindi (YouTube/Instagram), de = German (TikTok)")
+    language: Literal["hi", "de", "en"] = Field("hi", description="hi = Hindi (YouTube/Instagram); de / en = German / English (TikTok)")
     series_type: SeriesType
     story_title: str = Field(description="short story name shown on screen, Devanagari, max 18 characters")
     part: int
