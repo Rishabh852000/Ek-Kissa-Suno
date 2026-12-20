@@ -158,10 +158,16 @@ def voice_for(cfg: dict, ep: Episode, sc) -> dict:
             pitch -= 18; rate -= 10
         elif who.kind == "robot":
             pitch -= 8; rate -= 6
+        elif who.kind == "dragon":
+            pitch -= 24 if who.look.age != "child" else -20; rate -= 8
+        elif who.kind == "frog":
+            pitch += 26; rate += 6
         else:
             if who.look.gender == "female":
                 voice = lv.get("female", cfg["voice"].get("edge_voice_female", "hi-IN-SwaraNeural"))
             pitch += {"child": 22, "young": 6, "adult": 0, "old": -10}[who.look.age]
+            if who.kind == "fairy": pitch += 10
+            if who.kind == "wizard": pitch -= 8
             rate += {"child": 4, "young": 2, "adult": 0, "old": -10}[who.look.age]
     r = base + rate
     return {"voice": voice, "rate": f"{r:+d}%", "pitch": f"{pitch:+d}Hz", "volume": f"{vol:+d}%"}

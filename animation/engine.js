@@ -33,6 +33,7 @@ function head(look, ex, eyesOpen, talking, t) {
   if (look.hair === 'bun') back += `<circle cx="-16" cy="-124" r="12" fill="${hairC}" stroke="${INK}" stroke-width="3"/>`;
   const fringe = `<path d="M-22 -100 Q-24 -130 6 -130 Q36 -130 34 -100 Q22 -116 -6 -112 Q-14 -106 -22 -100Z" fill="${hairC}" stroke="${INK}" stroke-width="3"/>`;
   if (['short', 'long', 'bun'].includes(look.hair)) front += fringe;
+  if (look.hair === 'wizhat') front += wizardHat(look);
   if (look.hair === 'bald') front += `<path d="M-23 -96 Q-24 -104 -18 -108" stroke="${hairC}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
   if (look.hair === 'cap') front += `<path d="M-22 -102 Q6 -140 34 -102 Z" fill="${COLORS.red}" stroke="${INK}" stroke-width="3"/><path d="M24 -106 L56 -103 L53 -97 L24 -99Z" fill="${COLORS.red}" stroke="${INK}" stroke-width="3"/>`;
   if (look.hair === 'beanie') front += `<path d="M-22 -102 Q6 -142 34 -102 Z" fill="${COLORS.blue}" stroke="${INK}" stroke-width="3"/><circle cx="6" cy="-131" r="8" fill="#ffd23f" stroke="${INK}" stroke-width="2.5"/><rect x="-23" y="-107" width="58" height="9" rx="4" fill="#2453a8"/>`;
@@ -68,7 +69,8 @@ function head(look, ex, eyesOpen, talking, t) {
   }[ex] || `<line x1="6" y1="-81" x2="18" y2="-81" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`;
   let extra = '';
   if (look.mustache) extra += `<path d="M2 -88 Q12 -94 22 -88 Q12 -86 2 -88Z" fill="${hairC}" stroke="${INK}" stroke-width="2"/>`;
-  if (look.beard) extra += `<path d="M-14 -90 Q-12 -62 10 -66 Q30 -66 32 -90 Q20 -74 10 -76 Q-2 -74 -14 -90Z" fill="${hairC}" stroke="${INK}" stroke-width="2.5"/>`;
+  if (look.beard && look.hair === 'wizhat') extra += wizardBeard(look);
+  else if (look.beard) extra += `<path d="M-14 -90 Q-12 -62 10 -66 Q30 -66 32 -90 Q20 -74 10 -76 Q-2 -74 -14 -90Z" fill="${hairC}" stroke="${INK}" stroke-width="2.5"/>`;
   if (look.glasses) extra += `<circle cx="4" cy="-100" r="10" fill="none" stroke="${INK}" stroke-width="2.5"/><circle cx="21" cy="-100" r="10" fill="none" stroke="${INK}" stroke-width="2.5"/><line x1="14" y1="-100" x2="11" y2="-100" stroke="${INK}" stroke-width="2.5"/>`;
   if (ex === 'sad' || ex === 'crying') extra += `<path d="M2 -92 q-4 8 0 12 q4 -4 0 -12Z" fill="#7cc4ff" opacity="${0.6 + 0.4 * Math.sin(t * 3)}"/>`;
   if (ex === 'scared') extra += `<path d="M34 -120 q-5 9 0 13 q5 -4 0 -13Z" fill="#9fd8ff" stroke="${INK}" stroke-width="1.5"/>`;
@@ -103,13 +105,14 @@ function person(x, ground, P, look, o) {
     scarf = `<path d="${d}" stroke="${COLORS.red}" stroke-width="11" fill="none" stroke-linecap="round"/><rect x="-14" y="-76" width="30" height="10" rx="5" fill="${COLORS.red}" stroke="${INK}" stroke-width="2.5"/>`;
   }
   const scale = look.age === 'child' ? 0.72 : 1;
-  const torso = `${limb(-4, -58, P.uB, 30, P.fB, 26, 14, dark, hand)}${torsoShape}${scarf}
-    ${o.robot ? robotHead(o.t, o.ex) : head(look, o.ex, o.eyes, o.talking, o.t)}${limb(6, -58, P.uA, 30, P.fA, 26, 14, dark, hand)}`;
-  return `<ellipse cx="${x}" cy="${ground + 4}" rx="${(44 + Math.abs(P.body) * .5) * scale}" ry="9" fill="#000" opacity=".2"/>
+  const torso = `${o.wings ? fairyWings(o.t) : ''}${limb(-4, -58, P.uB, 30, P.fB, 26, 14, dark, hand)}${torsoShape}${scarf}
+    ${o.robot ? robotHead(o.t, o.ex) : head(look, o.ex, o.eyes, o.talking, o.t)}${limb(6, -58, P.uA, 30, P.fA, 26, 14, dark, o.wand ? wandEnd(hand) : hand)}`;
+  const legB = limb(-8, 0, P.tB, 38, P.sB, 34, 20, mix(pants, '#000000', .2), boot), legA = limb(8, 0, P.tA, 38, P.sA, 34, 20, pants, boot);
+  const shadow = o.noShadow ? '' : `<ellipse cx="${x}" cy="${ground + 4}" rx="${(44 + Math.abs(P.body) * .5) * scale}" ry="9" fill="#000" opacity=".2"/>`;
+  return `${shadow}
   <g transform="translate(${x} ${ground - P.hipH * scale}) scale(${o.flip * scale} ${scale})" opacity="${o.opacity ?? 1}">
-    ${limb(-8, 0, P.tB, 38, P.sB, 34, 20, mix(pants, '#000000', .2), boot)}
-    <g transform="rotate(${P.body})">${torso}</g>
-    ${limb(8, 0, P.tA, 38, P.sA, 34, 20, pants, boot)}</g>`;
+    ${o.robe ? legB + legA + robe(look, P.hipH) + `<g transform="rotate(${P.body})">${torso}</g>`
+             : legB + `<g transform="rotate(${P.body})">${torso}</g>` + legA}</g>`;
 }
 
 function ghost(x, ground, o) {
@@ -133,7 +136,8 @@ function actorState(c, sc, t) {
   let x = sx(c.x), P = { ...POSES.STAND }, flip = 1, ex = c.expression || 'neutral', eyes = 1, talking = false;
   const tx = c.to_x == null ? null : sx(c.to_x);
   const move = (speed) => { const k = seg(p, 0.03, 0.82); return tx == null ? x : lerp(x, tx, k); };
-  const breathe = () => { P.hipH += Math.sin(t * 2.4) * 1.2; P.uA += Math.sin(t * 2.4) * 2; };
+  let op = 1, lift = 0;
+  const breathe = () => { P.hipH += Math.sin(t * 2.4) * 1.2; P.uA += Math.sin(t * 2.4) * 2; P.body += Math.sin(t * 1.3 + x * .01) * 1.6; };
   switch (c.action) {
     case 'walk': { x = move(); const moving = tx != null && p < 0.82; P = moving ? walk(POSES.STAND, dt * 7.5, 1, 26) : POSES.STAND; if (!moving) breathe(); break; }
     case 'run': { x = move(); const moving = tx != null && p < 0.82;
@@ -151,6 +155,9 @@ function actorState(c, sc, t) {
     case 'cry': P = { ...POSES.STAND, body: 10, uA: -150, fA: -110, uB: 150, fB: 110, hipH: 77 }; P.body += Math.sin(t * 9) * 2; ex = 'sad'; break;
     case 'look_back': P = { ...POSES.STAND }; breathe(); break;
     case 'cast_spell': P = { ...POSES.STAND, body: -4, uA: lerp(-20, -125, ease(seg(p, 0, 0.2))), fA: -20 }; breathe(); ex = c.expression || 'determined'; break;
+    case 'appear': P = { ...POSES.STAND }; breathe(); op = ease(seg(p, 0, 0.4)); break;
+    case 'vanish': P = { ...POSES.STAND }; breathe(); op = 1 - ease(seg(p, 0.3, 0.75)); break;
+    case 'float': P = { ...POSES.STAND, tA: -14, sA: 30, tB: 6, sB: 36, uA: -40, fA: -40, uB: 30 }; lift = 110 + Math.sin(t * 2.6) * 14; break;
     default: P = { ...POSES.STAND }; breathe();
   }
   // facing
@@ -159,7 +166,7 @@ function actorState(c, sc, t) {
   if (c.action === 'look_back' && p > 0.3) flip = -flip;
   // blink
   if (eyes === 1 && Math.abs(Math.sin(t * 1.7 + x)) > 0.992) eyes = 0.1;
-  return { x, P, flip, ex, eyes, talking };
+  return { x, P, flip, ex, eyes, talking, op, lift };
 }
 
 function genie(x, ground, o) {
@@ -595,6 +602,8 @@ function foreground(setting, cx, z, t) {
     city: i => i % 2 ? `<rect x="0" y="-700" width="44" height="700" fill="#14161f"/><rect x="-30" y="-720" width="110" height="24" fill="#14161f"/>`
                      : `<rect x="-40" y="-120" width="260" height="120" rx="20" fill="#1a1c26"/>`,
     palace: i => `<ellipse cx="60" cy="-60" rx="180" ry="110" fill="#24461f"/>`,
+    cave: i => `<path d="M0 0 L60 -420 L120 0 Z" fill="#120e1e"/>`,
+    sky: i => `<g fill="#ffffff"><circle cx="0" cy="-60" r="120"/><circle cx="140" cy="-40" r="100"/></g>`,
     haveli: i => `<path d="M0 0 L10 -380 M10 -250 L-60 -330 M8 -300 L70 -380" stroke="#07060b" stroke-width="22" stroke-linecap="round"/>`,
     room: i => i % 2 ? `<rect x="0" y="-900" width="140" height="900" fill="#1a1020"/>` : `<rect x="-40" y="-260" width="300" height="260" rx="30" fill="#1d1418"/>`,
     office: i => `<rect x="0" y="-380" width="60" height="380" fill="#1b2230"/><ellipse cx="30" cy="-420" rx="110" ry="70" fill="#1f3b2a"/>`,
@@ -621,8 +630,19 @@ function render(t) {
   // actors
   const actors = (spec.characters || []).filter(c => cast[c.id]).map(c => {
     const cm = cast[c.id];
-    if (cm.kind === 'ghost' || cm.kind === 'genie') return { id: c.id, ghost: true, genie: cm.kind === 'genie', action: c.action, ...ghostState(c, sc, t) };
-    return { id: c.id, look: cm.look, robot: cm.kind === 'robot', action: c.action, ...actorState(c, sc, t) };
+    if (cm.kind === 'ghost' || cm.kind === 'genie') return { id: c.id, ghost: true, tall: true, genie: cm.kind === 'genie', action: c.action, ...ghostState(c, sc, t) };
+    if (cm.kind === 'dragon') return { id: c.id, ghost: true, tall: cm.look.age !== 'child', dragon: true, baby: cm.look.age === 'child', look: cm.look, action: c.action, ...dragonState(c, sc, t) };
+    if (cm.kind === 'frog') return { id: c.id, ghost: true, frog: true, look: cm.look, action: c.action, ...frogState(c, sc, t) };
+    const a = { id: c.id, look: cm.kind === 'wizard' ? { ...cm.look, hair: 'wizhat' } : cm.look, robot: cm.kind === 'robot',
+      fairy: cm.kind === 'fairy', wizard: cm.kind === 'wizard', action: c.action, stone: stoneK(c, sc), ...actorState(c, sc, t) };
+    if (a.fairy) {                 // fairies always hover, legs dangling, wand ready
+      if (!['sit', 'sleep', 'lie', 'fall', 'kneel', 'cry', 'get_up'].includes(c.action)) {
+        a.lift = Math.max(a.lift, 120 + Math.sin(t * 2.6 + 1) * 16);
+        if (!['walk', 'run'].includes(c.action)) { a.P.tA = -14; a.P.sA = 30; a.P.tB = 6; a.P.sB = 38; }
+        if (c.action !== 'cast_spell' && c.action !== 'point') { a.P.uA = -70 + Math.sin(t * 2) * 10; a.P.fA = -55; }
+      }
+    }
+    return a;
   });
   // characters in one scene always stand close enough to stay big on screen (max ~320 px apart: a vertical frame is narrow)
   if (actors.length > 1) {
@@ -638,7 +658,10 @@ function render(t) {
   switch (spec.camera) {
     case 'wide': cx = avgX; cy = GROUND - 240; z = lerp(1.35, 1.5, k); break;
     case 'close': cx = fX + 10;
-      if (focus && focus.ghost) { cy = GROUND - 330; z = lerp(1.75, 1.95, k); }                    // genies/ghosts are tall: frame the face
+      if (focus && focus.frog) { cy = GROUND - 90; z = lerp(2.6, 2.9, k); }
+      else if (focus && focus.dragon && !focus.baby) { cx = fX + 140 * focus.flip; cy = GROUND - focus.lift - 320; z = lerp(1.6, 1.8, k); }
+      else if (focus && focus.ghost) { cy = GROUND - 330; z = lerp(1.75, 1.95, k); }
+      else if (focus && focus.lift) { cy = GROUND - focus.lift - 190; z = lerp(2.3, 2.6, k); }                    // genies/ghosts are tall: frame the face
       else { cy = GROUND - (focus && focus.P ? focus.P.hipH + 100 : 180); z = lerp(2.45, 2.75, k); } break;
     case 'zoom_in': cx = lerp(avgX, fX + 10, k); cy = lerp(GROUND - 280, GROUND - 170, k); z = lerp(1.2, 2.4, k); break;
     case 'pan': cx = lerp(fX - 380, fX + 380, k); cy = GROUND - 180; z = 1.35; break;
@@ -651,6 +674,8 @@ function render(t) {
     case 'orbit': cx = fX + Math.sin(sc.p * Math.PI - Math.PI / 2) * 260; cy = GROUND - 170; z = 1.7 + 0.15 * Math.sin(sc.p * Math.PI); break;
     default: cx = fX + 10; cy = GROUND - 150; z = lerp(1.55, 1.72, k);
   }
+  // big dragons: frame the head (and the fire), not the belly
+  if (focus && focus.dragon && !focus.baby && spec.camera !== 'close') { cy = Math.min(cy, GROUND - focus.lift - 300); z = Math.min(z, 1.55); cx = focus.x + 170 * focus.flip; }
   // dialogue: the camera moves in on whoever is speaking (over-the-shoulder style)
   const spk = actors.find(a => a.id === spec.speaker);
   const talkShot = spk && ['medium', 'wide', 'follow', 'pan'].includes(spec.camera);
@@ -686,6 +711,7 @@ function render(t) {
     <radialGradient id="vig" cx=".5" cy=".47" r=".78"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="${set.spooky ? .82 : .55}"/></radialGradient>
     <filter id="farblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="${(2 + z) .toFixed(1)}"/></filter>
     <filter id="fgblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="stoneF"><feColorMatrix type="saturate" values="${(1 - Math.max(0, ...actors.map(a => a.stone || 0))).toFixed(2)}"/><feComponentTransfer><feFuncR type="linear" slope=".85" intercept=".08"/><feFuncG type="linear" slope=".85" intercept=".08"/><feFuncB type="linear" slope=".9" intercept=".1"/></feComponentTransfer></filter>
     <filter id="whipblur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${tr === 0 ? (whip * 38).toFixed(1) + ' 0' : tr === 1 ? (whip * 14).toFixed(1) : '0 ' + (whip * 34).toFixed(1)}"/></filter></defs>
     <rect width="1080" height="1920" fill="url(#sky)"/>`;
   if (!set.interior && spec.time === 'night') {
@@ -703,15 +729,37 @@ function render(t) {
     g += PROPS[pr.type](px, t);
   }
   if (!set.interior && (spec.weather === 'fog' || set.spooky)) g += fogLayer(t);   // fog behind the actors
+  if (MAGIC_PLACES.includes(spec.setting) || EP.series_type === 'magic') g += magicDust(t);
+  if (focus && fx_.includes('portal')) g += portal(focus.x - 260 * (focus.flip || 1), GROUND - 300, t, seg(sc.p, 0.05, 0.35));
+  if (focus && fx_.includes('magic_circle')) g += magicCircle(focus.x, GROUND, t, seg(sc.p, 0.05, 0.35));
+  if (focus && fx_.includes('glow')) g += glowAura(focus.dragon ? focus.x + 150 * focus.flip * (focus.baby ? .45 : 1) : focus.x, GROUND - (focus.lift || 0) - (focus.dragon ? (focus.baby ? 150 : 330) : 120), t);
   // people first, ghosts on top
   for (const a of actors.filter(a => !a.ghost)) {
-    g += person(a.x, GROUND, a.P, a.look, { flip: a.flip, ex: a.ex, eyes: a.eyes, talking: a.talking, t, cold: set.cold && !a.robot, robot: a.robot });
+    if (a.wizard) g += staff(a.x, GROUND, a.flip, t, a.action === 'cast_spell' ? seg(sc.p, 0.1, 0.3) : 0);
+    if (a.lift) g += `<ellipse cx="${a.x}" cy="${GROUND + 4}" rx="${40 - a.lift * .1}" ry="8" fill="#000" opacity=".15"/>`;
+    if (a.fairy) g += `<ellipse cx="${a.x}" cy="${GROUND - a.lift - 110}" rx="120" ry="150" fill="#ffd6fb" opacity="${.18 + .06 * Math.sin(t * 3)}"/>`;
+    if (['appear', 'vanish'].includes(a.action) && sc.p < 0.8) g += spellBurst(a.x, GROUND - a.lift - 110, t, sc.p);
+    const body = person(a.x, GROUND - a.lift, a.stone > .5 ? POSES.STAND : a.P, a.look, { flip: a.flip, ex: a.stone > .5 ? 'neutral' : a.ex, eyes: a.stone > .5 ? 0.6 : a.eyes,
+      talking: a.talking && !a.stone, t, cold: set.cold && !a.robot, robot: a.robot, wings: a.fairy, wand: a.fairy, robe: a.wizard, noShadow: !!a.lift, opacity: a.op });
+    g += a.stone ? `<g filter="url(#stoneF)">${body}</g>` + (a.stone < 1 ? spellBurst(a.x, GROUND - 120, t, sc.p) : '') : body;
+    if (a.fairy) for (let i = 0; i < 6; i++) { const f = (t * .9 + i / 6) % 1; g += sparkle(a.x - a.flip * (30 + f * 160), GROUND - a.lift - 60 + f * 90 + Math.sin(t * 4 + i) * 12, 9 * (1 - f) + 3, '#fff6b0', t * 120 + i * 40); }
     if (set.cold && a.eyes > 0.3 && Math.abs(a.P.body) < 25) g += breath(a.x + 30 * a.flip, GROUND - a.P.hipH - 82, t, a.flip);
   }
-  for (const a of actors.filter(a => a.ghost)) g += a.genie ? genie(a.x, GROUND, { t, flip: a.flip, opacity: a.op })
+  for (const a of actors.filter(a => a.ghost)) g += a.frog ? frog(a.x, GROUND, a, a.look, t) : a.dragon ? dragon(a.x, GROUND, a, a.look, t) : a.genie ? genie(a.x, GROUND, { t, flip: a.flip, opacity: a.op })
                                                          : ghost(a.x, GROUND, { t, flip: a.flip, opacity: a.op, eyes: a.eyes });
   // spells: glitter at the raised hand
-  for (const a of actors.filter(a => a.action === 'cast_spell' && !a.ghost)) if (sc.p > 0.18) g += spellBurst(a.x + 95 * a.flip, GROUND - a.P.hipH - 150, t, sc.p);
+  for (const a of actors.filter(a => a.action === 'cast_spell' && !a.ghost)) {
+    const o = a.wizard ? staffTip(a) : { x: a.x + (a.fairy ? 70 : 95) * a.flip, y: GROUND - a.lift - a.P.hipH - (a.fairy ? 160 : 150) };
+    if (sc.p > 0.12) g += spellBurst(o.x, o.y, t, sc.p);
+    const tgt = actors.filter(b => b !== a).sort((b1, b2) => Math.abs(b1.x - a.x) - Math.abs(b2.x - a.x))[0];
+    const bk = seg(sc.p, 0.22, 0.45), fade = 1 - seg(sc.p, 0.85, 1);
+    if (tgt || fx_.includes('spell_beam')) {
+      const tx = tgt ? tgt.x : o.x + 520 * a.flip, ty = tgt ? GROUND - (tgt.lift || 0) - (tgt.dragon ? 250 : tgt.ghost ? 200 : 120) : o.y + 40;
+      if (bk > 0 && fade > 0) g += `<g opacity="${fade}">${spellBeam(o.x, o.y, tx, ty, t, bk)}</g>`;
+      if (bk >= 1 && fade > 0) g += spellBurst(tx, ty, t, sc.p);
+    }
+  }
+  if (focus && fx_.includes('transform')) g += transformPuff(focus.x, GROUND - (focus.lift || 0) - (focus.tall ? 200 : 110), t, sc.p);
   if (fx_.includes('magic_burst') && focus) { const bk = seg(sc.p, 0.15, 0.5);
     g += `<circle cx="${focus.x}" cy="${GROUND - 140}" r="${bk * 700}" fill="none" stroke="#fff3a0" stroke-width="${30 * (1 - bk)}" opacity="${1 - bk}"/>` + spellBurst(focus.x, GROUND - 160, t, sc.p); }
   if (spec.bubble && spec.bubble.text) {
@@ -723,8 +771,8 @@ function render(t) {
       // never above the title plate (screen y ~360): clamp in world units
       const topY = cy + (420 - 960) / z + (think ? 115 : 80) * bs;
       g += think
-        ? thought(bx, Math.max(GROUND - (who.ghost ? 440 : 345), topY), spec.bubble.text, bk * bs, bw, (who.x - bx) / Math.max(bs, .3), t)
-        : bubble(bx, Math.max(GROUND - (who.ghost ? 430 : 330), topY), spec.bubble.text, bk * bs, bw); }
+        ? thought(bx, Math.max(GROUND - (who.lift || 0) - (who.frog ? 230 : who.baby ? 340 : who.dragon ? 560 : who.ghost ? 440 : 345), topY), spec.bubble.text, bk * bs, bw, (who.x - bx) / Math.max(bs, .3), t)
+        : bubble(bx, Math.max(GROUND - (who.lift || 0) - (who.frog ? 220 : who.baby ? 320 : who.dragon ? 540 : who.ghost ? 430 : 330), topY), spec.bubble.text, bk * bs, bw); }
   }
   g += `</g>`;
   g += foreground(spec.setting, cx, z, t) + `</g>`;

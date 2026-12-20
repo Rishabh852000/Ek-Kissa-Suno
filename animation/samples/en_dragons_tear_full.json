@@ -1,0 +1,1175 @@
+{
+ "language": "en",
+ "series_type": "magic",
+ "story_title": "Dragon's Tear",
+ "part": 1,
+ "total_parts": 1,
+ "is_fiction": true,
+ "cast": [
+  {
+   "id": "lena",
+   "name": "Lena",
+   "kind": "person",
+   "look": {
+    "gender": "female",
+    "age": "child",
+    "skin": "light",
+    "hair": "long",
+    "outfit": "red",
+    "pants": "navy",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "mama",
+   "name": "Mama",
+   "kind": "person",
+   "look": {
+    "gender": "female",
+    "age": "adult",
+    "skin": "light",
+    "hair": "bun",
+    "outfit": "teal",
+    "pants": "brown",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "king",
+   "name": "King",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "light",
+    "hair": "crown",
+    "outfit": "blue",
+    "pants": "navy",
+    "mustache": false,
+    "beard": true,
+    "glasses": false
+   }
+  },
+  {
+   "id": "morvak",
+   "name": "Morvak",
+   "kind": "wizard",
+   "look": {
+    "gender": "male",
+    "age": "old",
+    "skin": "light",
+    "hair": "short",
+    "outfit": "purple",
+    "pants": "black",
+    "mustache": false,
+    "beard": true,
+    "glasses": false
+   }
+  },
+  {
+   "id": "liora",
+   "name": "Liora",
+   "kind": "fairy",
+   "look": {
+    "gender": "female",
+    "age": "young",
+    "skin": "light",
+    "hair": "long",
+    "outfit": "pink",
+    "pants": "white",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "ember",
+   "name": "Ember",
+   "kind": "dragon",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "medium",
+    "hair": "short",
+    "outfit": "red",
+    "pants": "red",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "baby",
+   "name": "Baby dragon",
+   "kind": "dragon",
+   "look": {
+    "gender": "male",
+    "age": "child",
+    "skin": "medium",
+    "hair": "short",
+    "outfit": "orange",
+    "pants": "orange",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "frog",
+   "name": "Frog",
+   "kind": "frog",
+   "look": {
+    "gender": "male",
+    "age": "old",
+    "skin": "medium",
+    "hair": "crown",
+    "outfit": "green",
+    "pants": "green",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "narration": "In one terrible second... a whole kingdom was turned to stone!",
+   "caption_en": "In one terrible second... a whole kingdom was turned to stone!",
+   "setting": "palace",
+   "time": "day",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "king",
+   "characters": [
+    {
+     "id": "morvak",
+     "x": 0.42,
+     "action": "cast_spell",
+     "to_x": null,
+     "facing": "right",
+     "expression": "angry"
+    },
+    {
+     "id": "king",
+     "x": 0.58,
+     "action": "stone",
+     "to_x": null,
+     "facing": "left",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "shake"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited"
+  },
+  {
+   "narration": "Little Lena lived in the sunny kingdom of Sunvale, with her mother.",
+   "caption_en": "Little Lena lived in the sunny kingdom of Sunvale, with her mother.",
+   "setting": "village",
+   "time": "day",
+   "weather": "none",
+   "camera": "dolly",
+   "focus": "lena",
+   "characters": [
+    {
+     "id": "mama",
+     "x": 0.44,
+     "action": "walk",
+     "to_x": 0.5,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "lena",
+     "x": 0.56,
+     "action": "walk",
+     "to_x": 0.62,
+     "facing": "right",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "tree",
+     "x": 0.84
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy"
+  },
+  {
+   "narration": "But one day, the dark sorcerer Morvak came to the castle.",
+   "caption_en": "But one day, the dark sorcerer Morvak came to the castle.",
+   "setting": "palace",
+   "time": "day",
+   "weather": "none",
+   "camera": "crane_down",
+   "focus": "morvak",
+   "characters": [
+    {
+     "id": "morvak",
+     "x": 0.5,
+     "action": "walk",
+     "to_x": 0.56,
+     "facing": "right",
+     "expression": "angry"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "magic_circle"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "Bow to me, King... or turn to stone!",
+   "caption_en": "Bow to me, King... or turn to stone!",
+   "setting": "palace",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "morvak",
+   "characters": [
+    {
+     "id": "morvak",
+     "x": 0.44,
+     "action": "point",
+     "to_x": null,
+     "facing": "right",
+     "expression": "angry"
+    },
+    {
+     "id": "king",
+     "x": 0.58,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "angry"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "morvak",
+    "text": "Bow to me!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "morvak",
+   "mood": "angry"
+  },
+  {
+   "narration": "The brave King said no. So Morvak raised his magic staff...",
+   "caption_en": "The brave King said no. So Morvak raised his magic staff...",
+   "setting": "palace",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "morvak",
+   "characters": [
+    {
+     "id": "morvak",
+     "x": 0.44,
+     "action": "cast_spell",
+     "to_x": null,
+     "facing": "right",
+     "expression": "angry"
+    },
+    {
+     "id": "king",
+     "x": 0.58,
+     "action": "shock",
+     "to_x": null,
+     "facing": "left",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "magic_circle"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "And in a flash of purple light, every person in the land became stone!",
+   "caption_en": "And in a flash of purple light, every person in the land became stone!",
+   "setting": "village",
+   "time": "day",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "mama",
+   "characters": [
+    {
+     "id": "mama",
+     "x": 0.5,
+     "action": "stone",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "magic_burst",
+    "shake"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "shout"
+  },
+  {
+   "narration": "Only Lena escaped. She was hiding behind the old well.",
+   "caption_en": "Only Lena escaped. She was hiding behind the old well.",
+   "setting": "village",
+   "time": "day",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "lena",
+   "characters": [
+    {
+     "id": "lena",
+     "x": 0.5,
+     "action": "kneel",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "scared"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "lena",
+    "text": "Mama... no!",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "whisper"
+  },
+  {
+   "narration": "Mama! Please, wake up!",
+   "caption_en": "Mama! Please, wake up!",
+   "setting": "village",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "lena",
+   "characters": [
+    {
+     "id": "lena",
+     "x": 0.44,
+     "action": "cry",
+     "to_x": null,
+     "facing": "right",
+     "expression": "sad"
+    },
+    {
+     "id": "mama",
+     "x": 0.58,
+     "action": "stone",
+     "to_x": null,
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "lena",
+   "mood": "sad"
+  },
+  {
+   "narration": "Then... a glowing fairy appeared out of thin air!",
+   "caption_en": "Then... a glowing fairy appeared out of thin air!",
+   "setting": "village",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "liora",
+   "characters": [
+    {
+     "id": "liora",
+     "x": 0.5,
+     "action": "appear",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    },
+    {
+     "id": "lena",
+     "x": 0.62,
+     "action": "shock",
+     "to_x": null,
+     "facing": "left",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "magic_burst"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder"
+  },
+  {
+   "narration": "Only a dragon's tear can break this spell!",
+   "caption_en": "Only a dragon's tear can break this spell!",
+   "setting": "village",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "liora",
+   "characters": [
+    {
+     "id": "liora",
+     "x": 0.44,
+     "action": "talk",
+     "to_x": null,
+     "facing": "right",
+     "expression": "determined"
+    },
+    {
+     "id": "lena",
+     "x": 0.58,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "liora",
+    "text": "A dragon's tear!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "liora",
+   "mood": "wonder"
+  },
+  {
+   "narration": "A dragon? Lena's knees were shaking... but she nodded.",
+   "caption_en": "A dragon? Lena's knees were shaking... but she nodded.",
+   "setting": "village",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "zoom_out",
+   "focus": "lena",
+   "characters": [
+    {
+     "id": "liora",
+     "x": 0.44,
+     "action": "float",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "lena",
+     "x": 0.58,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "determined"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "lena",
+    "text": "I must be brave!",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "The fairy waved her wand, and a magic portal swirled open!",
+   "caption_en": "The fairy waved her wand, and a magic portal swirled open!",
+   "setting": "magic_forest",
+   "time": "night",
+   "weather": "none",
+   "camera": "orbit",
+   "focus": "liora",
+   "characters": [
+    {
+     "id": "liora",
+     "x": 0.56,
+     "action": "cast_spell",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    },
+    {
+     "id": "lena",
+     "x": 0.68,
+     "action": "shock",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "portal",
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited"
+  },
+  {
+   "narration": "They flew through it, high above the clouds...",
+   "caption_en": "They flew through it, high above the clouds...",
+   "setting": "sky",
+   "time": "day",
+   "weather": "none",
+   "camera": "follow",
+   "focus": "lena",
+   "characters": [
+    {
+     "id": "lena",
+     "x": 0.4,
+     "action": "run",
+     "to_x": 0.58,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "liora",
+     "x": 0.5,
+     "action": "float",
+     "to_x": 0.66,
+     "facing": "right",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder"
+  },
+  {
+   "narration": "...into a cave full of gold, where the dragon Ember was sleeping.",
+   "caption_en": "...into a cave full of gold, where the dragon Ember was sleeping.",
+   "setting": "cave",
+   "time": "night",
+   "weather": "none",
+   "camera": "crane_down",
+   "focus": "ember",
+   "characters": [
+    {
+     "id": "ember",
+     "x": 0.5,
+     "action": "sleep",
+     "to_x": null,
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "whisper"
+  },
+  {
+   "narration": "Ember woke with a roar... and fire filled the whole cave!",
+   "caption_en": "Ember woke with a roar... and fire filled the whole cave!",
+   "setting": "cave",
+   "time": "night",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "ember",
+   "characters": [
+    {
+     "id": "ember",
+     "x": 0.42,
+     "action": "cast_spell",
+     "to_x": null,
+     "facing": "right",
+     "expression": "angry"
+    },
+    {
+     "id": "lena",
+     "x": 0.68,
+     "action": "scared",
+     "to_x": null,
+     "facing": "left",
+     "expression": "scared"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "shake"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "shout"
+  },
+  {
+   "narration": "Who dares to wake me?",
+   "caption_en": "Who dares to wake me?",
+   "setting": "cave",
+   "time": "night",
+   "weather": "none",
+   "camera": "close",
+   "focus": "ember",
+   "characters": [
+    {
+     "id": "ember",
+     "x": 0.45,
+     "action": "talk",
+     "to_x": null,
+     "facing": "right",
+     "expression": "angry"
+    },
+    {
+     "id": "lena",
+     "x": 0.66,
+     "action": "scared",
+     "to_x": null,
+     "facing": "left",
+     "expression": "scared"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "ember",
+    "text": "Who dares?",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "ember",
+   "mood": "angry"
+  },
+  {
+   "narration": "Please, Ember! My mother has been turned to stone!",
+   "caption_en": "Please, Ember! My mother has been turned to stone!",
+   "setting": "cave",
+   "time": "night",
+   "weather": "none",
+   "camera": "close",
+   "focus": "lena",
+   "characters": [
+    {
+     "id": "lena",
+     "x": 0.56,
+     "action": "cry",
+     "to_x": null,
+     "facing": "left",
+     "expression": "sad"
+    },
+    {
+     "id": "ember",
+     "x": 0.36,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "neutral"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "lena",
+    "text": "Please help!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "lena",
+   "mood": "sad"
+  },
+  {
+   "narration": "The dragon went quiet. Long ago, Morvak had stolen his only egg.",
+   "caption_en": "The dragon went quiet. Long ago, Morvak had stolen his only egg.",
+   "setting": "cave",
+   "time": "night",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "ember",
+   "characters": [
+    {
+     "id": "ember",
+     "x": 0.5,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "sad"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "ember",
+    "text": "My little egg...",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad"
+  },
+  {
+   "narration": "Help me stop him... and we will bring your egg home!",
+   "caption_en": "Help me stop him... and we will bring your egg home!",
+   "setting": "cave",
+   "time": "night",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "lena",
+   "characters": [
+    {
+     "id": "ember",
+     "x": 0.38,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "lena",
+     "x": 0.6,
+     "action": "point",
+     "to_x": null,
+     "facing": "left",
+     "expression": "determined"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "lena",
+    "text": "Together!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "lena",
+   "mood": "excited"
+  },
+  {
+   "narration": "And one golden tear rolled down the dragon's cheek.",
+   "caption_en": "And one golden tear rolled down the dragon's cheek.",
+   "setting": "cave",
+   "time": "night",
+   "weather": "none",
+   "camera": "zoom_out",
+   "focus": "ember",
+   "characters": [
+    {
+     "id": "ember",
+     "x": 0.4,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "lena",
+     "x": 0.66,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "magic_gem",
+     "x": 0.55
+    }
+   ],
+   "effects": [
+    "glow"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder"
+  },
+  {
+   "narration": "Back at the stone castle, Morvak was waiting for them.",
+   "caption_en": "Back at the stone castle, Morvak was waiting for them.",
+   "setting": "palace",
+   "time": "night",
+   "weather": "none",
+   "camera": "crane_down",
+   "focus": "morvak",
+   "characters": [
+    {
+     "id": "morvak",
+     "x": 0.5,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "angry"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "magic_circle"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "scary"
+  },
+  {
+   "narration": "Stone for you too, little girl!",
+   "caption_en": "Stone for you too, little girl!",
+   "setting": "palace",
+   "time": "night",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "morvak",
+   "characters": [
+    {
+     "id": "morvak",
+     "x": 0.4,
+     "action": "cast_spell",
+     "to_x": null,
+     "facing": "right",
+     "expression": "angry"
+    },
+    {
+     "id": "lena",
+     "x": 0.6,
+     "action": "shock",
+     "to_x": null,
+     "facing": "left",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "morvak",
+    "text": "Turn to stone!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "morvak",
+   "mood": "shout"
+  },
+  {
+   "narration": "Lena lifted the dragon's tear... and the spell bounced right back!",
+   "caption_en": "Lena lifted the dragon's tear... and the spell bounced right back!",
+   "setting": "palace",
+   "time": "night",
+   "weather": "none",
+   "camera": "dolly",
+   "focus": "lena",
+   "characters": [
+    {
+     "id": "morvak",
+     "x": 0.4,
+     "action": "shock",
+     "to_x": null,
+     "facing": "right",
+     "expression": "shocked"
+    },
+    {
+     "id": "lena",
+     "x": 0.6,
+     "action": "cast_spell",
+     "to_x": null,
+     "facing": "left",
+     "expression": "determined"
+    }
+   ],
+   "props": [
+    {
+     "type": "magic_gem",
+     "x": 0.68
+    }
+   ],
+   "effects": [
+    "glow",
+    "shake"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited"
+  },
+  {
+   "narration": "Poof! The mighty sorcerer turned into... a tiny frog!",
+   "caption_en": "Poof! The mighty sorcerer turned into... a tiny frog!",
+   "setting": "palace",
+   "time": "night",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "morvak",
+   "characters": [
+    {
+     "id": "morvak",
+     "x": 0.5,
+     "action": "vanish",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "transform"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "shout"
+  },
+  {
+   "narration": "Ribbit! Ribbit!",
+   "caption_en": "Ribbit! Ribbit!",
+   "setting": "palace",
+   "time": "night",
+   "weather": "none",
+   "camera": "close",
+   "focus": "frog",
+   "characters": [
+    {
+     "id": "frog",
+     "x": 0.48,
+     "action": "talk",
+     "to_x": null,
+     "facing": "right",
+     "expression": "angry"
+    },
+    {
+     "id": "lena",
+     "x": 0.62,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "frog",
+    "text": "Ribbit!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "frog",
+   "mood": "angry"
+  },
+  {
+   "narration": "The tear's magic sparkled over the land... and everyone woke up!",
+   "caption_en": "The tear's magic sparkled over the land... and everyone woke up!",
+   "setting": "village",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "mama",
+   "characters": [
+    {
+     "id": "mama",
+     "x": 0.5,
+     "action": "get_up",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "magic_burst",
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder"
+  },
+  {
+   "narration": "Mama! Lena hugged her tight and never wanted to let go.",
+   "caption_en": "Mama! Lena hugged her tight and never wanted to let go.",
+   "setting": "village",
+   "time": "day",
+   "weather": "none",
+   "camera": "orbit",
+   "focus": "lena",
+   "characters": [
+    {
+     "id": "mama",
+     "x": 0.46,
+     "action": "cry",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "lena",
+     "x": 0.56,
+     "action": "cry",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy"
+  },
+  {
+   "narration": "In Morvak's tower they found Ember's egg... and crack! It hatched!",
+   "caption_en": "In Morvak's tower they found Ember's egg... and crack! It hatched!",
+   "setting": "palace",
+   "time": "day",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "baby",
+   "characters": [
+    {
+     "id": "ember",
+     "x": 0.4,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "baby",
+     "x": 0.6,
+     "action": "appear",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "magic_burst"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited"
+  },
+  {
+   "narration": "The strongest magic is a kind, brave heart. Follow for more magical stories!",
+   "caption_en": "The strongest magic is a kind, brave heart. Follow for more magical stories!",
+   "setting": "sky",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "crane_up",
+   "focus": "lena",
+   "characters": [
+    {
+     "id": "lena",
+     "x": 0.44,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "liora",
+     "x": 0.56,
+     "action": "float",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy"
+  }
+ ],
+ "youtube_title": "A sorcerer turned the kingdom to stone... 🐉",
+ "description": "An original fairy tale: a dark sorcerer, a glowing fairy, a fire dragon and one brave little girl.",
+ "tags": [
+  "fairytale",
+  "dragon",
+  "magic",
+  "wizard",
+  "fairy"
+ ],
+ "hashtags": [
+  "#fyp",
+  "#fairytale",
+  "#dragon",
+  "#magic",
+  "#wizard",
+  "#bedtimestory",
+  "#foryou"
+ ],
+ "instagram_caption": "A dark sorcerer turned a whole kingdom to stone... only one little girl was left 🐉✨\nWould you dare to wake a dragon? 👇",
+ "cover_scene": 14,
+ "cover_text": "Wake the dragon!",
+ "story_so_far": "",
+ "next_part_plan": "",
+ "sources": []
+}

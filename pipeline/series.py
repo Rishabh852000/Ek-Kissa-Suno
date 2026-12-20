@@ -21,12 +21,12 @@ SeriesType = Literal["true_story", "magic", "trending", "horror"]
 
 # ---------------------------------------------------------------- episode format (what the AI writes)
 Color = Literal["red", "orange", "yellow", "green", "teal", "blue", "navy", "purple", "pink", "brown", "black", "white", "grey", "maroon"]
-Setting = Literal["mountain_snow", "city", "village", "haveli", "room", "forest", "office", "palace", "magic_forest", "station", "train"]
+Setting = Literal["mountain_snow", "city", "village", "haveli", "room", "forest", "office", "palace", "magic_forest", "station", "train", "cave", "sky"]
 Action = Literal["stand", "walk", "run", "talk", "point", "shock", "scared", "fall", "lie", "sleep", "sit", "get_up", "kneel", "cry",
-                 "look_back", "cast_spell", "appear", "float", "approach", "vanish"]
+                 "look_back", "cast_spell", "appear", "float", "approach", "vanish", "stone"]
 Expression = Literal["neutral", "happy", "sad", "scared", "shocked", "angry", "determined", "sleeping"]
-Effect = Literal["shake", "lightning", "flicker", "heartbeat", "red_flash", "darkness", "sparkles", "magic_burst"]
-PropType = Literal["tree", "dead_tree", "car", "lamp_post", "tent", "rock", "campfire", "candle", "magic_lamp", "treasure", "phone_viral", "tv_news", "trophy", "rocket"]
+Effect = Literal["shake", "lightning", "flicker", "heartbeat", "red_flash", "darkness", "sparkles", "magic_burst", "spell_beam", "transform", "magic_circle", "portal", "glow"]
+PropType = Literal["tree", "dead_tree", "car", "lamp_post", "tent", "rock", "campfire", "candle", "magic_lamp", "treasure", "phone_viral", "tv_news", "trophy", "rocket", "crystal_ball", "magic_book", "potion", "magic_mirror", "magic_gem"]
 
 
 class Look(BaseModel):
@@ -44,7 +44,7 @@ class Look(BaseModel):
 class CastMember(BaseModel):
     id: str = Field(description="short lowercase latin id, e.g. 'ravi'")
     name: str = Field(description="name as said in the story, in Devanagari")
-    kind: Literal["person", "robot", "ghost", "genie"]
+    kind: Literal["person", "robot", "ghost", "genie", "fairy", "wizard", "dragon", "frog"]
     look: Look
 
 
