@@ -1,0 +1,1072 @@
+{
+ "language": "de",
+ "series_type": "true_story",
+ "story_title": "Der Weg nach Hause",
+ "part": 1,
+ "total_parts": 1,
+ "is_fiction": false,
+ "cast": [
+  {
+   "id": "saroo",
+   "name": "Saroo",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "child",
+    "skin": "medium",
+    "hair": "short",
+    "outfit": "red",
+    "pants": "navy",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "guddu",
+   "name": "Guddu",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "young",
+    "skin": "medium",
+    "hair": "short",
+    "outfit": "green",
+    "pants": "brown",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "kamla",
+   "name": "Kamla",
+   "kind": "person",
+   "look": {
+    "gender": "female",
+    "age": "adult",
+    "skin": "medium",
+    "hair": "bun",
+    "outfit": "orange",
+    "pants": "maroon",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "sue",
+   "name": "Sue",
+   "kind": "person",
+   "look": {
+    "gender": "female",
+    "age": "adult",
+    "skin": "light",
+    "hair": "long",
+    "outfit": "teal",
+    "pants": "navy",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "saroo_big",
+   "name": "Saroo",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "medium",
+    "hair": "short",
+    "outfit": "blue",
+    "pants": "black",
+    "mustache": false,
+    "beard": true,
+    "glasses": false
+   }
+  },
+  {
+   "id": "nachbar",
+   "name": "Nachbar",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "old",
+    "skin": "medium",
+    "hair": "short",
+    "outfit": "white",
+    "pants": "brown",
+    "mustache": true,
+    "beard": false,
+    "glasses": false
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "narration": "Ein fünfjähriger Junge schläft in einem Zug ein... und findet 25 Jahre nicht nach Hause!",
+   "caption_en": "Ein fünfjähriger Junge schläft in einem Zug ein... und findet 25 Jahre nicht nach Hause!",
+   "setting": "train",
+   "time": "night",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "saroo",
+   "characters": [
+    {
+     "id": "saroo",
+     "x": 0.5,
+     "action": "sleep",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sleeping"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": "1986, Indien",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited"
+  },
+  {
+   "narration": "Saroo lebte in Khandwa, in Indien, mit seiner Mama und seinem großen Bruder Guddu.",
+   "caption_en": "Saroo lebte in Khandwa, in Indien, mit seiner Mama und seinem großen Bruder Guddu.",
+   "setting": "village",
+   "time": "day",
+   "weather": "none",
+   "camera": "dolly",
+   "focus": "saroo",
+   "characters": [
+    {
+     "id": "kamla",
+     "x": 0.4,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "saroo",
+     "x": 0.5,
+     "action": "walk",
+     "to_x": 0.54,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "guddu",
+     "x": 0.6,
+     "action": "walk",
+     "to_x": 0.64,
+     "facing": "right",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "tree",
+     "x": 0.82
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy"
+  },
+  {
+   "narration": "Eines Nachts nahm Guddu ihn mit zum Bahnhof von Burhanpur.",
+   "caption_en": "Eines Nachts nahm Guddu ihn mit zum Bahnhof von Burhanpur.",
+   "setting": "station",
+   "time": "night",
+   "weather": "none",
+   "camera": "pan",
+   "focus": "guddu",
+   "characters": [
+    {
+     "id": "guddu",
+     "x": 0.46,
+     "action": "walk",
+     "to_x": 0.5,
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "saroo",
+     "x": 0.58,
+     "action": "walk",
+     "to_x": 0.62,
+     "facing": "right",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": "Burhanpur",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "normal"
+  },
+  {
+   "narration": "Bleib hier sitzen... ich komme gleich zurück!",
+   "caption_en": "Bleib hier sitzen... ich komme gleich zurück!",
+   "setting": "station",
+   "time": "night",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "guddu",
+   "characters": [
+    {
+     "id": "guddu",
+     "x": 0.46,
+     "action": "point",
+     "to_x": null,
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "saroo",
+     "x": 0.6,
+     "action": "sit",
+     "to_x": null,
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "guddu",
+    "text": "Bleib hier!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "guddu",
+   "mood": "normal"
+  },
+  {
+   "narration": "Saroo wartete und wartete... aber Guddu kam nicht zurück.",
+   "caption_en": "Saroo wartete und wartete... aber Guddu kam nicht zurück.",
+   "setting": "station",
+   "time": "night",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "saroo",
+   "characters": [
+    {
+     "id": "saroo",
+     "x": 0.5,
+     "action": "sit",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sad"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "saroo",
+    "text": "Wo ist Guddu?",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "whisper"
+  },
+  {
+   "narration": "Müde kletterte er in einen leeren Zug... und schlief ein.",
+   "caption_en": "Müde kletterte er in einen leeren Zug... und schlief ein.",
+   "setting": "train",
+   "time": "night",
+   "weather": "none",
+   "camera": "dolly",
+   "focus": "saroo",
+   "characters": [
+    {
+     "id": "saroo",
+     "x": 0.5,
+     "action": "sleep",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sleeping"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "whisper"
+  },
+  {
+   "narration": "Als er aufwachte, fuhr der Zug... und der Waggon war leer!",
+   "caption_en": "Als er aufwachte, fuhr der Zug... und der Waggon war leer!",
+   "setting": "train",
+   "time": "night",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "saroo",
+   "characters": [
+    {
+     "id": "saroo",
+     "x": 0.5,
+     "action": "get_up",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "shake"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "shout"
+  },
+  {
+   "narration": "Guddu! Guddu, wo bist du?",
+   "caption_en": "Guddu! Guddu, wo bist du?",
+   "setting": "train",
+   "time": "night",
+   "weather": "none",
+   "camera": "close",
+   "focus": "saroo",
+   "characters": [
+    {
+     "id": "saroo",
+     "x": 0.5,
+     "action": "cry",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "scared"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "heartbeat"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "saroo",
+   "mood": "shout"
+  },
+  {
+   "narration": "Er rannte von Tür zu Tür... aber niemand hörte ihn.",
+   "caption_en": "Er rannte von Tür zu Tür... aber niemand hörte ihn.",
+   "setting": "train",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "follow",
+   "focus": "saroo",
+   "characters": [
+    {
+     "id": "saroo",
+     "x": 0.4,
+     "action": "run",
+     "to_x": 0.6,
+     "facing": "right",
+     "expression": "scared"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "Nach vielen Stunden hielt der Zug in Kalkutta. Fast 1500 Kilometer von zu Hause!",
+   "caption_en": "Nach vielen Stunden hielt der Zug in Kalkutta. Fast 1500 Kilometer von zu Hause!",
+   "setting": "station",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "saroo",
+   "characters": [
+    {
+     "id": "saroo",
+     "x": 0.48,
+     "action": "walk",
+     "to_x": 0.56,
+     "facing": "right",
+     "expression": "scared"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": "Howrah, Kalkutta",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "Er kannte weder den Namen seiner Stadt... noch seinen Nachnamen.",
+   "caption_en": "Er kannte weder den Namen seiner Stadt... noch seinen Nachnamen.",
+   "setting": "city",
+   "time": "day",
+   "weather": "none",
+   "camera": "follow",
+   "focus": "saroo",
+   "characters": [
+    {
+     "id": "saroo",
+     "x": 0.45,
+     "action": "walk",
+     "to_x": 0.6,
+     "facing": "right",
+     "expression": "sad"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "saroo",
+    "text": "Wo ist mein Zuhause?",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad"
+  },
+  {
+   "narration": "Wochenlang lebte er ganz allein am Bahnhof und auf der Straße.",
+   "caption_en": "Wochenlang lebte er ganz allein am Bahnhof und auf der Straße.",
+   "setting": "station",
+   "time": "night",
+   "weather": "none",
+   "camera": "orbit",
+   "focus": "saroo",
+   "characters": [
+    {
+     "id": "saroo",
+     "x": 0.5,
+     "action": "sit",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sad"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad"
+  },
+  {
+   "narration": "Dann kam er in ein Waisenhaus... und eine Familie aus Australien adoptierte ihn!",
+   "caption_en": "Dann kam er in ein Waisenhaus... und eine Familie aus Australien adoptierte ihn!",
+   "setting": "office",
+   "time": "day",
+   "weather": "none",
+   "camera": "zoom_out",
+   "focus": "saroo",
+   "characters": [
+    {
+     "id": "saroo",
+     "x": 0.5,
+     "action": "stand",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": "1987",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder"
+  },
+  {
+   "narration": "Willkommen zu Hause, Saroo!",
+   "caption_en": "Willkommen zu Hause, Saroo!",
+   "setting": "room",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "sue",
+   "characters": [
+    {
+     "id": "sue",
+     "x": 0.44,
+     "action": "talk",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "saroo",
+     "x": 0.58,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": "Tasmanien",
+   "bubble": {
+    "by": "sue",
+    "text": "Willkommen!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "sue",
+   "mood": "happy"
+  },
+  {
+   "narration": "Saroo wurde groß. Aber eine Frage ließ ihn nie los.",
+   "caption_en": "Saroo wurde groß. Aber eine Frage ließ ihn nie los.",
+   "setting": "room",
+   "time": "night",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "saroo_big",
+   "characters": [
+    {
+     "id": "saroo_big",
+     "x": 0.5,
+     "action": "sit",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "candle",
+     "x": 0.7
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "saroo_big",
+    "text": "Lebt Mama noch?",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "Mit dreißig öffnete er Google Earth... und suchte Indien ab, Bahnhof für Bahnhof.",
+   "caption_en": "Mit dreißig öffnete er Google Earth... und suchte Indien ab, Bahnhof für Bahnhof.",
+   "setting": "office",
+   "time": "night",
+   "weather": "none",
+   "camera": "crane_up",
+   "focus": "saroo_big",
+   "characters": [
+    {
+     "id": "saroo_big",
+     "x": 0.5,
+     "action": "point",
+     "to_x": null,
+     "facing": "right",
+     "expression": "determined"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "normal"
+  },
+  {
+   "narration": "Nacht für Nacht. Monatelang. Nichts.",
+   "caption_en": "Nacht für Nacht. Monatelang. Nichts.",
+   "setting": "office",
+   "time": "night",
+   "weather": "none",
+   "camera": "orbit",
+   "focus": "saroo_big",
+   "characters": [
+    {
+     "id": "saroo_big",
+     "x": 0.5,
+     "action": "sit",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sad"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad"
+  },
+  {
+   "narration": "Und dann, eines Nachts... ein Bahnhof. Burhanpur!",
+   "caption_en": "Und dann, eines Nachts... ein Bahnhof. Burhanpur!",
+   "setting": "office",
+   "time": "night",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "saroo_big",
+   "characters": [
+    {
+     "id": "saroo_big",
+     "x": 0.5,
+     "action": "shock",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "shout"
+  },
+  {
+   "narration": "Das ist er! Das ist mein Bahnhof!",
+   "caption_en": "Das ist er! Das ist mein Bahnhof!",
+   "setting": "office",
+   "time": "night",
+   "weather": "none",
+   "camera": "close",
+   "focus": "saroo_big",
+   "characters": [
+    {
+     "id": "saroo_big",
+     "x": 0.5,
+     "action": "talk",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "saroo_big",
+    "text": "Mein Bahnhof!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "saroo_big",
+   "mood": "excited"
+  },
+  {
+   "narration": "Er folgte den Gleisen bis nach Khandwa... und erkannte jede Straße.",
+   "caption_en": "Er folgte den Gleisen bis nach Khandwa... und erkannte jede Straße.",
+   "setting": "office",
+   "time": "night",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "saroo_big",
+   "characters": [
+    {
+     "id": "saroo_big",
+     "x": 0.5,
+     "action": "point",
+     "to_x": null,
+     "facing": "right",
+     "expression": "determined"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder"
+  },
+  {
+   "narration": "2012 flog er nach Indien... und stand wieder in Khandwa.",
+   "caption_en": "2012 flog er nach Indien... und stand wieder in Khandwa.",
+   "setting": "village",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "saroo_big",
+   "characters": [
+    {
+     "id": "saroo_big",
+     "x": 0.46,
+     "action": "walk",
+     "to_x": 0.56,
+     "facing": "right",
+     "expression": "determined"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": "2012, Khandwa",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "normal"
+  },
+  {
+   "narration": "Er lief durch die alten Gassen... zu seinem alten Haus.",
+   "caption_en": "Er lief durch die alten Gassen... zu seinem alten Haus.",
+   "setting": "village",
+   "time": "day",
+   "weather": "none",
+   "camera": "follow",
+   "focus": "saroo_big",
+   "characters": [
+    {
+     "id": "saroo_big",
+     "x": 0.42,
+     "action": "walk",
+     "to_x": 0.58,
+     "facing": "right",
+     "expression": "neutral"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "saroo_big",
+    "text": "Ist sie noch hier?",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "Doch das Haus war leer! Sein Herz blieb fast stehen.",
+   "caption_en": "Doch das Haus war leer! Sein Herz blieb fast stehen.",
+   "setting": "village",
+   "time": "day",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "saroo_big",
+   "characters": [
+    {
+     "id": "saroo_big",
+     "x": 0.5,
+     "action": "shock",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "heartbeat"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "scary"
+  },
+  {
+   "narration": "Ein Nachbar hörte seine Geschichte... und sagte: Komm mit!",
+   "caption_en": "Ein Nachbar hörte seine Geschichte... und sagte: Komm mit!",
+   "setting": "village",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "nachbar",
+   "characters": [
+    {
+     "id": "nachbar",
+     "x": 0.44,
+     "action": "point",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "saroo_big",
+     "x": 0.58,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "nachbar",
+    "text": "Komm mit!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "Da stand eine Frau. Sie sah ihn an... es war seine Mama!",
+   "caption_en": "Da stand eine Frau. Sie sah ihn an... es war seine Mama!",
+   "setting": "village",
+   "time": "day",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "kamla",
+   "characters": [
+    {
+     "id": "kamla",
+     "x": 0.44,
+     "action": "shock",
+     "to_x": null,
+     "facing": "right",
+     "expression": "shocked"
+    },
+    {
+     "id": "saroo_big",
+     "x": 0.58,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder"
+  },
+  {
+   "narration": "Saroo? Mein Saroo?",
+   "caption_en": "Saroo? Mein Saroo?",
+   "setting": "village",
+   "time": "day",
+   "weather": "none",
+   "camera": "close",
+   "focus": "kamla",
+   "characters": [
+    {
+     "id": "kamla",
+     "x": 0.44,
+     "action": "talk",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "saroo_big",
+     "x": 0.58,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "kamla",
+    "text": "Mein Saroo?",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "kamla",
+   "mood": "whisper"
+  },
+  {
+   "narration": "Nach 25 Jahren lagen sie sich in den Armen. Beide weinten vor Glück.",
+   "caption_en": "Nach 25 Jahren lagen sie sich in den Armen. Beide weinten vor Glück.",
+   "setting": "village",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "orbit",
+   "focus": "kamla",
+   "characters": [
+    {
+     "id": "kamla",
+     "x": 0.46,
+     "action": "cry",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "saroo_big",
+     "x": 0.56,
+     "action": "cry",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy"
+  },
+  {
+   "narration": "Seine Mama war nie weggezogen. Sie hatte immer gehofft.",
+   "caption_en": "Seine Mama war nie weggezogen. Sie hatte immer gehofft.",
+   "setting": "village",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "zoom_out",
+   "focus": "kamla",
+   "characters": [
+    {
+     "id": "kamla",
+     "x": 0.46,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "saroo_big",
+     "x": 0.56,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "kamla",
+    "text": "Er kommt zurück.",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad"
+  },
+  {
+   "narration": "Seine Geschichte wurde ein Buch... und der Film Lion.",
+   "caption_en": "Seine Geschichte wurde ein Buch... und der Film Lion.",
+   "setting": "room",
+   "time": "day",
+   "weather": "none",
+   "camera": "crane_up",
+   "focus": "saroo_big",
+   "characters": [
+    {
+     "id": "saroo_big",
+     "x": 0.5,
+     "action": "stand",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "trophy",
+     "x": 0.66
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder"
+  },
+  {
+   "narration": "Gib niemals auf! Folge uns für mehr wahre Geschichten!",
+   "caption_en": "Gib niemals auf! Folge uns für mehr wahre Geschichten!",
+   "setting": "village",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "saroo_big",
+   "characters": [
+    {
+     "id": "kamla",
+     "x": 0.44,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "saroo_big",
+     "x": 0.56,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy"
+  }
+ ],
+ "youtube_title": "Verloren im Zug – 25 Jahre später fand er Mama 🚂",
+ "description": "Die wahre Geschichte von Saroo Brierley: Mit 5 Jahren schlief er in einem Zug ein, landete 1500 km entfernt in Kalkutta – und fand 25 Jahre später mit Google Earth seine Mutter wieder.",
+ "tags": [
+  "saroobrierley",
+  "wahregeschichte",
+  "lion",
+  "googleearth",
+  "indien",
+  "truestory"
+ ],
+ "hashtags": [
+  "#fyp",
+  "#wahregeschichte",
+  "#truestory",
+  "#saroobrierley",
+  "#lion",
+  "#geschichte",
+  "#foryou"
+ ],
+ "instagram_caption": "Mit 5 Jahren schlief er in einem Zug ein... und fand 25 Jahre nicht nach Hause 🚂\nWie hat er seine Mama wiedergefunden?\nHättest du so lange gesucht? Schreib's in die Kommentare 👇",
+ "cover_scene": 6,
+ "cover_text": "Der Zug fuhr los!",
+ "story_so_far": "",
+ "next_part_plan": "",
+ "sources": [
+  "Saroo Brierley, A Long Way Home (2013)",
+  "BBC News, 2012: Indian man finds family after 25 years using Google Earth",
+  "Lion (2016) film"
+ ]
+}

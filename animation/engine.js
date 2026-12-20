@@ -381,7 +381,7 @@ const SETTINGS = {
       for (let i = 0; i < 9; i++) s += `<rect x="${-700 + i * 460}" y="${GROUND - 840}" width="34" height="840" fill="${tint('#c9a14a')}" stroke="${INK}" stroke-width="4"/>`;
       // yellow station name board
       s += `<g transform="translate(1080 ${GROUND - 590})"><rect x="-230" y="-60" width="460" height="120" rx="8" fill="#ffd23f" stroke="${INK}" stroke-width="6"/>
-          <text y="18" font-size="${Math.min(54, 760 / Math.max([...(window.STATION_NAME || 'स्टेशन')].length, 1))}" text-anchor="middle" fill="${INK}" font-weight="bold">${window.STATION_NAME || 'स्टेशन'}</text>
+          <text y="18" font-size="${Math.min(54, 760 / Math.max([...(window.STATION_NAME || TX().station)].length, 1))}" text-anchor="middle" fill="${INK}" font-weight="bold">${window.STATION_NAME || TX().station}</text>
           <rect x="-150" y="60" width="12" height="40" fill="${INK}"/><rect x="138" y="60" width="12" height="40" fill="${INK}"/></g>`;
       // platform: edge stripe and floor
       s += `<rect x="-900" y="${GROUND - 170}" width="4000" height="170" fill="${tint('#9c968c')}"/><rect x="-900" y="${GROUND - 170}" width="4000" height="16" fill="#ffd23f"/>
@@ -510,23 +510,39 @@ function pill(text, y, t, delay = 0) {
     <text x="16" y="9" font-size="36" fill="#fff" text-anchor="middle">${text}</text></g>`;
 }
 
+// channel handle watermark: small, semi-transparent, hops between corners every 8 s so it can't simply be cropped out
+function watermark(t) {
+  const h = window.HANDLE; if (!h) return '';
+  const spots = [[1040, 330, 'end'], [40, 1250, 'start'], [40, 330, 'start']];   // clear of captions and the app's buttons
+  const i = Math.floor(t / 8) % spots.length, k = t % 8, op = 0.55 * Math.min(1, k / 0.4, (8 - k) / 0.4);
+  const [x, y, anchor] = spots[i];
+  return `<text x="${x}" y="${y}" font-size="34" text-anchor="${anchor}" fill="#fff" opacity="${op}" stroke="#000" stroke-width="5" paint-order="stroke" font-family="Arial, sans-serif">${h}</text>`;
+}
+
+// on-screen words per language (episode.language)
+const I18N = {
+  hi: { part: 'Part', soon: n => `Part ${n} जल्द...`, end: 'समाप्त', follow: 'Follow करें', like: 'Like करें', share: 'Share करें', station: 'स्टेशन', latin: false },
+  de: { part: 'Teil', soon: n => `Teil ${n} kommt bald...`, end: 'Ende', follow: 'Folgen', like: 'Liken', share: 'Teilen', station: 'Bahnhof', latin: true } };
+const TX = () => I18N[(window.EP && window.EP.language) || 'hi'] || I18N.hi;
+const SERIAL = () => window.EP && window.EP.total_parts > 1;     // one-video stories show no part label
+
 // big colourful story title (top) + "Part N" stamp for the first ~1.8 s
 const TITLE_COLORS = { horror: ['#ff3b3b', '#ff9a1a'], true_story: ['#ffe14d', '#ff8a00'], trending: ['#4de1ff', '#2f7bff'], magic: ['#ff9ff3', '#a259ff'] };
 function titleBlock(EP, t) {
   const [c1, c2] = TITLE_COLORS[EP.series_type] || TITLE_COLORS.true_story;
-  const n = [...EP.story_title].length, fs = clamp(1650 / Math.max(n, 1), 96, 136), w = Math.min(1040, n * fs * 0.52 + 110);
+  const n = [...EP.story_title].length, cw = TX().latin ? 0.6 : 0.52, fs = clamp((TX().latin ? 1800 : 1650) / Math.max(n, 1), 76, 136), w = Math.min(1060, n * fs * cw + 90);
   const k = back(clamp((t - 0.1) / 0.45)), wob = Math.sin(t * 2.2) * 1.0, pulse = 1 + 0.015 * Math.sin(t * 3);
-  const badgeK = back(clamp((t - 1.55) / 0.35));
+  const badgeK = SERIAL() ? back(clamp((t - 1.55) / 0.35)) : 0;
   return `<defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
     <g transform="translate(540 190) rotate(${wob}) scale(${k * pulse})">
       <rect x="${-w / 2}" y="${-fs * 0.95}" width="${w}" height="${fs * 1.3}" rx="${fs * 0.3}" fill="#0b0618" opacity=".78" stroke="${c1}" stroke-width="7"/>
       <text y="${fs * 0.08}" font-size="${fs}" font-weight="900" text-anchor="middle" fill="#000" opacity=".55" transform="translate(7 8)">${EP.story_title}</text>
       <text y="${fs * 0.08}" font-size="${fs}" font-weight="900" text-anchor="middle" fill="url(#tg)" stroke="#120a0a" stroke-width="${fs * 0.14}" stroke-linejoin="round" paint-order="stroke">${EP.story_title}</text></g>
     <g transform="translate(540 ${190 + fs * 0.62}) scale(${badgeK})"><rect x="-105" y="-36" width="210" height="68" rx="18" fill="${c1}" stroke="#120a0a" stroke-width="6"/>
-      <text y="15" font-size="46" fill="#fff" text-anchor="middle" stroke="#120a0a" stroke-width="6" paint-order="stroke">Part ${EP.part}</text></g>`;
+      <text y="15" font-size="46" fill="#fff" text-anchor="middle" stroke="#120a0a" stroke-width="6" paint-order="stroke">${TX().part} ${EP.part}</text></g>`;
 }
 function partStamp(EP, t) {
-  if (t > 1.9) return '';
+  if (t > 1.9 || !SERIAL()) return '';
   const [c1, c2] = TITLE_COLORS[EP.series_type] || TITLE_COLORS.true_story;
   const inK = back(clamp(t / 0.35)), out = seg(t, 1.35, 1.75);
   const sc = inK * (1 - out * 0.75), y = lerp(860, 300, ease(out)), op = 1 - seg(t, 1.6, 1.85);
@@ -535,7 +551,7 @@ function partStamp(EP, t) {
     <g transform="translate(${540 + shake} ${y}) scale(${sc}) rotate(${-6 * (1 - out)})" opacity="${op}">
       <rect x="-330" y="-150" width="660" height="230" rx="40" fill="${c1}" stroke="#120a0a" stroke-width="12"/>
       <rect x="-310" y="-130" width="620" height="190" rx="30" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="26 18" opacity=".7"/>
-      <text y="30" font-size="170" fill="#fff" text-anchor="middle" stroke="#120a0a" stroke-width="16" paint-order="stroke">Part ${EP.part}</text></g>`;
+      <text y="30" font-size="170" fill="#fff" text-anchor="middle" stroke="#120a0a" stroke-width="16" paint-order="stroke">${TX().part} ${EP.part}</text></g>`;
 }
 
 // ---------------------------------------------------------------- frame
@@ -731,6 +747,7 @@ function render(t) {
 
   // title, cards, headline
   g += titleBlock(EP, t);
+  g += watermark(t);
   if (spec.headline) {
     const hk = easeOut(seg(sc.dt, 0.1, 0.5));
     g += `<g transform="translate(${lerp(-1080, 0, hk)} 0)"><rect x="40" y="380" width="190" height="64" fill="#e63946" stroke="${INK}" stroke-width="4"/><text x="135" y="424" font-size="34" fill="#fff" text-anchor="middle" font-family="sans-serif">BREAKING</text>
@@ -745,14 +762,14 @@ function render(t) {
   if (endK > 0) {
     const more = EP.part < EP.total_parts;
     g += `<rect width="1080" height="1920" fill="#0b1026" opacity="${0.88 * endK}"/><g transform="translate(540 760) scale(${back(endK)})" opacity="${endK}">
-      <text font-size="${more ? 104 : 120}" fill="#ffd23f" text-anchor="middle" stroke="#000" stroke-width="9" paint-order="stroke">${more ? `Part ${EP.part + 1} जल्द...` : 'समाप्त'}</text></g>`;
+      <text font-size="${more ? 104 : 120}" fill="#ffd23f" text-anchor="middle" stroke="#000" stroke-width="9" paint-order="stroke">${more ? TX().soon(EP.part + 1) : TX().end}</text></g>`;
     // three action buttons pop in one after another: Follow, Like, Share
     const icons = {
       follow: `<path d="M0 -34 C-22 -34 -30 -16 -30 2 L-30 18 L-40 30 L40 30 L30 18 L30 2 C30 -16 22 -34 0 -34Z" fill="#fff"/><circle cy="40" r="9" fill="#fff"/>`,
       like: `<path d="M-36 -2 h16 v40 h-16z M-14 38 V-2 L6 -36 C12 -44 24 -38 20 -26 L14 -8 H36 C44 -8 48 0 46 8 L38 32 C36 38 32 40 26 40 Z" fill="#fff"/>`,
       share: `<g transform="rotate(-20)"><path d="M-44 -6 L44 -40 L14 42 L2 8 Z" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/>
         <path d="M2 8 L44 -40" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g>` };   // Instagram-style paper plane
-    [['follow', 'Follow करें', '#e63946'], ['like', 'Like करें', '#2f6bff'], ['share', 'Share करें', '#1fa95b']].forEach(([k, label, col], i) => {
+    [['follow', TX().follow, '#e63946'], ['like', TX().like, '#2f6bff'], ['share', TX().share, '#1fa95b']].forEach(([k, label, col], i) => {
       const bk = seg(t, T - 2.6 + i * 0.28, T - 2.2 + i * 0.28);
       if (bk <= 0) return;
       const x = 540 + (i - 1) * 320, pulse = 1 + 0.06 * Math.sin(t * 9 + i);

@@ -3,6 +3,10 @@
 #  environment variables / GitHub Secrets, never in this file.
 # ---------------------------------------------------------------
 
+watermark:                          # your handle, shown small on every video (moves between corners). Empty = none
+  hi: ""                            # e.g. "@yourname" (YouTube/Instagram)
+  de: "@geschichtenauski"           # TikTok
+
 channel:
   name: "Rochak Tathya"            # your channel / page name (used in prompts + CTA)
   niche: "amazing facts, motivation and true stories"
@@ -17,14 +21,14 @@ channel:
 style: "animated"
 
 series:
-  # one Short per day, alternating these series (each story runs as Part 1, 2, 3...)
+  # one video per day, alternating these series; every story is complete in ONE video (max 3 min)
   rotation: ["true_story", "magic"]    # alternate days; also available: trending, horror
   stop_after_episodes: 30   # 30-day trial: stops making videos after 30 (0 = never stop)
-  post_time_ist: "7 PM"     # told to the AI for captions ("Part 2 परसों शाम 7 बजे"); the real time is the cron in daily.yml
-  target_seconds: 60
-  scenes_min: 11
-  scenes_max: 14
-  target_words: 135                 # ~60 s at the +15% voice rate
+  post_time_ist: "10 AM"    # posted by .github/workflows/post.yml
+  target_seconds: 170               # whole story in one video, max 3 min including the end card
+  scenes_min: 26
+  scenes_max: 32
+  target_words: 300                 # Hindi at +15% ~ 2 words/s; German ~290 words
   voice_rate: "+15%"                # faster narration = less boring
   sfx_volume: 0.35                  # wind / rain / thunder / heartbeat / whoosh
 
@@ -43,6 +47,9 @@ research:
 voice:
   provider: "edge"                  # "edge" (free) or "elevenlabs" (paid, better)
   edge_voice: "hi-IN-MadhurNeural"  # male. Female: hi-IN-SwaraNeural
+  languages:                        # per episode.language
+    hi: {male: "hi-IN-MadhurNeural", female: "hi-IN-SwaraNeural", rate: "+15%"}
+    de: {male: "de-DE-ChristophNeural", female: "de-DE-TanjaNeural", rate: "+6%"}
   edge_rate: "+8%"                  # slightly faster reads better on Shorts
   elevenlabs_voice_id: ""           # set if provider = elevenlabs
   elevenlabs_model: "eleven_multilingual_v2"

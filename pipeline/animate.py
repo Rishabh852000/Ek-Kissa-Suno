@@ -20,7 +20,7 @@ SPOOKY = {"haveli", "room", "forest"}
 
 
 # ---------------------------------------------------------------- frames
-def _frames(ep: Episode, scenes: list[float], total: float, out: Path) -> None:
+def _frames(ep: Episode, scenes: list[float], total: float, out: Path, handle: str = "") -> None:
     from playwright.sync_api import sync_playwright
 
     n = int(total * FPS)
@@ -38,7 +38,7 @@ def _frames(ep: Episode, scenes: list[float], total: float, out: Path) -> None:
         errors: list[str] = []
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(ENGINE.as_uri())
-        page.evaluate(f"window.EP = {ep.model_dump_json()}; window.SCENES = {json.dumps(scenes)};")
+        page.evaluate(f"window.EP = {ep.model_dump_json()}; window.SCENES = {json.dumps(scenes)}; window.HANDLE = {json.dumps(handle)};")
         # cover: the most dramatic scene + big hook text. Saved as cover.jpg and used as frame 0,
         # so Instagram/YouTube pick it as the default cover (1 frame = invisible to viewers).
         ci = min(max(ep.cover_scene, 0), len(scenes) - 1)
@@ -145,9 +145,11 @@ MOODS = {"normal": (0, 0, 0), "excited": (8, 6, 10), "happy": (4, 5, 5), "wonder
 
 def voice_for(cfg: dict, ep: Episode, sc) -> dict:
     """Edge voice settings for one scene: the narrator, or a character's own voice, coloured by the scene's mood."""
-    base = int(str(cfg["series"].get("voice_rate", "+15%")).strip("%+") or 0)
+    lang = getattr(ep, "language", "hi")
+    lv = cfg["voice"].get("languages", {}).get(lang, {})
+    base = int(str(lv.get("rate", cfg["series"].get("voice_rate", "+15%"))).strip("%+") or 0)
     rate, pitch, vol = MOODS.get(getattr(sc, "mood", "normal"), (0, 0, 0))
-    voice = cfg["voice"]["edge_voice"]
+    voice = lv.get("male", cfg["voice"]["edge_voice"])
     who = next((c for c in ep.cast if c.id == getattr(sc, "speaker", "narrator")), None)
     if who is not None:
         if who.kind == "genie":
@@ -158,7 +160,7 @@ def voice_for(cfg: dict, ep: Episode, sc) -> dict:
             pitch -= 8; rate -= 6
         else:
             if who.look.gender == "female":
-                voice = cfg["voice"].get("edge_voice_female", "hi-IN-SwaraNeural")
+                voice = lv.get("female", cfg["voice"].get("edge_voice_female", "hi-IN-SwaraNeural"))
             pitch += {"child": 22, "young": 6, "adult": 0, "old": -10}[who.look.age]
             rate += {"child": 4, "young": 2, "adult": 0, "old": -10}[who.look.age]
     r = base + rate
@@ -191,7 +193,8 @@ def render_episode(cfg: dict, ep: Episode, work: Path) -> dict:
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", "a.txt", "-c", "pcm_s16le", "voice.wav"], cwd=work)
 
     # 2) animation
-    _frames(ep, scenes, total, work / "anim.mp4")
+    wm = cfg.get("watermark", {})
+    _frames(ep, scenes, total, work / "anim.mp4", wm.get(getattr(ep, "language", "hi"), ""))
 
     # 3) sound + captions
     _sound(ep, starts, durs, total, work)

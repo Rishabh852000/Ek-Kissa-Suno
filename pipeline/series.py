@@ -89,6 +89,7 @@ class SceneSpec(BaseModel):
 
 
 class Episode(BaseModel):
+    language: Literal["hi", "de"] = Field("hi", description="hi = Hindi (YouTube/Instagram), de = German (TikTok)")
     series_type: SeriesType
     story_title: str = Field(description="short story name shown on screen, Devanagari, max 18 characters")
     part: int
@@ -213,12 +214,12 @@ last year (e.g. the Titanic, Apollo 13, the Chilean miners, a famous heist, a lo
 Vary country and era: India at most every third story; never two stories in a row from the same country or century.
 Kinds: survival, mystery, heist, crime solved, disaster, rescue, unbelievable coincidence, science/space, sport, history.
 Every fact must be documented (list sources). You may simplify, but never invent names, numbers, quotes or events.
-Pick stories with drama and a twist. YOU decide total_parts (1 to 5) from how much real story there is: a short incident = 1-2 parts, a big saga with many turns = 4-5. Never pad with filler to stretch it. Not about private individuals or minors; no graphic violence.""",
+Pick stories with drama and a twist. The WHOLE story is told in ONE video of at most 3 minutes (total_parts = 1): hook, journey, twist, payoff. Not about private individuals or minors; no graphic violence.""",
     "magic": """MAGIC series: a brand-new ORIGINAL Indian-flavoured magical story (जादुई कहानी) every time: wishes, a magic lamp
 or genie, enchanted forests, kings and clever village kids, talking animals, enchanted princes, a lesson in kindness or cleverness.
 Invent fresh characters and a fresh plot each time (never retell Aladdin, Alibaba, Panchatantra, Disney or any existing story;
 no "genie in a lamp grants three wishes" set-up - if a genie appears, give it a new origin and a new twist).
-Every magic story is EXACTLY 5 parts (total_parts = 5), about one minute each. Plan a 5-act arc: 1 the magic begins, 2 the quest/adventure, 3 the problem/villain, 4 the darkest moment, 5 the clever solution and happy ending. Each part ends on a cliffhanger except part 5, which ends the story with a twist and a satisfying, feel-good ending. Family-friendly, wonder and humour.
+Every magic story is told COMPLETELY in ONE video of at most 3 minutes (total_parts = 1), in 5 acts: the magic begins, the quest, the problem/villain, the darkest moment, the clever solution and a feel-good ending with a twist. Family-friendly, wonder and humour.
 TONE: a FAIRY TALE (परी कथा), bright and enchanting like a bedtime story: fairies (परियाँ), kind spirits, magic gardens,
 flying carpets, wise animals, golden birds, moonlit palaces. NO black magic: no tantrik, witchcraft rituals, काला जादू, voodoo,
 human sacrifice, evil curses on families, possession or scary ghosts. Villains may be greedy or tricky, never gruesome.
@@ -355,7 +356,7 @@ Set series_type="{series_type}", part={(active['part'] + 1) if active else 1}.""
         ep.part, ep.total_parts = active["part"] + 1, active["total_parts"]
     else:
         ep.part = 1
-        ep.total_parts = 5 if series_type == "magic" else max(1, min(5, plan.get("total_parts") or ep.total_parts))
+        ep.total_parts = 1                        # one complete video per story (max 3 min)
     log.info("episode: [%s] %s - part %d/%d, %d scenes", ep.series_type, ep.story_title, ep.part, ep.total_parts, len(ep.scenes))
     return ep
 
@@ -442,7 +443,7 @@ If nothing qualifies, index = -1.""",
 
 def plan_story(cfg: dict, series_type: SeriesType, done: list, ch_name: str = "") -> dict:
     """Before part 1: brainstorm 5 premises, pick the most binge-worthy, and plan every part with a reveal and a cliffhanger."""
-    parts = "exactly 5 parts" if series_type == "magic" else "1-5 parts: as many as the real story truly needs, never padded"
+    parts = "ONE complete video of at most 3 minutes (total_parts = 1), in 5 acts"
     prompt = f"""{RULES[series_type]}
 
 You are planning a NEW multi-part animated Short series for a Hindi channel ({ch_name}); each part is ~60 seconds, posted every 2 days.
@@ -457,9 +458,7 @@ For true stories: every beat must be documented fact; the presentation can be cr
 clearly dramatised thought clouds, 'what would you do?' moments), but never invent facts."""
     p = ask_structured("You are an award-winning story editor for viral short-form series.", prompt, StoryPlan,
                        model=cfg["llm"]["model"], max_tokens=8000)
-    if series_type == "magic":
-        p.total_parts = 5
-    p.total_parts = max(1, min(5, p.total_parts))
+    p.total_parts = 1
     log.info("story plan: %s (%d parts) - %s", p.story_title, p.total_parts, p.logline[:120])
     return p.model_dump(exclude={"candidates", "chosen_reason"})
 
