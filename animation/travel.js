@@ -48,3 +48,35 @@ Object.assign(PROPS, {
   airplane_crash: (x, t) => airplane(x, GROUND - 480, t, true),
   river: (x, t) => river(x, t),
 });
+
+// ---------------------------------------------------------------- hospital: white-green walls, red cross, beds, drip stands
+Object.assign(SETTINGS, {
+  hospital: {
+    interior: true,
+    near: t => {
+      let s = `<rect x="-900" y="0" width="4000" height="${GROUND}" fill="${tint('#e8f3ef')}"/>
+        <rect x="-900" y="${GROUND - 420}" width="4000" height="420" fill="${tint('#bfe0d6')}"/>
+        <rect x="-900" y="${GROUND - 430}" width="4000" height="14" fill="${tint('#8fbfb2')}"/>`;
+      // red cross sign and a window
+      s += `<g transform="translate(1080 ${GROUND - 580})"><rect x="-120" y="-120" width="240" height="240" rx="30" fill="#ffffff" stroke="${INK}" stroke-width="7"/>
+          <rect x="-30" y="-90" width="60" height="180" fill="#e63946"/><rect x="-90" y="-30" width="180" height="60" fill="#e63946"/></g>`;
+      for (const wx of [620, 1540]) s += `<g transform="translate(${wx} ${GROUND - 680})"><rect x="-170" y="-150" width="340" height="300" fill="${L.tint > .3 ? '#0b1026' : '#9fd3ff'}" stroke="${INK}" stroke-width="9"/>
+          <line x1="0" y1="-150" x2="0" y2="150" stroke="${INK}" stroke-width="7"/><rect x="-190" y="-170" width="70" height="340" fill="#7fc8b4" opacity=".85"/><rect x="120" y="-170" width="70" height="340" fill="#7fc8b4" opacity=".85"/></g>`;
+      // beds along the wall
+      for (const bx of [200, 1960]) s += hospitalBed(bx, 0.85);
+      s += `<rect x="-900" y="${GROUND}" width="4000" height="1500" fill="${tint('#cfd8dc')}"/>`;
+      for (let i = 0; i < 40; i++) s += `<line x1="${-900 + i * 110}" y1="${GROUND}" x2="${-900 + i * 110 - 200}" y2="${GROUND + 600}" stroke="#b0bec5" stroke-width="3"/>`;
+      return s;
+    },
+  },
+});
+function hospitalBed(x, k = 1) {   // white bed with pillow, green blanket and a drip stand
+  return `<g transform="translate(${x} ${GROUND}) scale(${k})">
+    <rect x="-230" y="-260" width="20" height="260" fill="#9aa5ad" stroke="${INK}" stroke-width="4"/><rect x="210" y="-200" width="20" height="200" fill="#9aa5ad" stroke="${INK}" stroke-width="4"/>
+    <rect x="-230" y="-190" width="460" height="70" rx="16" fill="#ffffff" stroke="${INK}" stroke-width="5"/>
+    <rect x="-40" y="-205" width="270" height="70" rx="20" fill="#5fb89a" stroke="${INK}" stroke-width="4"/>
+    <ellipse cx="-150" cy="-200" rx="70" ry="28" fill="#ffffff" stroke="${INK}" stroke-width="4"/>
+    <line x1="-300" y1="0" x2="-300" y2="-430" stroke="#9aa5ad" stroke-width="8"/><path d="M-340 -430 L-260 -430" stroke="#9aa5ad" stroke-width="8"/>
+    <rect x="-325" y="-420" width="50" height="80" rx="12" fill="#cdeffd" stroke="${INK}" stroke-width="4"/><path d="M-300 -340 Q-290 -250 -230 -220" stroke="#9fc6d6" stroke-width="4" fill="none"/></g>`;
+}
+Object.assign(PROPS, { hospital_bed: (x, t) => hospitalBed(x) });

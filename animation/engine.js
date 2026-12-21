@@ -796,8 +796,8 @@ function render(t) {
   g += `<rect width="1080" height="1920" fill="url(#vig)"/>`;
 
   // title, cards, headline
-  g += titleBlock(EP, t);
-  g += watermark(t);
+  if (!window.THUMB) g += titleBlock(EP, t);
+  if (!window.THUMB) g += watermark(t);
   if (spec.headline) {
     const hk = easeOut(seg(sc.dt, 0.1, 0.5));
     g += `<g transform="translate(${lerp(-1080, 0, hk)} 0)"><rect x="40" y="380" width="190" height="64" fill="#e63946" stroke="${INK}" stroke-width="4"/><text x="135" y="424" font-size="34" fill="#fff" text-anchor="middle" font-family="sans-serif">BREAKING</text>
@@ -834,6 +834,6 @@ function render(t) {
       <g transform="translate(540 1430) rotate(-4)">
         <rect x="${-Math.min(1000, n * fs * 0.5 + 80) / 2}" y="${fs * 0.25}" width="${Math.min(1000, n * fs * 0.5 + 80)}" height="${fs * 0.22}" fill="#e63946"/>
         <text font-size="${fs}" font-weight="900" text-anchor="middle" fill="#ffd23f" stroke="#000" stroke-width="${fs * 0.13}" stroke-linejoin="round" paint-order="stroke">${txt}</text></g>`;
-  } else g += partStamp(EP, t);
+  } else if (!window.THUMB) g += partStamp(EP, t);
   document.getElementById('s').innerHTML = g;
 }

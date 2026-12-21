@@ -870,7 +870,7 @@
   {
    "narration": "Sie brachten sie in ein Krankenhaus. Juliane war gerettet!",
    "caption_en": "Sie brachten sie in ein Krankenhaus. Juliane war gerettet!",
-   "setting": "office",
+   "setting": "hospital",
    "time": "day",
    "weather": "none",
    "camera": "zoom_in",
@@ -878,7 +878,7 @@
    "characters": [
     {
      "id": "arbeiter",
-     "x": 0.42,
+     "x": 0.4,
      "action": "stand",
      "to_x": null,
      "facing": "right",
@@ -893,7 +893,12 @@
      "expression": "happy"
     }
    ],
-   "props": [],
+   "props": [
+    {
+     "type": "hospital_bed",
+     "x": 0.6
+    }
+   ],
    "effects": [
     "sparkles"
    ],
@@ -906,7 +911,7 @@
   {
    "narration": "Dort schloss ihr Vater sie weinend in die Arme.",
    "caption_en": "Dort schloss ihr Vater sie weinend in die Arme.",
-   "setting": "office",
+   "setting": "hospital",
    "time": "day",
    "weather": "none",
    "camera": "orbit",
@@ -914,7 +919,7 @@
    "characters": [
     {
      "id": "vater",
-     "x": 0.46,
+     "x": 0.44,
      "action": "cry",
      "to_x": null,
      "facing": "right",
@@ -929,7 +934,12 @@
      "expression": "happy"
     }
    ],
-   "props": [],
+   "props": [
+    {
+     "type": "hospital_bed",
+     "x": 0.7
+    }
+   ],
    "effects": [],
    "card": null,
    "bubble": null,
@@ -1014,6 +1024,18 @@
   "#geschichte"
  ],
  "instagram_caption": "Sie fiel 3 Kilometer aus dem Himmel... und überlebte 11 Tage allein im Regenwald ✈️🌿\nWas hättest du an ihrer Stelle getan? 👇",
+ "thumb": {
+  "lines": [
+   "SIE FIEL 3 KM",
+   "AUS DEM HIMMEL",
+   "UND ÜBERLEBTE!"
+  ],
+  "badge": "WAHRE GESCHICHTE",
+  "bg_scene": 6,
+  "face_scene": 4,
+  "face_id": "juliane",
+  "face_expression": "scared"
+ },
  "cover_scene": 6,
  "cover_text": "Allein überlebt!",
  "story_so_far": "",
