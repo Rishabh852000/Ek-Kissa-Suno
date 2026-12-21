@@ -1,0 +1,1026 @@
+{
+ "language": "de",
+ "series_type": "true_story",
+ "story_title": "Die Überlebende",
+ "part": 1,
+ "total_parts": 1,
+ "is_fiction": false,
+ "cast": [
+  {
+   "id": "juliane",
+   "name": "Juliane",
+   "kind": "person",
+   "look": {
+    "gender": "female",
+    "age": "young",
+    "skin": "light",
+    "hair": "long",
+    "outfit": "yellow",
+    "pants": "navy",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "maria",
+   "name": "Mutter",
+   "kind": "person",
+   "look": {
+    "gender": "female",
+    "age": "adult",
+    "skin": "light",
+    "hair": "bun",
+    "outfit": "teal",
+    "pants": "brown",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "vater",
+   "name": "Vater",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "light",
+    "hair": "short",
+    "outfit": "green",
+    "pants": "brown",
+    "mustache": false,
+    "beard": false,
+    "glasses": true
+   }
+  },
+  {
+   "id": "arbeiter",
+   "name": "Waldarbeiter",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "medium",
+    "hair": "cap",
+    "outfit": "orange",
+    "pants": "navy",
+    "mustache": true,
+    "beard": false,
+    "glasses": false
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "narration": "Sie fiel drei Kilometer tief aus dem Himmel... und überlebte!",
+   "caption_en": "Sie fiel drei Kilometer tief aus dem Himmel... und überlebte!",
+   "setting": "sky",
+   "time": "night",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "juliane",
+   "characters": [
+    {
+     "id": "juliane",
+     "x": 0.5,
+     "action": "falling",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "scared"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "lightning",
+    "shake"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "shout"
+  },
+  {
+   "narration": "Heiligabend 1971. Die 17-jährige Juliane Koepcke flog mit ihrer Mutter über Peru.",
+   "caption_en": "Heiligabend 1971. Die 17-jährige Juliane Koepcke flog mit ihrer Mutter über Peru.",
+   "setting": "plane",
+   "time": "day",
+   "weather": "none",
+   "camera": "dolly",
+   "focus": "juliane",
+   "characters": [
+    {
+     "id": "maria",
+     "x": 0.44,
+     "action": "sit",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "juliane",
+     "x": 0.56,
+     "action": "sit",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": "24.12.1971",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "normal"
+  },
+  {
+   "narration": "Sie wollten Weihnachten mit dem Vater im Regenwald feiern.",
+   "caption_en": "Sie wollten Weihnachten mit dem Vater im Regenwald feiern.",
+   "setting": "plane",
+   "time": "day",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "juliane",
+   "characters": [
+    {
+     "id": "juliane",
+     "x": 0.5,
+     "action": "sit",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "juliane",
+    "text": "Bald bei Papa!",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy"
+  },
+  {
+   "narration": "Doch nach einer halben Stunde flog die Maschine in ein schweres Gewitter.",
+   "caption_en": "Doch nach einer halben Stunde flog die Maschine in ein schweres Gewitter.",
+   "setting": "sky",
+   "time": "night",
+   "weather": "rain",
+   "camera": "wide",
+   "focus": "juliane",
+   "characters": [],
+   "props": [
+    {
+     "type": "airplane",
+     "x": 0.5
+    }
+   ],
+   "effects": [
+    "lightning"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "Blitze zuckten, das Flugzeug wackelte, Koffer fielen herunter.",
+   "caption_en": "Blitze zuckten, das Flugzeug wackelte, Koffer fielen herunter.",
+   "setting": "plane",
+   "time": "night",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "juliane",
+   "characters": [
+    {
+     "id": "maria",
+     "x": 0.44,
+     "action": "sit",
+     "to_x": null,
+     "facing": "right",
+     "expression": "scared"
+    },
+    {
+     "id": "juliane",
+     "x": 0.56,
+     "action": "sit",
+     "to_x": null,
+     "facing": "left",
+     "expression": "scared"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "lightning",
+    "shake",
+    "heartbeat"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "scary"
+  },
+  {
+   "narration": "Jetzt ist alles aus!",
+   "caption_en": "Jetzt ist alles aus!",
+   "setting": "plane",
+   "time": "night",
+   "weather": "none",
+   "camera": "close",
+   "focus": "maria",
+   "characters": [
+    {
+     "id": "maria",
+     "x": 0.46,
+     "action": "sit",
+     "to_x": null,
+     "facing": "right",
+     "expression": "scared"
+    },
+    {
+     "id": "juliane",
+     "x": 0.58,
+     "action": "sit",
+     "to_x": null,
+     "facing": "left",
+     "expression": "scared"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "maria",
+    "text": "Jetzt ist alles aus!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "maria",
+   "mood": "whisper"
+  },
+  {
+   "narration": "Dann schlug ein Blitz ein... und das Flugzeug brach auseinander!",
+   "caption_en": "Dann schlug ein Blitz ein... und das Flugzeug brach auseinander!",
+   "setting": "sky",
+   "time": "night",
+   "weather": "rain",
+   "camera": "wide",
+   "focus": "juliane",
+   "characters": [],
+   "props": [
+    {
+     "type": "airplane_crash",
+     "x": 0.5
+    }
+   ],
+   "effects": [
+    "lightning",
+    "shake",
+    "red_flash"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "shout"
+  },
+  {
+   "narration": "Juliane stürzte, noch angeschnallt an ihrem Sitz, in die Tiefe.",
+   "caption_en": "Juliane stürzte, noch angeschnallt an ihrem Sitz, in die Tiefe.",
+   "setting": "sky",
+   "time": "night",
+   "weather": "none",
+   "camera": "crane_down",
+   "focus": "juliane",
+   "characters": [
+    {
+     "id": "juliane",
+     "x": 0.5,
+     "action": "falling",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "scared"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "shake"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "scary"
+  },
+  {
+   "narration": "Als sie aufwachte, lag sie ganz allein mitten im Regenwald.",
+   "caption_en": "Als sie aufwachte, lag sie ganz allein mitten im Regenwald.",
+   "setting": "forest",
+   "time": "day",
+   "weather": "none",
+   "camera": "crane_down",
+   "focus": "juliane",
+   "characters": [
+    {
+     "id": "juliane",
+     "x": 0.5,
+     "action": "lie",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "whisper"
+  },
+  {
+   "narration": "Ihr Schlüsselbein war gebrochen, die Brille weg, und sie hatte nur noch einen Schuh.",
+   "caption_en": "Ihr Schlüsselbein war gebrochen, die Brille weg, und sie hatte nur noch einen Schuh.",
+   "setting": "forest",
+   "time": "day",
+   "weather": "none",
+   "camera": "close",
+   "focus": "juliane",
+   "characters": [
+    {
+     "id": "juliane",
+     "x": 0.5,
+     "action": "get_up",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sad"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad"
+  },
+  {
+   "narration": "Mama! Wo bist du?",
+   "caption_en": "Mama! Wo bist du?",
+   "setting": "forest",
+   "time": "day",
+   "weather": "none",
+   "camera": "zoom_out",
+   "focus": "juliane",
+   "characters": [
+    {
+     "id": "juliane",
+     "x": 0.5,
+     "action": "talk",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "scared"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "juliane",
+    "text": "Mama?!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "juliane",
+   "mood": "shout"
+  },
+  {
+   "narration": "Niemand antwortete. Von 92 Menschen an Bord hatte nur sie überlebt.",
+   "caption_en": "Niemand antwortete. Von 92 Menschen an Bord hatte nur sie überlebt.",
+   "setting": "forest",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "juliane",
+   "characters": [
+    {
+     "id": "juliane",
+     "x": 0.5,
+     "action": "cry",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sad"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad"
+  },
+  {
+   "narration": "Da erinnerte sie sich an die Worte ihres Vaters.",
+   "caption_en": "Da erinnerte sie sich an die Worte ihres Vaters.",
+   "setting": "forest",
+   "time": "day",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "juliane",
+   "characters": [
+    {
+     "id": "juliane",
+     "x": 0.5,
+     "action": "stand",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "determined"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "juliane",
+    "text": "Was sagte Papa?",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "Folge dem Wasser! Bäche führen zu Flüssen... und Flüsse zu Menschen.",
+   "caption_en": "Folge dem Wasser! Bäche führen zu Flüssen... und Flüsse zu Menschen.",
+   "setting": "forest",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "vater",
+   "characters": [
+    {
+     "id": "vater",
+     "x": 0.44,
+     "action": "point",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "juliane",
+     "x": 0.58,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "river",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": "Früher...",
+   "bubble": {
+    "by": "vater",
+    "text": "Folge dem Wasser!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "vater",
+   "mood": "normal"
+  },
+  {
+   "narration": "Sie fand einen kleinen Bach und lief los.",
+   "caption_en": "Sie fand einen kleinen Bach und lief los.",
+   "setting": "forest",
+   "time": "day",
+   "weather": "none",
+   "camera": "follow",
+   "focus": "juliane",
+   "characters": [
+    {
+     "id": "juliane",
+     "x": 0.36,
+     "action": "walk",
+     "to_x": 0.64,
+     "facing": "right",
+     "expression": "determined"
+    }
+   ],
+   "props": [
+    {
+     "type": "river",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited"
+  },
+  {
+   "narration": "Tag für Tag watete sie durchs Wasser, voller Angst vor Schlangen und Kaimanen.",
+   "caption_en": "Tag für Tag watete sie durchs Wasser, voller Angst vor Schlangen und Kaimanen.",
+   "setting": "forest",
+   "time": "day",
+   "weather": "none",
+   "camera": "pan",
+   "focus": "juliane",
+   "characters": [
+    {
+     "id": "juliane",
+     "x": 0.4,
+     "action": "walk",
+     "to_x": 0.6,
+     "facing": "right",
+     "expression": "scared"
+    }
+   ],
+   "props": [
+    {
+     "type": "river",
+     "x": 0.5
+    }
+   ],
+   "effects": [
+    "heartbeat"
+   ],
+   "card": null,
+   "bubble": {
+    "by": "juliane",
+    "text": "Nicht hinsehen...",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "Zu essen hatte sie nur eine kleine Tüte Bonbons.",
+   "caption_en": "Zu essen hatte sie nur eine kleine Tüte Bonbons.",
+   "setting": "forest",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "juliane",
+   "characters": [
+    {
+     "id": "juliane",
+     "x": 0.5,
+     "action": "sit",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sad"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "juliane",
+    "text": "So hungrig...",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad"
+  },
+  {
+   "narration": "Über ihr flogen Suchflugzeuge... doch unter den Bäumen sah sie niemand.",
+   "caption_en": "Über ihr flogen Suchflugzeuge... doch unter den Bäumen sah sie niemand.",
+   "setting": "forest",
+   "time": "day",
+   "weather": "none",
+   "camera": "crane_up",
+   "focus": "juliane",
+   "characters": [
+    {
+     "id": "juliane",
+     "x": 0.5,
+     "action": "point",
+     "to_x": null,
+     "facing": "right",
+     "expression": "scared"
+    }
+   ],
+   "props": [
+    {
+     "type": "airplane",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "juliane",
+    "text": "Hier bin ich!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad"
+  },
+  {
+   "narration": "Die Wunde an ihrem Arm entzündete sich. Sie wurde immer schwächer.",
+   "caption_en": "Die Wunde an ihrem Arm entzündete sich. Sie wurde immer schwächer.",
+   "setting": "forest",
+   "time": "night",
+   "weather": "none",
+   "camera": "close",
+   "focus": "juliane",
+   "characters": [
+    {
+     "id": "juliane",
+     "x": 0.5,
+     "action": "sit",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "river",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "whisper"
+  },
+  {
+   "narration": "Am zehnten Tag konnte sie kaum noch stehen.",
+   "caption_en": "Am zehnten Tag konnte sie kaum noch stehen.",
+   "setting": "forest",
+   "time": "day",
+   "weather": "none",
+   "camera": "zoom_out",
+   "focus": "juliane",
+   "characters": [
+    {
+     "id": "juliane",
+     "x": 0.5,
+     "action": "fall",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "river",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": "Tag 10",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad"
+  },
+  {
+   "narration": "Doch dann... am Ufer stand eine kleine Hütte!",
+   "caption_en": "Doch dann... am Ufer stand eine kleine Hütte!",
+   "setting": "village",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "juliane",
+   "characters": [
+    {
+     "id": "juliane",
+     "x": 0.4,
+     "action": "get_up",
+     "to_x": null,
+     "facing": "right",
+     "expression": "shocked"
+    }
+   ],
+   "props": [
+    {
+     "type": "river",
+     "x": 0.5
+    },
+    {
+     "type": "tent",
+     "x": 0.56
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited"
+  },
+  {
+   "narration": "Mit letzter Kraft kroch sie hinein und schlief erschöpft ein.",
+   "caption_en": "Mit letzter Kraft kroch sie hinein und schlief erschöpft ein.",
+   "setting": "room",
+   "time": "night",
+   "weather": "none",
+   "camera": "crane_down",
+   "focus": "juliane",
+   "characters": [
+    {
+     "id": "juliane",
+     "x": 0.5,
+     "action": "sleep",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sleeping"
+    }
+   ],
+   "props": [
+    {
+     "type": "candle",
+     "x": 0.7
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "whisper"
+  },
+  {
+   "narration": "Am nächsten Tag hörte sie Stimmen. Waldarbeiter kamen zur Hütte!",
+   "caption_en": "Am nächsten Tag hörte sie Stimmen. Waldarbeiter kamen zur Hütte!",
+   "setting": "room",
+   "time": "day",
+   "weather": "none",
+   "camera": "dolly",
+   "focus": "arbeiter",
+   "characters": [
+    {
+     "id": "juliane",
+     "x": 0.4,
+     "action": "get_up",
+     "to_x": null,
+     "facing": "right",
+     "expression": "shocked"
+    },
+    {
+     "id": "arbeiter",
+     "x": 0.75,
+     "action": "approach",
+     "to_x": 0.58,
+     "facing": "left",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited"
+  },
+  {
+   "narration": "Die Männer erschraken furchtbar, als sie das verletzte Mädchen sahen.",
+   "caption_en": "Die Männer erschraken furchtbar, als sie das verletzte Mädchen sahen.",
+   "setting": "room",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "arbeiter",
+   "characters": [
+    {
+     "id": "arbeiter",
+     "x": 0.58,
+     "action": "shock",
+     "to_x": null,
+     "facing": "left",
+     "expression": "shocked"
+    },
+    {
+     "id": "juliane",
+     "x": 0.42,
+     "action": "sit",
+     "to_x": null,
+     "facing": "right",
+     "expression": "sad"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "Ich bin Juliane... ich war in dem Flugzeug.",
+   "caption_en": "Ich bin Juliane... ich war in dem Flugzeug.",
+   "setting": "room",
+   "time": "day",
+   "weather": "none",
+   "camera": "close",
+   "focus": "juliane",
+   "characters": [
+    {
+     "id": "juliane",
+     "x": 0.44,
+     "action": "talk",
+     "to_x": null,
+     "facing": "right",
+     "expression": "sad"
+    },
+    {
+     "id": "arbeiter",
+     "x": 0.6,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "juliane",
+    "text": "Ich war im Flugzeug.",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "juliane",
+   "mood": "sad"
+  },
+  {
+   "narration": "Sie brachten sie in ein Krankenhaus. Juliane war gerettet!",
+   "caption_en": "Sie brachten sie in ein Krankenhaus. Juliane war gerettet!",
+   "setting": "office",
+   "time": "day",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "juliane",
+   "characters": [
+    {
+     "id": "arbeiter",
+     "x": 0.42,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "juliane",
+     "x": 0.58,
+     "action": "sit",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy"
+  },
+  {
+   "narration": "Dort schloss ihr Vater sie weinend in die Arme.",
+   "caption_en": "Dort schloss ihr Vater sie weinend in die Arme.",
+   "setting": "office",
+   "time": "day",
+   "weather": "none",
+   "camera": "orbit",
+   "focus": "vater",
+   "characters": [
+    {
+     "id": "vater",
+     "x": 0.46,
+     "action": "cry",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "juliane",
+     "x": 0.56,
+     "action": "cry",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy"
+  },
+  {
+   "narration": "Juliane wurde später Biologin und schützt heute den Regenwald, der sie gerettet hat.",
+   "caption_en": "Juliane wurde später Biologin und schützt heute den Regenwald, der sie gerettet hat.",
+   "setting": "forest",
+   "time": "day",
+   "weather": "none",
+   "camera": "crane_up",
+   "focus": "juliane",
+   "characters": [
+    {
+     "id": "juliane",
+     "x": 0.5,
+     "action": "point",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "tree",
+     "x": 0.7
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder"
+  },
+  {
+   "narration": "Gib niemals auf, egal wie tief du fällst. Folge uns für mehr Geschichten!",
+   "caption_en": "Gib niemals auf, egal wie tief du fällst. Folge uns für mehr Geschichten!",
+   "setting": "forest",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "juliane",
+   "characters": [
+    {
+     "id": "juliane",
+     "x": 0.5,
+     "action": "stand",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy"
+  }
+ ],
+ "youtube_title": "Sie fiel 3 km aus dem Himmel und überlebte ✈️",
+ "description": "Die wahre Geschichte von Juliane Koepcke: Absturz von LANSA-Flug 508 am 24.12.1971 und elf Tage allein im Regenwald von Peru.",
+ "tags": [
+  "wahregeschichte",
+  "julianekoepcke",
+  "überleben",
+  "regenwald",
+  "peru"
+ ],
+ "hashtags": [
+  "#fyp",
+  "#wahregeschichte",
+  "#überleben",
+  "#juliane",
+  "#regenwald",
+  "#fürdich",
+  "#geschichte"
+ ],
+ "instagram_caption": "Sie fiel 3 Kilometer aus dem Himmel... und überlebte 11 Tage allein im Regenwald ✈️🌿\nWas hättest du an ihrer Stelle getan? 👇",
+ "cover_scene": 6,
+ "cover_text": "Allein überlebt!",
+ "story_so_far": "",
+ "next_part_plan": "",
+ "sources": [
+  "Juliane Koepcke: Als ich vom Himmel fiel (Malik, 2011)",
+  "https://en.wikipedia.org/wiki/LANSA_Flight_508",
+  "https://www.bbc.com/news/magazine-21810423"
+ ]
+}

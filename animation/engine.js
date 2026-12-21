@@ -157,6 +157,7 @@ function actorState(c, sc, t) {
     case 'cast_spell': P = { ...POSES.STAND, body: -4, uA: lerp(-20, -125, ease(seg(p, 0, 0.2))), fA: -20 }; breathe(); ex = c.expression || 'determined'; break;
     case 'appear': P = { ...POSES.STAND }; breathe(); op = ease(seg(p, 0, 0.4)); break;
     case 'vanish': P = { ...POSES.STAND }; breathe(); op = 1 - ease(seg(p, 0.3, 0.75)); break;
+    case 'falling': P = { ...POSES.STAND, uA: -150 + Math.sin(t * 14) * 20, fA: -30, uB: -130 - Math.sin(t * 14) * 20, fB: -30, tA: -25 + Math.sin(t * 11) * 15, sA: 40, tB: 20 - Math.sin(t * 11) * 15, sB: 40 }; lift = lerp(420, 140, p) + Math.sin(t * 6) * 10; break;
     case 'float': P = { ...POSES.STAND, tA: -14, sA: 30, tB: 6, sB: 36, uA: -40, fA: -40, uB: 30 }; lift = 110 + Math.sin(t * 2.6) * 14; break;
     default: P = { ...POSES.STAND }; breathe();
   }

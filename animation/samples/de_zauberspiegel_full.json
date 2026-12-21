@@ -1,0 +1,1145 @@
+{
+ "language": "de",
+ "series_type": "magic",
+ "story_title": "Der Zauberspiegel",
+ "part": 1,
+ "total_parts": 1,
+ "is_fiction": true,
+ "cast": [
+  {
+   "id": "jonas",
+   "name": "Jonas",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "child",
+    "skin": "light",
+    "hair": "short",
+    "outfit": "green",
+    "pants": "brown",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "opa",
+   "name": "Opa",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "old",
+    "skin": "light",
+    "hair": "bald",
+    "outfit": "brown",
+    "pants": "navy",
+    "mustache": false,
+    "beard": true,
+    "glasses": false
+   }
+  },
+  {
+   "id": "umbra",
+   "name": "Umbra",
+   "kind": "wizard",
+   "look": {
+    "gender": "female",
+    "age": "adult",
+    "skin": "light",
+    "hair": "long",
+    "outfit": "black",
+    "pants": "purple",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "funkel",
+   "name": "Funkel",
+   "kind": "fairy",
+   "look": {
+    "gender": "female",
+    "age": "young",
+    "skin": "light",
+    "hair": "long",
+    "outfit": "teal",
+    "pants": "white",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "balthasar",
+   "name": "Balthasar",
+   "kind": "wizard",
+   "look": {
+    "gender": "male",
+    "age": "old",
+    "skin": "light",
+    "hair": "short",
+    "outfit": "blue",
+    "pants": "navy",
+    "mustache": false,
+    "beard": true,
+    "glasses": false
+   }
+  },
+  {
+   "id": "eisdrache",
+   "name": "Eisdrache",
+   "kind": "dragon",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "light",
+    "hair": "short",
+    "outfit": "blue",
+    "pants": "blue",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "frosch",
+   "name": "Frosch",
+   "kind": "frog",
+   "look": {
+    "gender": "female",
+    "age": "young",
+    "skin": "light",
+    "hair": "long",
+    "outfit": "green",
+    "pants": "green",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "narration": "In einer einzigen Nacht ließ die böse Zauberin Umbra das ganze Land einfrieren!",
+   "caption_en": "In einer einzigen Nacht ließ die böse Zauberin Umbra das ganze Land einfrieren!",
+   "setting": "mountain_snow",
+   "time": "night",
+   "weather": "blizzard",
+   "camera": "crash_zoom",
+   "focus": "umbra",
+   "characters": [
+    {
+     "id": "umbra",
+     "x": 0.5,
+     "action": "cast_spell",
+     "to_x": null,
+     "facing": "right",
+     "expression": "angry"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "magic_burst",
+    "shake"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "shout"
+  },
+  {
+   "narration": "Dabei war Jonas, ein armer Hirtenjunge, mit seinem Opa so glücklich gewesen.",
+   "caption_en": "Dabei war Jonas, ein armer Hirtenjunge, mit seinem Opa so glücklich gewesen.",
+   "setting": "village",
+   "time": "day",
+   "weather": "none",
+   "camera": "dolly",
+   "focus": "jonas",
+   "characters": [
+    {
+     "id": "opa",
+     "x": 0.44,
+     "action": "walk",
+     "to_x": 0.5,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "jonas",
+     "x": 0.56,
+     "action": "walk",
+     "to_x": 0.62,
+     "facing": "right",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "tree",
+     "x": 0.84
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy"
+  },
+  {
+   "narration": "Doch Umbra blickte in ihre Kristallkugel... sie wollte alle Macht der Welt.",
+   "caption_en": "Doch Umbra blickte in ihre Kristallkugel... sie wollte alle Macht der Welt.",
+   "setting": "palace",
+   "time": "night",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "umbra",
+   "characters": [
+    {
+     "id": "umbra",
+     "x": 0.42,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "angry"
+    }
+   ],
+   "props": [
+    {
+     "type": "crystal_ball",
+     "x": 0.58
+    }
+   ],
+   "effects": [
+    "glow"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "Alles soll mir gehören!",
+   "caption_en": "Alles soll mir gehören!",
+   "setting": "palace",
+   "time": "night",
+   "weather": "none",
+   "camera": "close",
+   "focus": "umbra",
+   "characters": [
+    {
+     "id": "umbra",
+     "x": 0.5,
+     "action": "talk",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "angry"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "umbra",
+    "text": "Alles gehört mir!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "umbra",
+   "mood": "angry"
+  },
+  {
+   "narration": "Sie hob ihren Zauberstab, und eiskalter Schnee fiel auf das Dorf.",
+   "caption_en": "Sie hob ihren Zauberstab, und eiskalter Schnee fiel auf das Dorf.",
+   "setting": "village",
+   "time": "night",
+   "weather": "snow",
+   "camera": "crane_down",
+   "focus": "umbra",
+   "characters": [
+    {
+     "id": "umbra",
+     "x": 0.4,
+     "action": "cast_spell",
+     "to_x": null,
+     "facing": "right",
+     "expression": "angry"
+    },
+    {
+     "id": "opa",
+     "x": 0.58,
+     "action": "shock",
+     "to_x": null,
+     "facing": "left",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "magic_circle"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "scary"
+  },
+  {
+   "narration": "Opa erstarrte mitten in der Bewegung... wie eine Statue aus Stein!",
+   "caption_en": "Opa erstarrte mitten in der Bewegung... wie eine Statue aus Stein!",
+   "setting": "village",
+   "time": "night",
+   "weather": "snow",
+   "camera": "crash_zoom",
+   "focus": "opa",
+   "characters": [
+    {
+     "id": "opa",
+     "x": 0.5,
+     "action": "stone",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "shake"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "shout"
+  },
+  {
+   "narration": "Opa! Bitte, wach auf!",
+   "caption_en": "Opa! Bitte, wach auf!",
+   "setting": "village",
+   "time": "night",
+   "weather": "snow",
+   "camera": "medium",
+   "focus": "jonas",
+   "characters": [
+    {
+     "id": "jonas",
+     "x": 0.44,
+     "action": "cry",
+     "to_x": null,
+     "facing": "right",
+     "expression": "sad"
+    },
+    {
+     "id": "opa",
+     "x": 0.58,
+     "action": "stone",
+     "to_x": null,
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "jonas",
+   "mood": "sad"
+  },
+  {
+   "narration": "Jonas weinte bitterlich. Er war ganz allein in der Kälte.",
+   "caption_en": "Jonas weinte bitterlich. Er war ganz allein in der Kälte.",
+   "setting": "village",
+   "time": "night",
+   "weather": "snow",
+   "camera": "zoom_out",
+   "focus": "jonas",
+   "characters": [
+    {
+     "id": "jonas",
+     "x": 0.5,
+     "action": "kneel",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sad"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "jonas",
+    "text": "Was soll ich tun?",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "whisper"
+  },
+  {
+   "narration": "Da erschien plötzlich ein winziges Licht... eine leuchtende Fee!",
+   "caption_en": "Da erschien plötzlich ein winziges Licht... eine leuchtende Fee!",
+   "setting": "village",
+   "time": "night",
+   "weather": "snow",
+   "camera": "crash_zoom",
+   "focus": "funkel",
+   "characters": [
+    {
+     "id": "funkel",
+     "x": 0.5,
+     "action": "appear",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    },
+    {
+     "id": "jonas",
+     "x": 0.64,
+     "action": "shock",
+     "to_x": null,
+     "facing": "left",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "magic_burst",
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder"
+  },
+  {
+   "narration": "Umbras ganze Macht steckt in ihrem Zauberspiegel. Zerbrich ihn!",
+   "caption_en": "Umbras ganze Macht steckt in ihrem Zauberspiegel. Zerbrich ihn!",
+   "setting": "village",
+   "time": "night",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "funkel",
+   "characters": [
+    {
+     "id": "funkel",
+     "x": 0.44,
+     "action": "talk",
+     "to_x": null,
+     "facing": "right",
+     "expression": "determined"
+    },
+    {
+     "id": "jonas",
+     "x": 0.58,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "shocked"
+    }
+   ],
+   "props": [
+    {
+     "type": "magic_mirror",
+     "x": 0.72
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "funkel",
+    "text": "Zerbrich den Spiegel!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "funkel",
+   "mood": "wonder"
+  },
+  {
+   "narration": "Die Fee schwang ihren Zauberstab, und ein Tor aus Licht öffnete sich!",
+   "caption_en": "Die Fee schwang ihren Zauberstab, und ein Tor aus Licht öffnete sich!",
+   "setting": "magic_forest",
+   "time": "night",
+   "weather": "none",
+   "camera": "orbit",
+   "focus": "funkel",
+   "characters": [
+    {
+     "id": "funkel",
+     "x": 0.56,
+     "action": "cast_spell",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    },
+    {
+     "id": "jonas",
+     "x": 0.68,
+     "action": "shock",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "portal",
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited"
+  },
+  {
+   "narration": "Im Zauberwald wohnte der alte Zauberer Balthasar mit seinem Zauberbuch.",
+   "caption_en": "Im Zauberwald wohnte der alte Zauberer Balthasar mit seinem Zauberbuch.",
+   "setting": "magic_forest",
+   "time": "night",
+   "weather": "none",
+   "camera": "dolly",
+   "focus": "balthasar",
+   "characters": [
+    {
+     "id": "balthasar",
+     "x": 0.46,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "jonas",
+     "x": 0.62,
+     "action": "walk",
+     "to_x": 0.6,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "magic_book",
+     "x": 0.3
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder"
+  },
+  {
+   "narration": "Trink diesen Zaubertrank, und du kannst fliegen!",
+   "caption_en": "Trink diesen Zaubertrank, und du kannst fliegen!",
+   "setting": "magic_forest",
+   "time": "night",
+   "weather": "none",
+   "camera": "close",
+   "focus": "balthasar",
+   "characters": [
+    {
+     "id": "balthasar",
+     "x": 0.44,
+     "action": "point",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "jonas",
+     "x": 0.58,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "shocked"
+    }
+   ],
+   "props": [
+    {
+     "type": "potion",
+     "x": 0.51
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "balthasar",
+    "text": "Trink das!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "balthasar",
+   "mood": "excited"
+  },
+  {
+   "narration": "Jonas trank einen Schluck... und schon schwebte er hoch in die Luft!",
+   "caption_en": "Jonas trank einen Schluck... und schon schwebte er hoch in die Luft!",
+   "setting": "magic_forest",
+   "time": "night",
+   "weather": "none",
+   "camera": "crane_up",
+   "focus": "jonas",
+   "characters": [
+    {
+     "id": "jonas",
+     "x": 0.5,
+     "action": "float",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited"
+  },
+  {
+   "narration": "Hoch über den Wolken flog er mit der Fee zum Eisschloss.",
+   "caption_en": "Hoch über den Wolken flog er mit der Fee zum Eisschloss.",
+   "setting": "sky",
+   "time": "day",
+   "weather": "none",
+   "camera": "follow",
+   "focus": "jonas",
+   "characters": [
+    {
+     "id": "jonas",
+     "x": 0.4,
+     "action": "float",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "funkel",
+     "x": 0.54,
+     "action": "float",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder"
+  },
+  {
+   "narration": "Doch vor dem Schloss schlief ein riesiger Eisdrache!",
+   "caption_en": "Doch vor dem Schloss schlief ein riesiger Eisdrache!",
+   "setting": "palace",
+   "time": "night",
+   "weather": "snow",
+   "camera": "crane_down",
+   "focus": "eisdrache",
+   "characters": [
+    {
+     "id": "eisdrache",
+     "x": 0.5,
+     "action": "sleep",
+     "to_x": null,
+     "facing": "left",
+     "expression": "neutral"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "whisper"
+  },
+  {
+   "narration": "Ganz leise schlich Jonas auf Zehenspitzen an ihm vorbei.",
+   "caption_en": "Ganz leise schlich Jonas auf Zehenspitzen an ihm vorbei.",
+   "setting": "palace",
+   "time": "night",
+   "weather": "none",
+   "camera": "pan",
+   "focus": "jonas",
+   "characters": [
+    {
+     "id": "eisdrache",
+     "x": 0.32,
+     "action": "sleep",
+     "to_x": null,
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "jonas",
+     "x": 0.56,
+     "action": "walk",
+     "to_x": 0.72,
+     "facing": "right",
+     "expression": "scared"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "heartbeat"
+   ],
+   "card": null,
+   "bubble": {
+    "by": "jonas",
+    "text": "Nur nicht atmen...",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "whisper"
+  },
+  {
+   "narration": "Aber Umbra hatte ihn längst in ihrem Spiegel gesehen!",
+   "caption_en": "Aber Umbra hatte ihn längst in ihrem Spiegel gesehen!",
+   "setting": "palace",
+   "time": "night",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "umbra",
+   "characters": [
+    {
+     "id": "umbra",
+     "x": 0.42,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "angry"
+    }
+   ],
+   "props": [
+    {
+     "type": "magic_mirror",
+     "x": 0.6
+    }
+   ],
+   "effects": [
+    "glow"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "scary"
+  },
+  {
+   "narration": "Mit einem Blitz verwandelte sie die kleine Fee in einen Frosch!",
+   "caption_en": "Mit einem Blitz verwandelte sie die kleine Fee in einen Frosch!",
+   "setting": "palace",
+   "time": "night",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "funkel",
+   "characters": [
+    {
+     "id": "umbra",
+     "x": 0.38,
+     "action": "cast_spell",
+     "to_x": null,
+     "facing": "right",
+     "expression": "angry"
+    },
+    {
+     "id": "funkel",
+     "x": 0.6,
+     "action": "vanish",
+     "to_x": null,
+     "facing": "left",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "transform",
+    "shake"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "shout"
+  },
+  {
+   "narration": "Quak! Quak!",
+   "caption_en": "Quak! Quak!",
+   "setting": "palace",
+   "time": "night",
+   "weather": "none",
+   "camera": "close",
+   "focus": "frosch",
+   "characters": [
+    {
+     "id": "frosch",
+     "x": 0.5,
+     "action": "talk",
+     "to_x": null,
+     "facing": "left",
+     "expression": "sad"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "frosch",
+    "text": "Quak!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "frosch",
+   "mood": "sad"
+  },
+  {
+   "narration": "Und jetzt bist du dran, Hirtenjunge!",
+   "caption_en": "Und jetzt bist du dran, Hirtenjunge!",
+   "setting": "palace",
+   "time": "night",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "umbra",
+   "characters": [
+    {
+     "id": "umbra",
+     "x": 0.42,
+     "action": "point",
+     "to_x": null,
+     "facing": "right",
+     "expression": "angry"
+    },
+    {
+     "id": "jonas",
+     "x": 0.6,
+     "action": "scared",
+     "to_x": null,
+     "facing": "left",
+     "expression": "scared"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "umbra",
+    "text": "Jetzt du!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "umbra",
+   "mood": "angry"
+  },
+  {
+   "narration": "Jonas hatte schreckliche Angst. Doch dann dachte er an seinen Opa.",
+   "caption_en": "Jonas hatte schreckliche Angst. Doch dann dachte er an seinen Opa.",
+   "setting": "palace",
+   "time": "night",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "jonas",
+   "characters": [
+    {
+     "id": "jonas",
+     "x": 0.5,
+     "action": "stand",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "determined"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "heartbeat"
+   ],
+   "card": null,
+   "bubble": {
+    "by": "jonas",
+    "text": "Für Opa!",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "Umbra schleuderte ihren stärksten Zauber... da drehte Jonas den Spiegel um!",
+   "caption_en": "Umbra schleuderte ihren stärksten Zauber... da drehte Jonas den Spiegel um!",
+   "setting": "palace",
+   "time": "night",
+   "weather": "none",
+   "camera": "dolly",
+   "focus": "jonas",
+   "characters": [
+    {
+     "id": "umbra",
+     "x": 0.38,
+     "action": "cast_spell",
+     "to_x": null,
+     "facing": "right",
+     "expression": "angry"
+    },
+    {
+     "id": "jonas",
+     "x": 0.6,
+     "action": "point",
+     "to_x": null,
+     "facing": "left",
+     "expression": "determined"
+    }
+   ],
+   "props": [
+    {
+     "type": "magic_mirror",
+     "x": 0.5
+    }
+   ],
+   "effects": [
+    "shake"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited"
+  },
+  {
+   "narration": "Der Zauber prallte zurück! Umbra schrie... und verschwand im Spiegel!",
+   "caption_en": "Der Zauber prallte zurück! Umbra schrie... und verschwand im Spiegel!",
+   "setting": "palace",
+   "time": "night",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "umbra",
+   "characters": [
+    {
+     "id": "umbra",
+     "x": 0.5,
+     "action": "vanish",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "magic_burst",
+    "shake"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "shout"
+  },
+  {
+   "narration": "Klirr! Der Zauberspiegel zersprang in tausend Stücke.",
+   "caption_en": "Klirr! Der Zauberspiegel zersprang in tausend Stücke.",
+   "setting": "palace",
+   "time": "night",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "jonas",
+   "characters": [
+    {
+     "id": "jonas",
+     "x": 0.56,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "shocked"
+    }
+   ],
+   "props": [
+    {
+     "type": "magic_mirror",
+     "x": 0.38
+    }
+   ],
+   "effects": [
+    "lightning",
+    "magic_burst"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited"
+  },
+  {
+   "narration": "Und der kleine Frosch wurde wieder zur leuchtenden Fee!",
+   "caption_en": "Und der kleine Frosch wurde wieder zur leuchtenden Fee!",
+   "setting": "palace",
+   "time": "day",
+   "weather": "none",
+   "camera": "orbit",
+   "focus": "funkel",
+   "characters": [
+    {
+     "id": "funkel",
+     "x": 0.5,
+     "action": "appear",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    },
+    {
+     "id": "jonas",
+     "x": 0.66,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "transform",
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy"
+  },
+  {
+   "narration": "Die Sonne kam zurück, der Schnee schmolz... und Opa wachte auf!",
+   "caption_en": "Die Sonne kam zurück, der Schnee schmolz... und Opa wachte auf!",
+   "setting": "village",
+   "time": "day",
+   "weather": "none",
+   "camera": "crane_down",
+   "focus": "opa",
+   "characters": [
+    {
+     "id": "opa",
+     "x": 0.5,
+     "action": "get_up",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder"
+  },
+  {
+   "narration": "Opa! Jonas fiel ihm um den Hals und lachte vor Glück.",
+   "caption_en": "Opa! Jonas fiel ihm um den Hals und lachte vor Glück.",
+   "setting": "village",
+   "time": "day",
+   "weather": "none",
+   "camera": "orbit",
+   "focus": "jonas",
+   "characters": [
+    {
+     "id": "opa",
+     "x": 0.46,
+     "action": "cry",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "jonas",
+     "x": 0.56,
+     "action": "cry",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy"
+  },
+  {
+   "narration": "Wahre Stärke ist ein mutiges Herz. Folge uns für mehr Märchen!",
+   "caption_en": "Wahre Stärke ist ein mutiges Herz. Folge uns für mehr Märchen!",
+   "setting": "sky",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "crane_up",
+   "focus": "jonas",
+   "characters": [
+    {
+     "id": "jonas",
+     "x": 0.44,
+     "action": "float",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "funkel",
+     "x": 0.56,
+     "action": "float",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy"
+  }
+ ],
+ "youtube_title": "Eine Zauberin ließ das ganze Land einfrieren... ❄️",
+ "description": "Ein neues Märchen: eine böse Zauberin, ein Zauberspiegel, eine Fee, ein Eisdrache und ein mutiger Hirtenjunge.",
+ "tags": [
+  "märchen",
+  "zauberei",
+  "fee",
+  "zauberer",
+  "drache"
+ ],
+ "hashtags": [
+  "#fyp",
+  "#märchen",
+  "#zauberei",
+  "#fee",
+  "#drache",
+  "#gutenachtgeschichte",
+  "#fürdich"
+ ],
+ "instagram_caption": "Eine böse Zauberin ließ das ganze Land einfrieren... nur ein kleiner Hirtenjunge konnte sie aufhalten ❄️✨\nHättest du dich in ihr Eisschloss getraut? 👇",
+ "cover_scene": 18,
+ "cover_text": "Verzaubert!",
+ "story_so_far": "",
+ "next_part_plan": "",
+ "sources": []
+}
