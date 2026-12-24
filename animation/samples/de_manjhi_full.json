@@ -1,0 +1,1301 @@
+{
+ "language": "de",
+ "style": "human",
+ "series_type": "true_story",
+ "story_title": "Der Bergbrecher",
+ "part": 1,
+ "total_parts": 1,
+ "is_fiction": false,
+ "cast": [
+  {
+   "id": "dashrath",
+   "name": "Dashrath",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "dark",
+    "hair": "short",
+    "outfit": "orange",
+    "pants": "white",
+    "mustache": true,
+    "beard": true,
+    "glasses": false,
+    "clothes": "kurta",
+    "beard_style": "stubble"
+   }
+  },
+  {
+   "id": "dashrath2",
+   "name": "Dashrath",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "dark",
+    "hair": "short",
+    "outfit": "orange",
+    "pants": "white",
+    "mustache": true,
+    "beard": true,
+    "glasses": false,
+    "clothes": "kurta",
+    "beard_style": "full",
+    "hair_color": "#8f8a86"
+   }
+  },
+  {
+   "id": "dashrath3",
+   "name": "Dashrath",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "old",
+    "skin": "dark",
+    "hair": "short",
+    "outfit": "orange",
+    "pants": "white",
+    "mustache": true,
+    "beard": true,
+    "glasses": false,
+    "clothes": "kurta",
+    "beard_style": "full"
+   }
+  },
+  {
+   "id": "falguni",
+   "name": "Falguni",
+   "kind": "person",
+   "look": {
+    "gender": "female",
+    "age": "young",
+    "skin": "medium",
+    "hair": "bun",
+    "outfit": "pink",
+    "pants": "pink",
+    "mustache": false,
+    "beard": false,
+    "glasses": false,
+    "clothes": "saree"
+   }
+  },
+  {
+   "id": "mukhiya",
+   "name": "Dorfbewohner",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "old",
+    "skin": "medium",
+    "hair": "turban",
+    "outfit": "teal",
+    "pants": "white",
+    "mustache": true,
+    "beard": false,
+    "glasses": false,
+    "clothes": "kurta"
+   }
+  },
+  {
+   "id": "ramu",
+   "name": "Dorfbewohner",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "medium",
+    "hair": "short",
+    "outfit": "green",
+    "pants": "brown",
+    "mustache": true,
+    "beard": false,
+    "glasses": false,
+    "clothes": "shirt"
+   }
+  },
+  {
+   "id": "kamla",
+   "name": "Dorfbewohnerin",
+   "kind": "person",
+   "look": {
+    "gender": "female",
+    "age": "adult",
+    "skin": "medium",
+    "hair": "bun",
+    "outfit": "purple",
+    "pants": "purple",
+    "mustache": false,
+    "beard": false,
+    "glasses": false,
+    "clothes": "saree"
+   }
+  },
+  {
+   "id": "bachcha",
+   "name": "Kind",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "child",
+    "skin": "medium",
+    "hair": "messy",
+    "outfit": "red",
+    "pants": "navy",
+    "mustache": false,
+    "beard": false,
+    "glasses": false,
+    "clothes": "tshirt"
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "narration": "Ein einzelner Mann... nur Hammer und Meißel... und vor ihm ein ganzer Berg!",
+   "caption_en": "Ein einzelner Mann... nur Hammer und Meißel... und vor ihm ein ganzer Berg!",
+   "setting": "hill",
+   "time": "day",
+   "weather": "none",
+   "camera": "crane_up",
+   "focus": "dashrath",
+   "characters": [
+    {
+     "id": "dashrath",
+     "x": 0.42,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "determined",
+     "gear": "hammer"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense",
+   "view": [
+    985,
+    1290,
+    2.5,
+    1180,
+    1080,
+    0.92
+   ],
+   "level": 0,
+   "must_show": [
+    "mountain"
+   ]
+  },
+  {
+   "narration": "Zweiundzwanzig Jahre lang schlägt er auf den Fels... und haut einen Weg mitten hindurch!",
+   "caption_en": "Zweiundzwanzig Jahre lang schlägt er auf den Fels... und haut einen Weg mitten hindurch!",
+   "setting": "hill",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "dashrath",
+   "characters": [
+    {
+     "id": "dashrath",
+     "x": 0.42,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy",
+     "gear": "hammer"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited",
+   "view": [
+    1230,
+    1080,
+    0.92,
+    1300,
+    1180,
+    1.25
+   ],
+   "level": [
+    0,
+    100
+   ],
+   "must_show": [
+    "mountain"
+   ]
+  },
+  {
+   "narration": "Im Osten Indiens liegt das Dorf Gehlaur. Hier lebt Dashrath Manjhi.",
+   "caption_en": "Im Osten Indiens liegt das Dorf Gehlaur. Hier lebt Dashrath Manjhi.",
+   "setting": "village",
+   "time": "day",
+   "weather": "none",
+   "camera": "crane_down",
+   "focus": "dashrath",
+   "characters": [
+    {
+     "id": "dashrath",
+     "x": 0.36,
+     "action": "walk",
+     "to_x": 0.52,
+     "facing": "right",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": "Gehlaur, Indien",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "normal",
+   "view": null,
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "Er ist ein armer Tagelöhner, und seine Frau heißt Falguni.",
+   "caption_en": "Er ist ein armer Tagelöhner, und seine Frau heißt Falguni.",
+   "setting": "village",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "dashrath",
+   "characters": [
+    {
+     "id": "dashrath",
+     "x": 0.42,
+     "action": "talk",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "falguni",
+     "x": 0.56,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy",
+   "view": null,
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "Doch zwischen dem Dorf und der Stadt steht ein hoher, steiniger Berg.",
+   "caption_en": "Doch zwischen dem Dorf und der Stadt steht ein hoher, steiniger Berg.",
+   "setting": "hill",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "dashrath",
+   "characters": [
+    {
+     "id": "dashrath",
+     "x": 0.42,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "falguni",
+     "x": 0.31,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "neutral"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense",
+   "view": [
+    1010,
+    1250,
+    1.5,
+    1230,
+    1060,
+    0.88
+   ],
+   "level": 0,
+   "must_show": [
+    "mountain"
+   ]
+  },
+  {
+   "narration": "Der Weg außen herum nach Wazirganj... ist fünfundfünfzig Kilometer lang!",
+   "caption_en": "Der Weg außen herum nach Wazirganj... ist fünfundfünfzig Kilometer lang!",
+   "setting": "route",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "dashrath",
+   "characters": [],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder",
+   "view": [
+    1080,
+    1160,
+    1.0,
+    1080,
+    1130,
+    1.06
+   ],
+   "level": 55,
+   "must_show": [
+    "village",
+    "town",
+    "mountain",
+    "km"
+   ]
+  },
+  {
+   "narration": "1959 geht Falguni eines Tages über den steinigen Pfad am Berg.",
+   "caption_en": "1959 geht Falguni eines Tages über den steinigen Pfad am Berg.",
+   "setting": "hill",
+   "time": "day",
+   "weather": "none",
+   "camera": "follow",
+   "focus": "falguni",
+   "characters": [
+    {
+     "id": "falguni",
+     "x": 0.3,
+     "action": "walk",
+     "to_x": 0.5,
+     "facing": "right",
+     "expression": "neutral",
+     "gear": "headpot"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": "1959",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "normal",
+   "view": null,
+   "level": 0,
+   "must_show": [
+    "mountain"
+   ]
+  },
+  {
+   "narration": "Plötzlich... oh nein! Sie rutscht aus und stürzt!",
+   "caption_en": "Plötzlich... oh nein! Sie rutscht aus und stürzt!",
+   "setting": "hill",
+   "time": "day",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "falguni",
+   "characters": [
+    {
+     "id": "falguni",
+     "x": 0.45,
+     "action": "fall",
+     "to_x": null,
+     "facing": "right",
+     "expression": "scared"
+    }
+   ],
+   "props": [
+    {
+     "type": "broken_pot",
+     "x": 0.62
+    }
+   ],
+   "effects": [
+    "shake"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "shout",
+   "view": [
+    1080,
+    1310,
+    1.7,
+    1090,
+    1350,
+    2.1
+   ],
+   "level": 0,
+   "must_show": [
+    "mountain"
+   ]
+  },
+  {
+   "narration": "Falguni ist schwer verletzt... und Dashrath bekommt Panik.",
+   "caption_en": "Falguni ist schwer verletzt... und Dashrath bekommt Panik.",
+   "setting": "hill",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "dashrath",
+   "characters": [
+    {
+     "id": "dashrath",
+     "x": 0.4,
+     "action": "kneel",
+     "to_x": null,
+     "facing": "right",
+     "expression": "scared"
+    },
+    {
+     "id": "falguni",
+     "x": 0.52,
+     "action": "lie",
+     "to_x": null,
+     "facing": "right",
+     "expression": "sad"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "heartbeat"
+   ],
+   "card": null,
+   "bubble": {
+    "by": "dashrath",
+    "text": "Was jetzt?",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "scary",
+   "view": [
+    1060,
+    1290,
+    1.9,
+    1060,
+    1320,
+    2.3
+   ],
+   "level": 0,
+   "must_show": []
+  },
+  {
+   "narration": "Denn der nächste Arzt... ist siebzig Kilometer entfernt!",
+   "caption_en": "Denn der nächste Arzt... ist siebzig Kilometer entfernt!",
+   "setting": "route",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "dashrath",
+   "characters": [],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense",
+   "view": [
+    1080,
+    1160,
+    1.0,
+    1080,
+    1130,
+    1.06
+   ],
+   "level": 70,
+   "must_show": [
+    "village",
+    "town",
+    "km"
+   ]
+  },
+  {
+   "narration": "Die Hilfe kommt nicht rechtzeitig... und Falguni stirbt.",
+   "caption_en": "Die Hilfe kommt nicht rechtzeitig... und Falguni stirbt.",
+   "setting": "room",
+   "time": "night",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "dashrath",
+   "characters": [
+    {
+     "id": "dashrath",
+     "x": 0.42,
+     "action": "cry",
+     "to_x": null,
+     "facing": "right",
+     "expression": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "wife_photo",
+     "x": 0.58
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad",
+   "view": [
+    1080,
+    1230,
+    1.55,
+    1090,
+    1240,
+    1.8
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "Dashrath ist am Boden zerstört... doch eine Frage lässt ihn nicht los.",
+   "caption_en": "Dashrath ist am Boden zerstört... doch eine Frage lässt ihn nicht los.",
+   "setting": "village",
+   "time": "night",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "dashrath",
+   "characters": [
+    {
+     "id": "dashrath",
+     "x": 0.45,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "sad"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "dashrath",
+    "text": "Wer ist der Nächste?",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "whisper",
+   "view": null,
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "Das soll keinem anderen passieren... ich schlage diesen Berg entzwei!",
+   "caption_en": "Das soll keinem anderen passieren... ich schlage diesen Berg entzwei!",
+   "setting": "hill",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "dolly",
+   "focus": "dashrath",
+   "characters": [
+    {
+     "id": "dashrath",
+     "x": 0.42,
+     "action": "point",
+     "to_x": null,
+     "facing": "right",
+     "expression": "determined"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "dashrath",
+   "mood": "angry",
+   "view": [
+    960,
+    1300,
+    2.6,
+    1030,
+    1250,
+    1.8
+   ],
+   "level": 0,
+   "must_show": [
+    "mountain"
+   ]
+  },
+  {
+   "narration": "1960 greift er zu Hammer und Meißel... und legt ganz allein los!",
+   "caption_en": "1960 greift er zu Hammer und Meißel... und legt ganz allein los!",
+   "setting": "hill",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "dashrath",
+   "characters": [
+    {
+     "id": "dashrath",
+     "x": 0.42,
+     "action": "hammer",
+     "to_x": null,
+     "facing": "right",
+     "expression": "determined"
+    }
+   ],
+   "props": [
+    {
+     "type": "rockface",
+     "x": 0.4915
+    }
+   ],
+   "effects": [],
+   "card": "1960",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited",
+   "view": [
+    1010,
+    1260,
+    1.65,
+    1030,
+    1290,
+    2.1
+   ],
+   "level": 2,
+   "must_show": []
+  },
+  {
+   "narration": "Die Leute im Dorf lachen... Der ist doch verrückt geworden!",
+   "caption_en": "Die Leute im Dorf lachen... Der ist doch verrückt geworden!",
+   "setting": "hill",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "ramu",
+   "characters": [
+    {
+     "id": "ramu",
+     "x": 0.46,
+     "action": "point",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "mukhiya",
+     "x": 0.36,
+     "action": "talk",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "ramu",
+    "text": "Der spinnt doch!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy",
+   "view": null,
+   "level": 3,
+   "must_show": [
+    "mountain"
+   ]
+  },
+  {
+   "narration": "Ihr Spott... hat mich nur noch entschlossener gemacht!",
+   "caption_en": "Ihr Spott... hat mich nur noch entschlossener gemacht!",
+   "setting": "hill",
+   "time": "day",
+   "weather": "none",
+   "camera": "close",
+   "focus": "dashrath",
+   "characters": [
+    {
+     "id": "dashrath",
+     "x": 0.42,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "determined",
+     "gear": "hammer"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "dashrath",
+   "mood": "angry",
+   "view": null,
+   "level": 4,
+   "must_show": []
+  },
+  {
+   "narration": "Selbst in glühender Sonne schlägt er weiter... Klack! Klack! Klack!",
+   "caption_en": "Selbst in glühender Sonne schlägt er weiter... Klack! Klack! Klack!",
+   "setting": "hill",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "dashrath",
+   "characters": [
+    {
+     "id": "dashrath",
+     "x": 0.42,
+     "action": "hammer",
+     "to_x": null,
+     "facing": "right",
+     "expression": "determined"
+    }
+   ],
+   "props": [
+    {
+     "type": "hot_sun",
+     "x": 0.4
+    },
+    {
+     "type": "rockface",
+     "x": 0.4915
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited",
+   "view": [
+    1010,
+    1080,
+    1.2,
+    1010,
+    1130,
+    1.4
+   ],
+   "level": 12,
+   "must_show": []
+  },
+  {
+   "narration": "Regen kommt, Winter kommt, Jahr um Jahr vergeht... der Hammer ruht nicht.",
+   "caption_en": "Regen kommt, Winter kommt, Jahr um Jahr vergeht... der Hammer ruht nicht.",
+   "setting": "hill",
+   "time": "day",
+   "weather": "rain",
+   "camera": "dolly",
+   "focus": "dashrath",
+   "characters": [
+    {
+     "id": "dashrath",
+     "x": 0.42,
+     "action": "hammer",
+     "to_x": null,
+     "facing": "right",
+     "expression": "determined"
+    }
+   ],
+   "props": [
+    {
+     "type": "rockface",
+     "x": 0.4915
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense",
+   "view": [
+    1040,
+    1290,
+    2.4,
+    1020,
+    1260,
+    1.8
+   ],
+   "level": 30,
+   "must_show": []
+  },
+  {
+   "narration": "Fünf Jahre... zehn Jahre... fünfzehn Jahre... sein Haar wird grau!",
+   "caption_en": "Fünf Jahre... zehn Jahre... fünfzehn Jahre... sein Haar wird grau!",
+   "setting": "hill",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "zoom_out",
+   "focus": "dashrath2",
+   "characters": [
+    {
+     "id": "dashrath2",
+     "x": 0.42,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "determined",
+     "gear": "hammer"
+    }
+   ],
+   "props": [
+    {
+     "type": "year_counter",
+     "x": 0.42
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder",
+   "view": [
+    1000,
+    1090,
+    1.5,
+    1090,
+    1080,
+    1.2
+   ],
+   "level": [
+    30,
+    72
+   ],
+   "must_show": [
+    "mountain"
+   ]
+  },
+  {
+   "narration": "Und dieselben Leute, die einst lachten... bringen ihm jetzt Essen und Werkzeug.",
+   "caption_en": "Und dieselben Leute, die einst lachten... bringen ihm jetzt Essen und Werkzeug.",
+   "setting": "hill",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "kamla",
+   "characters": [
+    {
+     "id": "kamla",
+     "x": 0.34,
+     "action": "walk",
+     "to_x": 0.44,
+     "facing": "right",
+     "expression": "happy",
+     "gear": "basket"
+    },
+    {
+     "id": "dashrath2",
+     "x": 0.56,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy",
+     "gear": "hammer"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "kamla",
+    "text": "Hier, iss was!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy",
+   "view": null,
+   "level": 78,
+   "must_show": []
+  },
+  {
+   "narration": "Und dann, 1982... bricht auch der letzte Stein!",
+   "caption_en": "Und dann, 1982... bricht auch der letzte Stein!",
+   "setting": "hill",
+   "time": "day",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "dashrath2",
+   "characters": [
+    {
+     "id": "dashrath2",
+     "x": 0.42,
+     "action": "hammer",
+     "to_x": null,
+     "facing": "right",
+     "expression": "determined"
+    }
+   ],
+   "props": [
+    {
+     "type": "rockface",
+     "x": 0.4915
+    }
+   ],
+   "effects": [
+    "shake"
+   ],
+   "card": "1982",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "shout",
+   "view": [
+    1010,
+    1250,
+    1.6,
+    1040,
+    1295,
+    2.3
+   ],
+   "level": 96,
+   "must_show": []
+  },
+  {
+   "narration": "Vor ihm liegt ein Weg: hundertzehn Meter lang und neun Meter breit!",
+   "caption_en": "Vor ihm liegt ein Weg: hundertzehn Meter lang und neun Meter breit!",
+   "setting": "hill",
+   "time": "day",
+   "weather": "none",
+   "camera": "crane_down",
+   "focus": "dashrath2",
+   "characters": [
+    {
+     "id": "dashrath2",
+     "x": 0.33,
+     "action": "point",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "width_arrow",
+     "x": 0.6
+    }
+   ],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder",
+   "view": [
+    1180,
+    1060,
+    0.95,
+    1190,
+    1230,
+    1.2
+   ],
+   "level": 100,
+   "must_show": [
+    "mountain",
+    "road"
+   ]
+  },
+  {
+   "narration": "Aus fünfundfünfzig Kilometern... werden nur noch fünfzehn!",
+   "caption_en": "Aus fünfundfünfzig Kilometern... werden nur noch fünfzehn!",
+   "setting": "route",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "dashrath",
+   "characters": [],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited",
+   "view": [
+    1080,
+    1160,
+    1.0,
+    1080,
+    1130,
+    1.06
+   ],
+   "level": 15,
+   "must_show": [
+    "village",
+    "town",
+    "km"
+   ]
+  },
+  {
+   "narration": "Jetzt ziehen Kinder, Fahrräder und Ochsenkarren durch den Berg.",
+   "caption_en": "Jetzt ziehen Kinder, Fahrräder und Ochsenkarren durch den Berg.",
+   "setting": "hill",
+   "time": "day",
+   "weather": "none",
+   "camera": "pan",
+   "focus": "bachcha",
+   "characters": [
+    {
+     "id": "bachcha",
+     "x": 0.7,
+     "action": "walk",
+     "to_x": 0.76,
+     "facing": "right",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "bullock_cart",
+     "x": 0.27
+    },
+    {
+     "type": "bicycle",
+     "x": 0.54
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy",
+   "view": [
+    1010,
+    1230,
+    1.0,
+    1070,
+    1240,
+    1.06
+   ],
+   "level": 100,
+   "must_show": [
+    "mountain",
+    "road"
+   ]
+  },
+  {
+   "narration": "Die Menschen nennen ihn voller Liebe... den Mountain Man!",
+   "caption_en": "Die Menschen nennen ihn voller Liebe... den Mountain Man!",
+   "setting": "hill",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "dashrath3",
+   "characters": [
+    {
+     "id": "dashrath3",
+     "x": 0.45,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "ramu",
+     "x": 0.36,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "bachcha",
+     "x": 0.55,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "confetti"
+   ],
+   "card": null,
+   "bubble": {
+    "by": "ramu",
+    "text": "Mountain Man!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited",
+   "view": null,
+   "level": 100,
+   "must_show": []
+  },
+  {
+   "narration": "2007 stirbt Dashrath Manjhi... und bekommt ein Staatsbegräbnis.",
+   "caption_en": "2007 stirbt Dashrath Manjhi... und bekommt ein Staatsbegräbnis.",
+   "setting": "village",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "dashrath",
+   "characters": [],
+   "props": [
+    {
+     "type": "manjhi_photo",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": "2007",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad",
+   "view": [
+    1080,
+    1160,
+    1.1,
+    1080,
+    1140,
+    1.28
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "2016 erscheint sogar eine Briefmarke mit ihm.",
+   "caption_en": "2016 erscheint sogar eine Briefmarke mit ihm.",
+   "setting": "village",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "dashrath",
+   "characters": [],
+   "props": [
+    {
+     "type": "stamp",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy",
+   "view": [
+    1080,
+    1130,
+    1.1,
+    1080,
+    1110,
+    1.24
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "Der Berg war riesig... doch seine Liebe und sein Wille waren größer! Folge uns für mehr Geschichten!",
+   "caption_en": "Der Berg war riesig... doch seine Liebe und sein Wille waren größer! Folge uns für mehr Geschichten!",
+   "setting": "hill",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "crane_up",
+   "focus": "dashrath3",
+   "characters": [
+    {
+     "id": "dashrath3",
+     "x": 0.44,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy",
+     "gear": "hammer"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy",
+   "view": [
+    1010,
+    1290,
+    2.2,
+    1230,
+    1110,
+    1.0
+   ],
+   "level": 100,
+   "must_show": [
+    "mountain",
+    "road"
+   ]
+  }
+ ],
+ "youtube_title": "Er schlug 22 Jahre lang einen Berg entzwei ⛰️",
+ "description": "Die wahre Geschichte von Dashrath Manjhi: Seine Frau bekam nicht rechtzeitig Hilfe, weil ein Berg im Weg stand. Also nahm er Hammer und Meißel.",
+ "tags": [
+  "dashrathmanjhi",
+  "mountainman",
+  "indien",
+  "wahregeschichte"
+ ],
+ "hashtags": [
+  "#fyp",
+  "#wahregeschichte",
+  "#fürdich",
+  "#mountainman",
+  "#indien",
+  "#animation",
+  "#motivation",
+  "#geschichte"
+ ],
+ "instagram_caption": "Ein Hammer, ein Meißel und 22 Jahre... er hat ganz allein einen Berg geöffnet ⛰️🔨\n\nSeine Frau bekam nicht rechtzeitig Hilfe, weil ein Berg im Weg stand. Da schwor sich Dashrath Manjhi: Das passiert keinem anderen mehr.\n\nWie lange hättest du durchgehalten? Schreib es in die Kommentare 👇",
+ "cover_scene": 1,
+ "cover_text": "22 Jahre Fels!",
+ "story_so_far": "",
+ "next_part_plan": "",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Dashrath_Manjhi"
+ ],
+ "thumb": {
+  "lines": [
+   "22 JAHRE",
+   "GEGEN DEN BERG"
+  ],
+  "badge": "WAHRE GESCHICHTE",
+  "face_pos": 37,
+  "bg_shift": 130,
+  "arrow": false,
+  "bg_scene": 20,
+  "face_scene": 15,
+  "face_id": "dashrath",
+  "face_expression": "determined"
+ }
+}

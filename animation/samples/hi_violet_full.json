@@ -1,0 +1,1393 @@
+{
+ "language": "hi",
+ "style": "human",
+ "series_type": "true_story",
+ "story_title": "3 जहाज़, 1 औरत",
+ "part": 1,
+ "total_parts": 1,
+ "is_fiction": false,
+ "cast": [
+  {
+   "id": "violet",
+   "name": "वायलेट",
+   "kind": "person",
+   "look": {
+    "gender": "female",
+    "age": "young",
+    "skin": "light",
+    "hair": "bun",
+    "outfit": "navy",
+    "pants": "black",
+    "mustache": false,
+    "beard": false,
+    "glasses": false,
+    "clothes": "dress",
+    "beard_style": null,
+    "hair_color": "#7a3f22"
+   }
+  },
+  {
+   "id": "violet2",
+   "name": "वायलेट",
+   "kind": "person",
+   "look": {
+    "gender": "female",
+    "age": "young",
+    "skin": "light",
+    "hair": "bun",
+    "outfit": "blue",
+    "pants": "black",
+    "mustache": false,
+    "beard": false,
+    "glasses": false,
+    "clothes": "dress",
+    "beard_style": null,
+    "hair_color": "#7a3f22"
+   }
+  },
+  {
+   "id": "violet3",
+   "name": "वायलेट",
+   "kind": "person",
+   "look": {
+    "gender": "female",
+    "age": "adult",
+    "skin": "light",
+    "hair": "bun",
+    "outfit": "teal",
+    "pants": "black",
+    "mustache": false,
+    "beard": false,
+    "glasses": false,
+    "clothes": "dress",
+    "beard_style": null,
+    "hair_color": "#7a3f22"
+   }
+  },
+  {
+   "id": "violet4",
+   "name": "वायलेट",
+   "kind": "person",
+   "look": {
+    "gender": "female",
+    "age": "old",
+    "skin": "light",
+    "hair": "bun",
+    "outfit": "purple",
+    "pants": "black",
+    "mustache": false,
+    "beard": false,
+    "glasses": false,
+    "clothes": "dress",
+    "beard_style": null,
+    "hair_color": "#e8e4e0"
+   }
+  },
+  {
+   "id": "kid",
+   "name": "वायलेट",
+   "kind": "person",
+   "look": {
+    "gender": "female",
+    "age": "child",
+    "skin": "light",
+    "hair": "long",
+    "outfit": "pink",
+    "pants": "black",
+    "mustache": false,
+    "beard": false,
+    "glasses": false,
+    "clothes": "dress",
+    "beard_style": null,
+    "hair_color": "#7a3f22"
+   }
+  },
+  {
+   "id": "guest",
+   "name": "यात्री",
+   "kind": "person",
+   "look": {
+    "gender": "female",
+    "age": "young",
+    "skin": "light",
+    "hair": "long",
+    "outfit": "maroon",
+    "pants": "black",
+    "mustache": false,
+    "beard": false,
+    "glasses": false,
+    "clothes": "dress",
+    "beard_style": null,
+    "hair_color": "#c98f3e"
+   }
+  },
+  {
+   "id": "mother",
+   "name": "औरत",
+   "kind": "person",
+   "look": {
+    "gender": "female",
+    "age": "young",
+    "skin": "light",
+    "hair": "long",
+    "outfit": "green",
+    "pants": "black",
+    "mustache": false,
+    "beard": false,
+    "glasses": false,
+    "clothes": "dress",
+    "beard_style": null,
+    "hair_color": "#33241c"
+   }
+  },
+  {
+   "id": "officer",
+   "name": "अफ़सर",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "light",
+    "hair": "cap",
+    "outfit": "navy",
+    "pants": "black",
+    "mustache": false,
+    "beard": false,
+    "glasses": false,
+    "clothes": "suit",
+    "beard_style": null,
+    "hair_color": null
+   }
+  },
+  {
+   "id": "doctor",
+   "name": "डॉक्टर",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "light",
+    "hair": "short",
+    "outfit": "white",
+    "pants": "grey",
+    "mustache": true,
+    "beard": false,
+    "glasses": true,
+    "clothes": "suit",
+    "beard_style": null,
+    "hair_color": null
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "narration": "एक औरत... और तीन बड़े जहाज़ों के हादसे! फिर भी वो हर बार बच गई।",
+   "caption_en": "एक औरत... और तीन बड़े जहाज़ों के हादसे! फिर भी वो हर बार बच गई।",
+   "setting": "liner_deck",
+   "time": "day",
+   "weather": "none",
+   "camera": "crane_up",
+   "focus": "violet",
+   "characters": [
+    {
+     "id": "violet",
+     "x": 0.5,
+     "action": "stand",
+     "expression": "determined",
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "three_ships",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense",
+   "view": [
+    1080,
+    1150,
+    1.42,
+    1080,
+    1160,
+    1.56
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "बचपन में वो इतनी बीमार हुईं कि डॉक्टरों ने कहा... ये ज़्यादा दिन नहीं बचेगी।",
+   "caption_en": "बचपन में वो इतनी बीमार हुईं कि डॉक्टरों ने कहा... ये ज़्यादा दिन नहीं बचेगी।",
+   "setting": "hospital",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "kid",
+   "characters": [
+    {
+     "id": "kid",
+     "x": 0.6,
+     "action": "sit",
+     "expression": "sad",
+     "facing": "left",
+     "y": 190,
+     "to_x": null
+    },
+    {
+     "id": "doctor",
+     "x": 0.39,
+     "action": "talk",
+     "expression": "sad",
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "hospital_bed",
+     "x": 0.58
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad",
+   "view": [
+    1040,
+    1250,
+    1.6,
+    1050,
+    1270,
+    1.75
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "पर वायलेट जेसप बच गईं! और बड़ी होकर जहाज़ों पर यात्रियों की देखभाल करने लगीं।",
+   "caption_en": "पर वायलेट जेसप बच गईं! और बड़ी होकर जहाज़ों पर यात्रियों की देखभाल करने लगीं।",
+   "setting": "liner_deck",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "violet",
+   "characters": [
+    {
+     "id": "violet",
+     "x": 0.43,
+     "action": "talk",
+     "expression": "happy",
+     "to_x": null,
+     "facing": "right"
+    },
+    {
+     "id": "guest",
+     "x": 0.57,
+     "action": "stand",
+     "expression": "happy",
+     "facing": "left",
+     "to_x": null
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy",
+   "view": [
+    1080,
+    1230,
+    1.5,
+    1080,
+    1250,
+    1.68
+   ],
+   "level": null,
+   "must_show": [
+    "deck"
+   ]
+  },
+  {
+   "narration": "साल उन्नीस सौ ग्यारह। वो ओलंपिक पर थीं, जो उस समय का सबसे बड़ा जहाज़ था!",
+   "caption_en": "साल उन्नीस सौ ग्यारह। वो ओलंपिक पर थीं, जो उस समय का सबसे बड़ा जहाज़ था!",
+   "setting": "liner_sea",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "violet",
+   "characters": [],
+   "props": [
+    {
+     "type": "olympic",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": "साल 1911",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder",
+   "view": [
+    1050,
+    1250,
+    0.84,
+    1080,
+    1260,
+    0.92
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "तभी एक जंगी जहाज़ ओलंपिक से टकरा गया! पर वो किसी तरह बंदरगाह लौट आया।",
+   "caption_en": "तभी एक जंगी जहाज़ ओलंपिक से टकरा गया! पर वो किसी तरह बंदरगाह लौट आया।",
+   "setting": "liner_sea",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "violet",
+   "characters": [],
+   "props": [
+    {
+     "type": "olympic",
+     "x": 0.58
+    },
+    {
+     "type": "warship",
+     "x": 0.32
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited",
+   "view": [
+    1040,
+    1280,
+    0.84,
+    1040,
+    1290,
+    0.92
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "अगले ही साल वो एक नए जहाज़ पर चढ़ीं... और उसका नाम था, टाइटैनिक!",
+   "caption_en": "अगले ही साल वो एक नए जहाज़ पर चढ़ीं... और उसका नाम था, टाइटैनिक!",
+   "setting": "liner_sea",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "violet",
+   "characters": [],
+   "props": [
+    {
+     "type": "titanic",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": "साल 1912",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense",
+   "view": [
+    1050,
+    1250,
+    0.84,
+    1080,
+    1260,
+    0.92
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "चौदह अप्रैल की रात... टाइटैनिक बर्फ़ के पहाड़ से टकरा गया!",
+   "caption_en": "चौदह अप्रैल की रात... टाइटैनिक बर्फ़ के पहाड़ से टकरा गया!",
+   "setting": "liner_sea",
+   "time": "night",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "violet",
+   "characters": [],
+   "props": [
+    {
+     "type": "titanic",
+     "x": 0.37
+    },
+    {
+     "type": "iceberg",
+     "x": 0.76
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited",
+   "view": [
+    1090,
+    1210,
+    0.8,
+    1130,
+    1220,
+    0.88
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "वायलेट को डेक पर बुलाया गया... ताकि उन्हें देखकर बाकी लोग भी नाव में बैठें।",
+   "caption_en": "वायलेट को डेक पर बुलाया गया... ताकि उन्हें देखकर बाकी लोग भी नाव में बैठें।",
+   "setting": "liner_deck",
+   "time": "night",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "violet",
+   "characters": [
+    {
+     "id": "violet",
+     "x": 0.4,
+     "action": "point",
+     "expression": "determined",
+     "to_x": null,
+     "facing": "right"
+    },
+    {
+     "id": "guest",
+     "x": 0.31,
+     "action": "scared",
+     "expression": "scared",
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "deck_boat",
+     "x": 0.66
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense",
+   "view": [
+    1080,
+    1200,
+    1.16,
+    1110,
+    1210,
+    1.25
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "वो नाव में बैठीं... और एक अफ़सर ने उनकी गोद में एक छोटा सा बच्चा दे दिया!",
+   "caption_en": "वो नाव में बैठीं... और एक अफ़सर ने उनकी गोद में एक छोटा सा बच्चा दे दिया!",
+   "setting": "liner_sea",
+   "time": "night",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "violet",
+   "characters": [
+    {
+     "id": "violet",
+     "x": 0.47,
+     "action": "stand",
+     "expression": "shocked",
+     "gear": "baby",
+     "to_x": null,
+     "facing": "right"
+    },
+    {
+     "id": "officer",
+     "x": 0.57,
+     "action": "point",
+     "expression": "scared",
+     "facing": "left",
+     "to_x": null
+    }
+   ],
+   "props": [
+    {
+     "type": "lifeboat",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited",
+   "view": [
+    1080,
+    1270,
+    1.6,
+    1080,
+    1280,
+    1.85
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "फिर उनकी आँखों के सामने... टाइटैनिक समुद्र में डूब गया।",
+   "caption_en": "फिर उनकी आँखों के सामने... टाइटैनिक समुद्र में डूब गया।",
+   "setting": "liner_sea",
+   "time": "night",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "violet",
+   "characters": [
+    {
+     "id": "violet",
+     "x": 0.64,
+     "action": "stand",
+     "expression": "sad",
+     "gear": "baby",
+     "facing": "left",
+     "to_x": null
+    }
+   ],
+   "props": [
+    {
+     "type": "lifeboat",
+     "x": 0.7
+    },
+    {
+     "type": "titanic",
+     "x": 0.36
+    },
+    {
+     "type": "liner_sink",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad",
+   "view": [
+    1070,
+    1250,
+    0.96,
+    1070,
+    1260,
+    1.03
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "पूरी रात कड़ाके की ठंड में... वो उस बच्चे को सीने से लगाए बैठी रहीं।",
+   "caption_en": "पूरी रात कड़ाके की ठंड में... वो उस बच्चे को सीने से लगाए बैठी रहीं।",
+   "setting": "liner_sea",
+   "time": "night",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "violet",
+   "characters": [
+    {
+     "id": "violet",
+     "x": 0.5,
+     "action": "stand",
+     "expression": "sad",
+     "gear": "baby",
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "lifeboat",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "violet",
+    "text": "तुम्हें कुछ नहीं होगा",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad",
+   "view": [
+    1080,
+    1280,
+    1.75,
+    1080,
+    1290,
+    2.0
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "सुबह दूसरे जहाज़ पर एक औरत आई... और बच्चा लेकर, बिना कुछ कहे चली गई!",
+   "caption_en": "सुबह दूसरे जहाज़ पर एक औरत आई... और बच्चा लेकर, बिना कुछ कहे चली गई!",
+   "setting": "liner_deck",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "violet",
+   "characters": [
+    {
+     "id": "violet",
+     "x": 0.4,
+     "action": "stand",
+     "expression": "shocked",
+     "to_x": null,
+     "facing": "right"
+    },
+    {
+     "id": "mother",
+     "x": 0.5,
+     "action": "walk",
+     "expression": "scared",
+     "to_x": 0.64,
+     "gear": "baby",
+     "facing": "right"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited",
+   "view": [
+    1060,
+    1250,
+    1.4,
+    1120,
+    1260,
+    1.5
+   ],
+   "level": null,
+   "must_show": [
+    "deck"
+   ]
+  },
+  {
+   "narration": "चार साल बाद, पहले विश्व युद्ध में... वो ब्रिटैनिक पर थीं, जो अब अस्पताल वाला जहाज़ था।",
+   "caption_en": "चार साल बाद, पहले विश्व युद्ध में... वो ब्रिटैनिक पर थीं, जो अब अस्पताल वाला जहाज़ था।",
+   "setting": "liner_sea",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "violet",
+   "characters": [],
+   "props": [
+    {
+     "type": "britannic",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": "साल 1916",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense",
+   "view": [
+    1050,
+    1250,
+    0.84,
+    1080,
+    1260,
+    0.92
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "अचानक ज़ोर का धमाका हुआ! जहाज़ समुद्र में छिपी बारूदी सुरंग से टकरा गया था।",
+   "caption_en": "अचानक ज़ोर का धमाका हुआ! जहाज़ समुद्र में छिपी बारूदी सुरंग से टकरा गया था।",
+   "setting": "liner_sea",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "violet",
+   "characters": [],
+   "props": [
+    {
+     "type": "britannic",
+     "x": 0.46
+    },
+    {
+     "type": "mine_blast",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited",
+   "view": [
+    1100,
+    1260,
+    0.84,
+    1120,
+    1270,
+    0.92
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "वायलेट नाव में उतरीं... पर नाव जहाज़ के घूमते पंखे की तरफ़ खिंचने लगी!",
+   "caption_en": "वायलेट नाव में उतरीं... पर नाव जहाज़ के घूमते पंखे की तरफ़ खिंचने लगी!",
+   "setting": "liner_sea",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "violet2",
+   "characters": [
+    {
+     "id": "violet2",
+     "x": 0.38,
+     "action": "scared",
+     "expression": "scared",
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "lifeboat",
+     "x": 0.36
+    },
+    {
+     "type": "stern_prop",
+     "x": 0.74
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "violet2",
+    "text": "अरे बाप रे!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "scary",
+   "view": [
+    1130,
+    1210,
+    0.98,
+    1170,
+    1220,
+    1.05
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "जान बचाने के लिए... वो सीधे समुद्र में कूद गईं!",
+   "caption_en": "जान बचाने के लिए... वो सीधे समुद्र में कूद गईं!",
+   "setting": "liner_sea",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "violet2",
+   "characters": [
+    {
+     "id": "violet2",
+     "x": 0.52,
+     "action": "falling",
+     "expression": "scared",
+     "y": [
+      230,
+      -150
+     ],
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "lifeboat",
+     "x": 0.26
+    },
+    {
+     "type": "stern_prop",
+     "x": 0.8
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited",
+   "view": [
+    1040,
+    1250,
+    1.15,
+    1060,
+    1300,
+    1.25
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "पानी के अंदर उनका सिर जहाज़ से टकराया... पर वो फिर भी ऊपर आ गईं!",
+   "caption_en": "पानी के अंदर उनका सिर जहाज़ से टकराया... पर वो फिर भी ऊपर आ गईं!",
+   "setting": "under_keel",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "violet2",
+   "characters": [
+    {
+     "id": "violet2",
+     "x": 0.5,
+     "action": "swim",
+     "expression": "scared",
+     "y": [
+      60,
+      190
+     ],
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense",
+   "view": [
+    1080,
+    1150,
+    1.3,
+    1080,
+    1130,
+    1.42
+   ],
+   "level": null,
+   "must_show": [
+    "keel",
+    "bump"
+   ]
+  },
+  {
+   "narration": "करीब पचपन मिनट में ब्रिटैनिक भी डूब गया... पर वायलेट फिर बच गईं!",
+   "caption_en": "करीब पचपन मिनट में ब्रिटैनिक भी डूब गया... पर वायलेट फिर बच गईं!",
+   "setting": "liner_sea",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "violet2",
+   "characters": [
+    {
+     "id": "violet2",
+     "x": 0.64,
+     "action": "stand",
+     "expression": "happy",
+     "facing": "left",
+     "to_x": null
+    }
+   ],
+   "props": [
+    {
+     "type": "lifeboat",
+     "x": 0.7
+    },
+    {
+     "type": "britannic",
+     "x": 0.36
+    },
+    {
+     "type": "liner_sink",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited",
+   "view": [
+    1070,
+    1250,
+    0.96,
+    1070,
+    1260,
+    1.03
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "कई साल बाद सिर दर्द हुआ, तो डॉक्टर ने बताया... उनकी खोपड़ी की हड्डी टूटी थी!",
+   "caption_en": "कई साल बाद सिर दर्द हुआ, तो डॉक्टर ने बताया... उनकी खोपड़ी की हड्डी टूटी थी!",
+   "setting": "hospital",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "violet3",
+   "characters": [
+    {
+     "id": "violet3",
+     "x": 0.58,
+     "action": "stand",
+     "expression": "shocked",
+     "facing": "left",
+     "to_x": null
+    },
+    {
+     "id": "doctor",
+     "x": 0.4,
+     "action": "point",
+     "expression": "shocked",
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "xray",
+     "x": 0.48
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited",
+   "view": [
+    1040,
+    1150,
+    1.3,
+    1040,
+    1160,
+    1.42
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "और सबसे बड़ी बात... वो फिर से जहाज़ों पर काम करने लौट गईं!",
+   "caption_en": "और सबसे बड़ी बात... वो फिर से जहाज़ों पर काम करने लौट गईं!",
+   "setting": "liner_deck",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "violet",
+   "characters": [
+    {
+     "id": "violet",
+     "x": 0.42,
+     "action": "walk",
+     "expression": "happy",
+     "to_x": 0.54,
+     "facing": "right"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy",
+   "view": [
+    1040,
+    1240,
+    1.5,
+    1100,
+    1250,
+    1.65
+   ],
+   "level": null,
+   "must_show": [
+    "deck"
+   ]
+  },
+  {
+   "narration": "वायलेट तिरासी साल तक जीं। लोग उन्हें कहते हैं... कभी न डूबने वाली औरत!",
+   "caption_en": "वायलेट तिरासी साल तक जीं। लोग उन्हें कहते हैं... कभी न डूबने वाली औरत!",
+   "setting": "room",
+   "time": "day",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "violet4",
+   "characters": [
+    {
+     "id": "violet4",
+     "x": 0.5,
+     "action": "stand",
+     "expression": "happy",
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "three_ships",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy",
+   "view": [
+    1080,
+    1150,
+    1.42,
+    1080,
+    1160,
+    1.56
+   ],
+   "level": null,
+   "must_show": []
+  }
+ ],
+ "youtube_title": "एक औरत, 3 जहाज़ हादसे! वायलेट जेसप 🚢",
+ "description": "वायलेट जेसप (Violet Jessop) की सच्ची कहानी, Part 1। 1911 में वो ओलंपिक जहाज़ पर थीं, जब एक जंगी जहाज़ उससे टकराया। अगले साल वो टाइटैनिक (Titanic) पर चढ़ीं।\n\nआप होते तो दोबारा जहाज़ पर चढ़ते? कमेंट में बताइए।\n\nएक किस्सा सुनो (Ek Kissa Suno) पर सुनिए सच्ची घटनाओं पर बनी hindi kahani, animated story के रूप में। नई कहानियों के लिए Subscribe करें।",
+ "tags": [
+  "violet jessop",
+  "वायलेट जेसप",
+  "violet jessop story in hindi",
+  "titanic story in hindi",
+  "टाइटैनिक की कहानी",
+  "titanic survivor",
+  "britannic ship",
+  "olympic ship",
+  "hindi kahani",
+  "हिंदी कहानी",
+  "animated story in hindi",
+  "true story in hindi",
+  "ek kissa suno"
+ ],
+ "hashtags": [
+  "#animation",
+  "#storytime",
+  "#hindikahani",
+  "#animatedstories",
+  "#titanic"
+ ],
+ "instagram_caption": "Part 1: टाइटैनिक समेत 3 जहाज़ों के हादसे... और वो हर बार बच गई! 🚢\n\nवायलेट जेसप 1911 में ओलंपिक पर थीं, 1912 में टाइटैनिक पर... और फिर आया तीसरा जहाज़। आगे क्या होता है, देखने के लिए फॉलो कीजिए।\n\nआप होते तो दोबारा जहाज़ पर चढ़ते? कमेंट में बताओ 👇",
+ "cover_scene": 6,
+ "cover_text": "3 हादसे, 1 औरत!",
+ "story_so_far": "",
+ "next_part_plan": "",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Violet_Jessop",
+  "http://www.todayifoundout.com/index.php/2014/01/woman-survived-sinking-titanic-britannic-collision-olympic/"
+ ],
+ "thumb": {
+  "lines": [
+   "3 जहाज़ हादसे",
+   "1 औरत!"
+  ],
+  "badge": "वायलेट • PART 1",
+  "face_pos": 37,
+  "bg_shift": 0,
+  "arrow": false,
+  "bg_scene": 6,
+  "face_scene": 7,
+  "face_id": "violet",
+  "face_expression": "scared"
+ },
+ "parts": [
+  {
+   "scenes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    {
+     "from": 7,
+     "narration": "वायलेट डेक पर थीं... और सामने लाइफ़ बोट उतारी जा रही थी। आगे क्या होता है, देखने के लिए सब्सक्राइब कीजिए!"
+    }
+   ],
+   "youtube_title": "एक औरत, 3 जहाज़ हादसे! वायलेट जेसप 🚢 Part 1",
+   "cover_scene": 6,
+   "cover_text": "3 हादसे, 1 औरत!",
+   "thumb": {
+    "lines": [
+     "3 जहाज़ हादसे",
+     "1 औरत!"
+    ],
+    "badge": "वायलेट • PART 1",
+    "face_pos": 37,
+    "bg_shift": 0,
+    "arrow": false,
+    "bg_scene": 6,
+    "face_scene": 7,
+    "face_id": "violet",
+    "face_expression": "scared"
+   },
+   "description": "वायलेट जेसप (Violet Jessop) की सच्ची कहानी, Part 1। 1911 में वो ओलंपिक जहाज़ पर थीं, जब एक जंगी जहाज़ उससे टकराया। अगले साल वो टाइटैनिक (Titanic) पर चढ़ीं।\n\nआप होते तो दोबारा जहाज़ पर चढ़ते? कमेंट में बताइए।\n\nएक किस्सा सुनो (Ek Kissa Suno) पर सुनिए सच्ची घटनाओं पर बनी hindi kahani, animated story के रूप में। नई कहानियों के लिए Subscribe करें।",
+   "tags": [
+    "violet jessop",
+    "वायलेट जेसप",
+    "violet jessop story in hindi",
+    "titanic story in hindi",
+    "टाइटैनिक की कहानी",
+    "titanic survivor",
+    "britannic ship",
+    "olympic ship",
+    "hindi kahani",
+    "हिंदी कहानी",
+    "animated story in hindi",
+    "true story in hindi",
+    "ek kissa suno"
+   ],
+   "instagram_caption": ""
+  },
+  {
+   "scenes": [
+    {
+     "from": 6,
+     "narration": "टाइटैनिक बर्फ़ के पहाड़ से टकरा चुका था... और वायलेट उसी जहाज़ पर थीं!"
+    },
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    {
+     "from": 13,
+     "narration": "अचानक ज़ोर का धमाका हुआ... अब वायलेट का क्या होगा? आगे क्या होता है, देखने के लिए सब्सक्राइब कीजिए!"
+    }
+   ],
+   "youtube_title": "टाइटैनिक की रात गोद में किसका बच्चा था? 👶 Part 2",
+   "cover_scene": 3,
+   "cover_text": "टाइटैनिक की रात!",
+   "thumb": {
+    "lines": [
+     "टाइटैनिक की",
+     "वो रात!"
+    ],
+    "badge": "वायलेट • PART 2",
+    "face_pos": 37,
+    "bg_shift": 0,
+    "arrow": false,
+    "bg_scene": 0,
+    "face_scene": 2,
+    "face_id": "violet",
+    "face_expression": "scared"
+   },
+   "description": "वायलेट जेसप (Violet Jessop) की सच्ची कहानी, Part 2। टाइटैनिक (Titanic) की रात एक अफ़सर ने उन्हें एक छोटा बच्चा थमाया, ऐसा उन्होंने अपनी यादों में लिखा। चार साल बाद वो ब्रिटैनिक जहाज़ पर थीं।\n\nआप उनकी जगह होते तो क्या करते? कमेंट में बताइए।\n\nएक किस्सा सुनो (Ek Kissa Suno) पर सुनिए सच्ची घटनाओं पर बनी hindi kahani, animated story के रूप में। नई कहानियों के लिए Subscribe करें।",
+   "tags": [
+    "violet jessop",
+    "वायलेट जेसप",
+    "violet jessop story in hindi",
+    "titanic story in hindi",
+    "टाइटैनिक की कहानी",
+    "titanic survivor",
+    "britannic ship",
+    "olympic ship",
+    "hindi kahani",
+    "हिंदी कहानी",
+    "animated story in hindi",
+    "true story in hindi",
+    "ek kissa suno"
+   ],
+   "instagram_caption": ""
+  },
+  {
+   "scenes": [
+    {
+     "from": 13,
+     "narration": "ब्रिटैनिक पर ज़ोर का धमाका हुआ था... और वायलेट उसी जहाज़ पर थीं!"
+    },
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    {
+     "from": 20,
+     "narration": "वायलेट तिरासी साल तक जीं। लोग उन्हें कहते हैं... कभी न डूबने वाली औरत! ऐसी और कहानियों के लिए सब्सक्राइब कीजिए!"
+    }
+   ],
+   "youtube_title": "नाव घूमते पंखे की तरफ़ खिंचने लगी! वायलेट जेसप 😱 Part 3",
+   "cover_scene": 1,
+   "cover_text": "मौत का पंखा!",
+   "thumb": {
+    "lines": [
+     "तीसरा जहाज़",
+     "भी डूबा!"
+    ],
+    "badge": "वायलेट • PART 3",
+    "face_pos": 37,
+    "bg_shift": 0,
+    "arrow": false,
+    "bg_scene": 1,
+    "face_scene": 1,
+    "face_id": "violet2",
+    "face_expression": "scared"
+   },
+   "description": "वायलेट जेसप (Violet Jessop) की सच्ची कहानी, Part 3, आख़िरी पार्ट। 1916 में ब्रिटैनिक (Britannic) बारूदी सुरंग से टकराकर करीब 55 मिनट में डूब गया। वायलेट समुद्र में कूदकर बचीं, और बाद में फिर जहाज़ों पर काम करने लौट गईं।\n\nआप होते तो क्या समुद्र में कूदते? कमेंट में बताइए।\n\nएक किस्सा सुनो (Ek Kissa Suno) पर सुनिए सच्ची घटनाओं पर बनी hindi kahani, animated story के रूप में। नई कहानियों के लिए Subscribe करें।",
+   "tags": [
+    "violet jessop",
+    "वायलेट जेसप",
+    "violet jessop story in hindi",
+    "titanic story in hindi",
+    "टाइटैनिक की कहानी",
+    "titanic survivor",
+    "britannic ship",
+    "olympic ship",
+    "hindi kahani",
+    "हिंदी कहानी",
+    "animated story in hindi",
+    "true story in hindi",
+    "ek kissa suno"
+   ],
+   "instagram_caption": ""
+  }
+ ],
+ "parts_instagram": [
+  {
+   "scenes": [
+    0,
+    {
+     "from": 4,
+     "narration": "साल उन्नीस सौ ग्यारह। वायलेट जेसप के जहाज़ से... एक जंगी जहाज़ टकरा गया!",
+     "card": "साल 1911"
+    },
+    {
+     "from": 5,
+     "narration": "वो बच गईं... और अगले साल चढ़ीं टाइटैनिक पर!"
+    },
+    6,
+    {
+     "from": 8,
+     "narration": "वो नाव में बैठीं... और एक अफ़सर ने उन्हें एक छोटा बच्चा थमा दिया!"
+    },
+    9,
+    {
+     "from": 11,
+     "narration": "सुबह दूसरे जहाज़ पर एक औरत बच्चा लेकर... बिना कुछ कहे चली गई!"
+    },
+    {
+     "from": 13,
+     "narration": "चार साल बाद वो ब्रिटैनिक पर थीं... और फिर हुआ धमाका! आगे क्या होता है, देखने के लिए फॉलो कीजिए!",
+     "card": "साल 1916"
+    }
+   ],
+   "cover_scene": 3,
+   "cover_text": "3 हादसे, 1 औरत!",
+   "thumb": {
+    "lines": [
+     "3 जहाज़ हादसे",
+     "1 औरत!"
+    ],
+    "badge": "वायलेट • PART 1",
+    "face_pos": 37,
+    "bg_shift": 0,
+    "arrow": false,
+    "bg_scene": 3,
+    "face_scene": 0,
+    "face_id": "violet",
+    "face_expression": "scared"
+   },
+   "instagram_caption": "Part 1: टाइटैनिक समेत 3 जहाज़ों के हादसे... और वो हर बार बच गई! 🚢\n\nवायलेट जेसप 1911 में ओलंपिक पर थीं, 1912 में टाइटैनिक पर... और फिर आया तीसरा जहाज़। आगे क्या होता है, देखने के लिए फॉलो कीजिए।\n\nआप होते तो दोबारा जहाज़ पर चढ़ते? कमेंट में बताओ 👇"
+  },
+  {
+   "scenes": [
+    {
+     "from": 9,
+     "narration": "वायलेट टाइटैनिक से बच निकली थीं!"
+    },
+    {
+     "from": 12,
+     "narration": "चार साल बाद, युद्ध में... वो ब्रिटैनिक पर थीं, एक अस्पताल वाला जहाज़।"
+    },
+    {
+     "from": 13,
+     "narration": "अचानक धमाका हुआ! जहाज़ एक बारूदी सुरंग से टकरा गया।"
+    },
+    {
+     "from": 14,
+     "narration": "उनकी नाव... जहाज़ के घूमते पंखे की तरफ़ खिंचने लगी!"
+    },
+    15,
+    {
+     "from": 16,
+     "narration": "पानी में उनका सिर जहाज़ से टकराया... पर वो ऊपर आ गईं!"
+    },
+    {
+     "from": 17,
+     "narration": "ब्रिटैनिक भी डूब गया... पर वायलेट फिर बच गईं!"
+    },
+    {
+     "from": 18,
+     "narration": "सालों बाद डॉक्टर ने बताया... उनकी खोपड़ी की हड्डी टूटी थी!"
+    },
+    {
+     "from": 19,
+     "narration": "फिर भी... वो जहाज़ों पर काम करने लौट गईं!"
+    },
+    {
+     "from": 20,
+     "narration": "लोग उन्हें कहते हैं... कभी न डूबने वाली औरत! ऐसी और कहानियों के लिए फॉलो कीजिए!"
+    }
+   ],
+   "cover_scene": 3,
+   "cover_text": "मौत का पंखा!",
+   "thumb": {
+    "lines": [
+     "तीसरा जहाज़",
+     "भी डूबा!"
+    ],
+    "badge": "वायलेट • PART 2",
+    "face_pos": 37,
+    "bg_shift": 0,
+    "arrow": false,
+    "bg_scene": 3,
+    "face_scene": 3,
+    "face_id": "violet2",
+    "face_expression": "scared"
+   },
+   "instagram_caption": "Part 2: नाव सीधे जहाज़ के घूमते पंखे की तरफ़ खिंच रही थी! 😱\n\nटाइटैनिक के बाद ब्रिटैनिक... वायलेट जेसप तीसरे हादसे से भी बच निकलीं। और उसके बाद भी वो जहाज़ों पर काम करने लौट गईं!\n\nआप होते तो क्या समुद्र में कूदते? कमेंट में बताओ 👇"
+  }
+ ]
+}

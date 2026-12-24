@@ -1,0 +1,646 @@
+{
+ "language": "hi",
+ "style": "human",
+ "series_type": "true_story",
+ "story_title": "समुद्र में 133 दिन",
+ "part": 2,
+ "total_parts": 3,
+ "is_fiction": false,
+ "cast": [
+  {
+   "id": "poon",
+   "name": "पून लिम",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "young",
+    "skin": "light",
+    "hair": "short",
+    "outfit": "white",
+    "pants": "navy",
+    "mustache": false,
+    "beard": false,
+    "glasses": false,
+    "clothes": "shirt",
+    "beard_style": null
+   }
+  },
+  {
+   "id": "poon2",
+   "name": "पून लिम",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "young",
+    "skin": "light",
+    "hair": "messy",
+    "outfit": "white",
+    "pants": "navy",
+    "mustache": false,
+    "beard": true,
+    "glasses": false,
+    "clothes": "tshirt",
+    "beard_style": "stubble"
+   }
+  },
+  {
+   "id": "poon4",
+   "name": "पून लिम",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "young",
+    "skin": "light",
+    "hair": "short",
+    "outfit": "teal",
+    "pants": "white",
+    "mustache": false,
+    "beard": false,
+    "glasses": false,
+    "clothes": "tshirt",
+    "beard_style": null
+   }
+  },
+  {
+   "id": "poon3",
+   "name": "पून लिम",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "young",
+    "skin": "light",
+    "hair": "short",
+    "outfit": "navy",
+    "pants": "navy",
+    "mustache": false,
+    "beard": false,
+    "glasses": false,
+    "clothes": "suit",
+    "beard_style": null
+   }
+  },
+  {
+   "id": "fisher1",
+   "name": "मछुआरा",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "dark",
+    "hair": "cap",
+    "outfit": "yellow",
+    "pants": "brown",
+    "mustache": true,
+    "beard": false,
+    "glasses": false,
+    "clothes": "shirt",
+    "beard_style": null
+   }
+  },
+  {
+   "id": "fisher2",
+   "name": "मछुआरा",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "old",
+    "skin": "medium",
+    "hair": "cap",
+    "outfit": "red",
+    "pants": "navy",
+    "mustache": true,
+    "beard": true,
+    "glasses": false,
+    "clothes": "shirt",
+    "beard_style": "short"
+   }
+  },
+  {
+   "id": "doctor",
+   "name": "डॉक्टर",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "medium",
+    "hair": "short",
+    "outfit": "white",
+    "pants": "grey",
+    "mustache": false,
+    "beard": false,
+    "glasses": true,
+    "clothes": "suit",
+    "beard_style": null
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "narration": "समुद्र के बीच लकड़ी के बेड़े पर... पून लिम बिल्कुल अकेले थे।",
+   "caption_en": "समुद्र के बीच लकड़ी के बेड़े पर... पून लिम बिल्कुल अकेले थे।",
+   "setting": "ocean",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "poon",
+   "characters": [
+    {
+     "id": "poon",
+     "x": 0.5,
+     "action": "sit",
+     "expression": "sad",
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "raft",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad",
+   "view": [
+    1080,
+    1220,
+    1.6,
+    1080,
+    1250,
+    1.8
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "बेड़े पर थोड़े बिस्किट थे, चॉकलेट थी... और पीने का पानी।",
+   "caption_en": "बेड़े पर थोड़े बिस्किट थे, चॉकलेट थी... और पीने का पानी।",
+   "setting": "ocean",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "poon",
+   "characters": [
+    {
+     "id": "poon",
+     "x": 0.47,
+     "action": "stand",
+     "expression": "happy",
+     "gear": "lifejacket",
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "raft",
+     "x": 0.5
+    },
+    {
+     "type": "supplies",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "normal",
+   "view": [
+    1080,
+    1250,
+    1.65,
+    1080,
+    1290,
+    1.9
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "एक दिन दूर एक जहाज़ दिखा! वो चिल्लाए, हाथ हिलाए... पर जहाज़ रुका ही नहीं।",
+   "caption_en": "एक दिन दूर एक जहाज़ दिखा! वो चिल्लाए, हाथ हिलाए... पर जहाज़ रुका ही नहीं।",
+   "setting": "ocean",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "poon2",
+   "characters": [
+    {
+     "id": "poon2",
+     "x": 0.54,
+     "action": "shock",
+     "expression": "happy",
+     "facing": "left",
+     "to_x": null
+    }
+   ],
+   "props": [
+    {
+     "type": "raft",
+     "x": 0.5
+    },
+    {
+     "type": "freighter",
+     "x": 0.36
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited",
+   "view": [
+    1000,
+    1245,
+    1.42,
+    1010,
+    1260,
+    1.55
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "फिर खाना ख़त्म हो गया... और कुछ दिन बाद पानी भी!",
+   "caption_en": "फिर खाना ख़त्म हो गया... और कुछ दिन बाद पानी भी!",
+   "setting": "ocean",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "poon2",
+   "characters": [
+    {
+     "id": "poon2",
+     "x": 0.5,
+     "action": "stand",
+     "expression": "sad",
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "raft",
+     "x": 0.5
+    },
+    {
+     "type": "supplies_empty",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad",
+   "view": [
+    1080,
+    1250,
+    1.65,
+    1080,
+    1290,
+    1.9
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "उन्होंने टॉर्च की स्प्रिंग निकाली... और मोड़कर मछली पकड़ने का काँटा बना लिया!",
+   "caption_en": "उन्होंने टॉर्च की स्प्रिंग निकाली... और मोड़कर मछली पकड़ने का काँटा बना लिया!",
+   "setting": "ocean",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "poon2",
+   "characters": [
+    {
+     "id": "poon2",
+     "x": 0.48,
+     "action": "stand",
+     "expression": "determined",
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "raft",
+     "x": 0.5
+    },
+    {
+     "type": "hook",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited",
+   "view": [
+    1080,
+    1180,
+    1.5,
+    1080,
+    1190,
+    1.68
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "रस्सी की डोर बनाई, बिस्किट का चारा लगाया... और मछली फँस गई!",
+   "caption_en": "रस्सी की डोर बनाई, बिस्किट का चारा लगाया... और मछली फँस गई!",
+   "setting": "ocean",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "poon2",
+   "characters": [
+    {
+     "id": "poon2",
+     "x": 0.53,
+     "action": "point",
+     "expression": "happy",
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "raft",
+     "x": 0.5
+    },
+    {
+     "type": "fishing",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy",
+   "view": [
+    1160,
+    1290,
+    1.5,
+    1180,
+    1310,
+    1.7
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "बारिश आई, तो तिरपाल में पानी जमा किया... और जी भरकर पिया!",
+   "caption_en": "बारिश आई, तो तिरपाल में पानी जमा किया... और जी भरकर पिया!",
+   "setting": "ocean",
+   "time": "day",
+   "weather": "rain",
+   "camera": "wide",
+   "focus": "poon2",
+   "characters": [
+    {
+     "id": "poon2",
+     "x": 0.44,
+     "action": "stand",
+     "expression": "happy",
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "raft",
+     "x": 0.5
+    },
+    {
+     "type": "rain_sheet",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy",
+   "view": [
+    1080,
+    1240,
+    1.6,
+    1080,
+    1270,
+    1.85
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "एक बार ऊपर से विमान गुज़रा, और उन्हें देख भी लिया... पर मदद नहीं पहुँची।",
+   "caption_en": "एक बार ऊपर से विमान गुज़रा, और उन्हें देख भी लिया... पर मदद नहीं पहुँची।",
+   "setting": "ocean",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "poon2",
+   "characters": [
+    {
+     "id": "poon2",
+     "x": 0.5,
+     "action": "shock",
+     "expression": "happy",
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "raft",
+     "x": 0.5
+    },
+    {
+     "type": "plane",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad",
+   "view": [
+    1080,
+    1130,
+    1.25,
+    1080,
+    1150,
+    1.36
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "फिर मछलियों की गंध से शार्क आ गईं... बेड़े के चारों तरफ़!",
+   "caption_en": "फिर मछलियों की गंध से शार्क आ गईं... बेड़े के चारों तरफ़!",
+   "setting": "ocean",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "poon2",
+   "characters": [
+    {
+     "id": "poon2",
+     "x": 0.5,
+     "action": "scared",
+     "expression": "scared",
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "raft",
+     "x": 0.5
+    },
+    {
+     "type": "fish_rack",
+     "x": 0.5
+    },
+    {
+     "type": "shark_fins",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "poon2",
+    "text": "अरे बाप रे!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "scary",
+   "view": [
+    1080,
+    1310,
+    1.3,
+    1080,
+    1350,
+    1.5
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "पर उनके मन में कुछ और ही चल रहा था... अब शिकारी वो बनने वाले थे! आगे क्या होता है, देखने के लिए सब्सक्राइब कीजिए!",
+   "caption_en": "पर उनके मन में कुछ और ही चल रहा था... अब शिकारी वो बनने वाले थे! आगे क्या होता है, देखने के लिए सब्सक्राइब कीजिए!",
+   "setting": "ocean",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "poon2",
+   "characters": [
+    {
+     "id": "poon2",
+     "x": 0.5,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "determined"
+    }
+   ],
+   "props": [
+    {
+     "type": "raft",
+     "x": 0.5
+    },
+    {
+     "type": "nail_hook",
+     "x": 0.5
+    },
+    {
+     "type": "shark_fins",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense",
+   "view": [
+    1080,
+    1210,
+    1.2,
+    1080,
+    1220,
+    1.35
+   ],
+   "level": null,
+   "must_show": []
+  }
+ ],
+ "youtube_title": "बेड़े के चारों तरफ़ शार्क ही शार्क! 133 दिन समुद्र में 🦈 Part 2",
+ "description": "पून लिम (Poon Lim) की सच्ची कहानी, Part 2। खाना और पानी ख़त्म हो चुका था। पून लिम ने टॉर्च की स्प्रिंग से मछली पकड़ने का काँटा बनाया और बारिश का पानी जमा किया। फिर बेड़े के चारों तरफ़ शार्क आ गईं।\n\nआप होते तो सबसे पहले क्या करते? कमेंट में बताइए।\n\nएक किस्सा सुनो (Ek Kissa Suno) पर सुनिए सच्ची घटनाओं पर बनी hindi kahani, animated story के रूप में। नई कहानियों के लिए Subscribe करें।",
+ "tags": [
+  "poon lim",
+  "पून लिम",
+  "poon lim story in hindi",
+  "133 days at sea",
+  "survival story in hindi",
+  "hindi kahani",
+  "हिंदी कहानी",
+  "animated story in hindi",
+  "true story in hindi",
+  "सच्ची घटना",
+  "समुद्र की कहानी",
+  "world war 2 story in hindi",
+  "ek kissa suno"
+ ],
+ "hashtags": [
+  "#animation",
+  "#storytime",
+  "#hindikahani",
+  "#animatedstories",
+  "#survival"
+ ],
+ "instagram_caption": "",
+ "cover_scene": 8,
+ "cover_text": "चारों तरफ़ शार्क!",
+ "story_so_far": "",
+ "next_part_plan": "",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Poon_Lim",
+  "https://www.todayifoundout.com/index.php/2014/12/man-raft-story-poon-lim/"
+ ],
+ "thumb": {
+  "lines": [
+   "चारों तरफ़",
+   "शार्क!"
+  ],
+  "badge": "पून लिम • PART 2",
+  "face_pos": 37,
+  "bg_shift": 130,
+  "arrow": false,
+  "bg_scene": 8,
+  "face_scene": 8,
+  "face_id": "poon2",
+  "face_expression": "scared"
+ },
+ "platform": "youtube"
+}

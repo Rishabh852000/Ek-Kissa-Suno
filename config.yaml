@@ -4,7 +4,7 @@
 # ---------------------------------------------------------------
 
 watermark:                          # your handle, shown small on every video (moves between corners). Empty = none
-  hi: ""                            # e.g. "@yourname" (YouTube/Instagram)
+  hi: "@ekkissasuno"                # YouTube / Instagram
   de: "@geschichtenauski"           # TikTok
   en: "@geschichtenauski"           # TikTok
 
@@ -22,14 +22,14 @@ channel:
 style: "animated"
 
 series:
-  # one video per day, alternating these series; every story is complete in ONE video (max 3 min)
-  rotation: ["true_story", "magic"]    # alternate days; also available: trending, horror
+  # one video per day, alternating these series; every story is told in 3-4 parts of 60-75 s (tools/make_parts.py)
+  rotation: ["true_story"]    # owner (2026-12-22): only true events, facts or science; no magic, fantasy or horror
   stop_after_episodes: 30   # 30-day trial: stops making videos after 30 (0 = never stop)
   post_time_ist: "10 AM"    # posted by .github/workflows/post.yml
-  target_seconds: 170               # whole story in one video, max 3 min including the end card
-  scenes_min: 26
-  scenes_max: 32
-  target_words: 300                 # Hindi at +15% ~ 2 words/s; German ~290 words
+  target_seconds: 68                # one part, including the end card
+  scenes_min: 10
+  scenes_max: 13
+  target_words: 128                 # per part
   voice_rate: "+15%"                # faster narration = less boring
   sfx_volume: 0.35                  # wind / rain / thunder / heartbeat / whoosh
 

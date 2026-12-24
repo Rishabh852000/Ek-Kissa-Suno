@@ -1,0 +1,622 @@
+{
+ "language": "hi",
+ "style": "human",
+ "series_type": "true_story",
+ "story_title": "समुद्र में 133 दिन",
+ "part": 2,
+ "total_parts": 2,
+ "is_fiction": false,
+ "cast": [
+  {
+   "id": "poon",
+   "name": "पून लिम",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "young",
+    "skin": "light",
+    "hair": "short",
+    "outfit": "white",
+    "pants": "navy",
+    "mustache": false,
+    "beard": false,
+    "glasses": false,
+    "clothes": "shirt",
+    "beard_style": null
+   }
+  },
+  {
+   "id": "poon2",
+   "name": "पून लिम",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "young",
+    "skin": "light",
+    "hair": "messy",
+    "outfit": "white",
+    "pants": "navy",
+    "mustache": false,
+    "beard": true,
+    "glasses": false,
+    "clothes": "tshirt",
+    "beard_style": "stubble"
+   }
+  },
+  {
+   "id": "poon4",
+   "name": "पून लिम",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "young",
+    "skin": "light",
+    "hair": "short",
+    "outfit": "teal",
+    "pants": "white",
+    "mustache": false,
+    "beard": false,
+    "glasses": false,
+    "clothes": "tshirt",
+    "beard_style": null
+   }
+  },
+  {
+   "id": "poon3",
+   "name": "पून लिम",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "young",
+    "skin": "light",
+    "hair": "short",
+    "outfit": "navy",
+    "pants": "navy",
+    "mustache": false,
+    "beard": false,
+    "glasses": false,
+    "clothes": "suit",
+    "beard_style": null
+   }
+  },
+  {
+   "id": "fisher1",
+   "name": "मछुआरा",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "dark",
+    "hair": "cap",
+    "outfit": "yellow",
+    "pants": "brown",
+    "mustache": true,
+    "beard": false,
+    "glasses": false,
+    "clothes": "shirt",
+    "beard_style": null
+   }
+  },
+  {
+   "id": "fisher2",
+   "name": "मछुआरा",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "old",
+    "skin": "medium",
+    "hair": "cap",
+    "outfit": "red",
+    "pants": "navy",
+    "mustache": true,
+    "beard": true,
+    "glasses": false,
+    "clothes": "shirt",
+    "beard_style": "short"
+   }
+  },
+  {
+   "id": "doctor",
+   "name": "डॉक्टर",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "medium",
+    "hair": "short",
+    "outfit": "white",
+    "pants": "grey",
+    "mustache": false,
+    "beard": false,
+    "glasses": true,
+    "clothes": "suit",
+    "beard_style": null
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "narration": "बेड़े के चारों तरफ़ शार्क... और बीच में अकेले पून लिम!",
+   "caption_en": "बेड़े के चारों तरफ़ शार्क... और बीच में अकेले पून लिम!",
+   "setting": "ocean",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "poon2",
+   "characters": [
+    {
+     "id": "poon2",
+     "x": 0.5,
+     "action": "scared",
+     "expression": "scared",
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "raft",
+     "x": 0.5
+    },
+    {
+     "type": "fish_rack",
+     "x": 0.5
+    },
+    {
+     "type": "shark_fins",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "scary",
+   "view": [
+    1080,
+    1310,
+    1.3,
+    1080,
+    1350,
+    1.5
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "पून लिम ने कील से एक बड़ा काँटा बनाया... और शार्क को ही पकड़ लिया!",
+   "caption_en": "पून लिम ने कील से एक बड़ा काँटा बनाया... और शार्क को ही पकड़ लिया!",
+   "setting": "ocean",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "poon2",
+   "characters": [
+    {
+     "id": "poon2",
+     "x": 0.44,
+     "action": "point",
+     "expression": "determined",
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "raft",
+     "x": 0.5
+    },
+    {
+     "type": "nail_hook",
+     "x": 0.42
+    },
+    {
+     "type": "shark_catch",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited",
+   "view": [
+    1120,
+    1210,
+    1.32,
+    1150,
+    1240,
+    1.42
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "बारिश आई, तो तिरपाल में पानी जमा किया... और जी भरकर पिया!",
+   "caption_en": "बारिश आई, तो तिरपाल में पानी जमा किया... और जी भरकर पिया!",
+   "setting": "ocean",
+   "time": "day",
+   "weather": "rain",
+   "camera": "wide",
+   "focus": "poon2",
+   "characters": [
+    {
+     "id": "poon2",
+     "x": 0.44,
+     "action": "stand",
+     "expression": "happy",
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "raft",
+     "x": 0.5
+    },
+    {
+     "type": "rain_sheet",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy",
+   "view": [
+    1080,
+    1240,
+    1.6,
+    1080,
+    1270,
+    1.85
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "फिर भयंकर तूफ़ान आया... पर बेड़ा डूबा नहीं!",
+   "caption_en": "फिर भयंकर तूफ़ान आया... पर बेड़ा डूबा नहीं!",
+   "setting": "ocean",
+   "time": "night",
+   "weather": "rain",
+   "camera": "wide",
+   "focus": "poon2",
+   "characters": [
+    {
+     "id": "poon2",
+     "x": 0.45,
+     "action": "scared",
+     "expression": "scared",
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "raft",
+     "x": 0.5
+    },
+    {
+     "type": "storm_wave",
+     "x": 0.52
+    }
+   ],
+   "effects": [
+    "lightning"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "scary",
+   "view": [
+    1130,
+    1170,
+    1.1,
+    1130,
+    1210,
+    1.22
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "पाँच अप्रैल उन्नीस सौ तैंतालीस... दूर एक छोटी सी नाव दिखी!",
+   "caption_en": "पाँच अप्रैल उन्नीस सौ तैंतालीस... दूर एक छोटी सी नाव दिखी!",
+   "setting": "ocean",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "poon2",
+   "characters": [
+    {
+     "id": "poon2",
+     "x": 0.56,
+     "action": "point",
+     "expression": "shocked",
+     "facing": "left",
+     "to_x": null
+    }
+   ],
+   "props": [
+    {
+     "type": "raft",
+     "x": 0.5
+    },
+    {
+     "type": "boat_far",
+     "x": 0.3
+    },
+    {
+     "type": "green_water",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": "5 अप्रैल 1943",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense",
+   "view": [
+    950,
+    1250,
+    1.38,
+    960,
+    1270,
+    1.5
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "उन्होंने कमीज़ हिलाई, उछले, चिल्लाए... और नाव उनकी तरफ़ मुड़ गई!",
+   "caption_en": "उन्होंने कमीज़ हिलाई, उछले, चिल्लाए... और नाव उनकी तरफ़ मुड़ गई!",
+   "setting": "ocean",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "poon2",
+   "characters": [
+    {
+     "id": "poon2",
+     "x": 0.38,
+     "action": "shock",
+     "expression": "happy",
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "raft",
+     "x": 0.38
+    },
+    {
+     "type": "boat_near",
+     "x": 0.7
+    },
+    {
+     "type": "wave_shirt",
+     "x": 0.38
+    },
+    {
+     "type": "green_water",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited",
+   "view": [
+    1130,
+    1250,
+    1.0,
+    1150,
+    1260,
+    1.06
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "पूरे एक सौ तैंतीस दिन बाद... ब्राज़ील के मछुआरों ने उन्हें बचा लिया!",
+   "caption_en": "पूरे एक सौ तैंतीस दिन बाद... ब्राज़ील के मछुआरों ने उन्हें बचा लिया!",
+   "setting": "ocean",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "poon2",
+   "characters": [
+    {
+     "id": "poon2",
+     "x": 0.5,
+     "action": "stand",
+     "expression": "happy",
+     "to_x": null,
+     "facing": "right"
+    },
+    {
+     "id": "fisher1",
+     "x": 0.4,
+     "action": "talk",
+     "expression": "happy",
+     "to_x": null,
+     "facing": "right"
+    },
+    {
+     "id": "fisher2",
+     "x": 0.6,
+     "action": "stand",
+     "expression": "happy",
+     "facing": "left",
+     "to_x": null
+    }
+   ],
+   "props": [
+    {
+     "type": "boat_big",
+     "x": 0.5
+    },
+    {
+     "type": "coast",
+     "x": 0.5
+    },
+    {
+     "type": "green_water",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy",
+   "view": [
+    1080,
+    1290,
+    1.3,
+    1080,
+    1300,
+    1.5
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "और उनका वज़न सिर्फ़ नौ किलो घटा था!",
+   "caption_en": "और उनका वज़न सिर्फ़ नौ किलो घटा था!",
+   "setting": "hospital",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "poon4",
+   "characters": [
+    {
+     "id": "poon4",
+     "x": 0.43,
+     "action": "stand",
+     "expression": "happy",
+     "to_x": null,
+     "facing": "right"
+    },
+    {
+     "id": "doctor",
+     "x": 0.32,
+     "action": "talk",
+     "expression": "happy",
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "weight_scale",
+     "x": 0.56
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "normal",
+   "view": [
+    1000,
+    1220,
+    1.45,
+    1000,
+    1240,
+    1.6
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "उन्होंने कहा, उम्मीद है ये रिकॉर्ड किसी को तोड़ना न पड़े! ऐसी और कहानियों के लिए फॉलो कीजिए!",
+   "caption_en": "उन्होंने कहा, उम्मीद है ये रिकॉर्ड किसी को तोड़ना न पड़े! ऐसी और कहानियों के लिए फॉलो कीजिए!",
+   "setting": "office",
+   "time": "day",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "poon3",
+   "characters": [
+    {
+     "id": "poon3",
+     "x": 0.5,
+     "action": "talk",
+     "expression": "happy",
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy",
+   "view": null,
+   "level": null,
+   "must_show": []
+  }
+ ],
+ "youtube_title": "133 दिन समुद्र में अकेला! पून लिम 🌊",
+ "description": "पून लिम (Poon Lim) की सच्ची कहानी, Part 1। नवंबर 1942, दूसरा विश्व युद्ध। एक जर्मन पनडुब्बी ने मालवाहक जहाज़ बेनलोमंड (SS Benlomond) पर दो टॉरपीडो दागे और जहाज़ करीब दो मिनट में डूब गया। पून लिम अटलांटिक महासागर में अकेले रह गए।\n\nआप उनकी जगह होते तो क्या करते? कमेंट में बताइए।\n\nएक किस्सा सुनो (Ek Kissa Suno) पर सुनिए सच्ची घटनाओं पर बनी hindi kahani, animated story के रूप में। नई कहानियों के लिए Subscribe करें।",
+ "tags": [
+  "poon lim",
+  "पून लिम",
+  "poon lim story in hindi",
+  "133 days at sea",
+  "survival story in hindi",
+  "hindi kahani",
+  "हिंदी कहानी",
+  "animated story in hindi",
+  "true story in hindi",
+  "सच्ची घटना",
+  "समुद्र की कहानी",
+  "world war 2 story in hindi",
+  "ek kissa suno"
+ ],
+ "hashtags": [
+  "#animation",
+  "#storytime",
+  "#hindikahani",
+  "#animatedstories",
+  "#survival"
+ ],
+ "instagram_caption": "Part 2: उसने शार्क को ही पकड़ लिया! 🦈\n\nतूफ़ान, भूख और शार्क... फिर भी पून लिम समुद्र में 133 दिन ज़िंदा रहे। और उनका वज़न सिर्फ़ करीब 9 किलो घटा था!\n\nआप होते तो कितने दिन टिकते? कमेंट में बताओ 👇",
+ "cover_scene": 0,
+ "cover_text": "चारों तरफ़ शार्क!",
+ "story_so_far": "",
+ "next_part_plan": "",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Poon_Lim",
+  "https://www.todayifoundout.com/index.php/2014/12/man-raft-story-poon-lim/"
+ ],
+ "thumb": {
+  "lines": [
+   "133 दिन बाद",
+   "ज़िंदा मिला!"
+  ],
+  "badge": "पून लिम • PART 2",
+  "face_pos": 37,
+  "bg_shift": 0,
+  "arrow": false,
+  "bg_scene": 0,
+  "face_scene": 0,
+  "face_id": "poon2",
+  "face_expression": "scared"
+ },
+ "platform": "instagram"
+}

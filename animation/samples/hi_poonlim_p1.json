@@ -1,0 +1,587 @@
+{
+ "language": "hi",
+ "style": "human",
+ "series_type": "true_story",
+ "story_title": "समुद्र में 133 दिन",
+ "part": 1,
+ "total_parts": 3,
+ "is_fiction": false,
+ "cast": [
+  {
+   "id": "poon",
+   "name": "पून लिम",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "young",
+    "skin": "light",
+    "hair": "short",
+    "outfit": "white",
+    "pants": "navy",
+    "mustache": false,
+    "beard": false,
+    "glasses": false,
+    "clothes": "shirt",
+    "beard_style": null
+   }
+  },
+  {
+   "id": "poon2",
+   "name": "पून लिम",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "young",
+    "skin": "light",
+    "hair": "messy",
+    "outfit": "white",
+    "pants": "navy",
+    "mustache": false,
+    "beard": true,
+    "glasses": false,
+    "clothes": "tshirt",
+    "beard_style": "stubble"
+   }
+  },
+  {
+   "id": "poon4",
+   "name": "पून लिम",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "young",
+    "skin": "light",
+    "hair": "short",
+    "outfit": "teal",
+    "pants": "white",
+    "mustache": false,
+    "beard": false,
+    "glasses": false,
+    "clothes": "tshirt",
+    "beard_style": null
+   }
+  },
+  {
+   "id": "poon3",
+   "name": "पून लिम",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "young",
+    "skin": "light",
+    "hair": "short",
+    "outfit": "navy",
+    "pants": "navy",
+    "mustache": false,
+    "beard": false,
+    "glasses": false,
+    "clothes": "suit",
+    "beard_style": null
+   }
+  },
+  {
+   "id": "fisher1",
+   "name": "मछुआरा",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "dark",
+    "hair": "cap",
+    "outfit": "yellow",
+    "pants": "brown",
+    "mustache": true,
+    "beard": false,
+    "glasses": false,
+    "clothes": "shirt",
+    "beard_style": null
+   }
+  },
+  {
+   "id": "fisher2",
+   "name": "मछुआरा",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "old",
+    "skin": "medium",
+    "hair": "cap",
+    "outfit": "red",
+    "pants": "navy",
+    "mustache": true,
+    "beard": true,
+    "glasses": false,
+    "clothes": "shirt",
+    "beard_style": "short"
+   }
+  },
+  {
+   "id": "doctor",
+   "name": "डॉक्टर",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "medium",
+    "hair": "short",
+    "outfit": "white",
+    "pants": "grey",
+    "mustache": false,
+    "beard": false,
+    "glasses": true,
+    "clothes": "suit",
+    "beard_style": null
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "narration": "चारों तरफ़ सिर्फ़ समुद्र... और लकड़ी के बेड़े पर एक अकेला आदमी!",
+   "caption_en": "चारों तरफ़ सिर्फ़ समुद्र... और लकड़ी के बेड़े पर एक अकेला आदमी!",
+   "setting": "ocean",
+   "time": "day",
+   "weather": "none",
+   "camera": "crane_up",
+   "focus": "poon2",
+   "characters": [
+    {
+     "id": "poon2",
+     "x": 0.5,
+     "action": "stand",
+     "expression": "scared",
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "raft",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense",
+   "view": [
+    1080,
+    1310,
+    2.0,
+    1080,
+    1250,
+    1.1
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "न खाना बचा, न पानी... फिर भी वो एक सौ तैंतीस दिन ज़िंदा रहा!",
+   "caption_en": "न खाना बचा, न पानी... फिर भी वो एक सौ तैंतीस दिन ज़िंदा रहा!",
+   "setting": "ocean",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "poon2",
+   "characters": [
+    {
+     "id": "poon2",
+     "x": 0.52,
+     "action": "sit",
+     "expression": "determined",
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "raft",
+     "x": 0.5
+    },
+    {
+     "type": "supplies_empty",
+     "x": 0.5
+    },
+    {
+     "type": "day_counter",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited",
+   "view": [
+    1080,
+    1190,
+    1.45,
+    1080,
+    1200,
+    1.62
+   ],
+   "level": [
+    1,
+    133
+   ],
+   "must_show": []
+  },
+  {
+   "narration": "साल उन्नीस सौ बयालीस। दूसरा विश्व युद्ध चल रहा था, और एक जहाज़ अटलांटिक महासागर पार कर रहा था।",
+   "caption_en": "साल उन्नीस सौ बयालीस। दूसरा विश्व युद्ध चल रहा था, और एक जहाज़ अटलांटिक महासागर पार कर रहा था।",
+   "setting": "ocean",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "poon",
+   "characters": [],
+   "props": [
+    {
+     "type": "cargo_ship",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": "साल 1942",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "normal",
+   "view": [
+    1000,
+    1230,
+    1.02,
+    1100,
+    1250,
+    1.16
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "इसी जहाज़ पर चीन के पून लिम काम करते थे। उम्र... सिर्फ़ चौबीस साल।",
+   "caption_en": "इसी जहाज़ पर चीन के पून लिम काम करते थे। उम्र... सिर्फ़ चौबीस साल।",
+   "setting": "galley",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "poon",
+   "characters": [
+    {
+     "id": "poon",
+     "x": 0.47,
+     "action": "stand",
+     "expression": "happy",
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "normal",
+   "view": null,
+   "level": null,
+   "must_show": [
+    "stove"
+   ]
+  },
+  {
+   "narration": "तभी एक जर्मन पनडुब्बी ने जहाज़ पर दो टॉरपीडो दाग दिए!",
+   "caption_en": "तभी एक जर्मन पनडुब्बी ने जहाज़ पर दो टॉरपीडो दाग दिए!",
+   "setting": "ocean",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "poon",
+   "characters": [],
+   "props": [
+    {
+     "type": "cargo_ship",
+     "x": 0.56
+    },
+    {
+     "type": "uboat",
+     "x": 0.3
+    },
+    {
+     "type": "torpedo",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited",
+   "view": [
+    1010,
+    1280,
+    0.88,
+    1040,
+    1290,
+    0.95
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "अलार्म बजा! पून लिम ने लाइफ़ जैकेट पहनी... और बाहर की तरफ़ भागे।",
+   "caption_en": "अलार्म बजा! पून लिम ने लाइफ़ जैकेट पहनी... और बाहर की तरफ़ भागे।",
+   "setting": "ship_cabin",
+   "time": "day",
+   "weather": "none",
+   "camera": "follow",
+   "focus": "poon",
+   "characters": [
+    {
+     "id": "poon",
+     "x": 0.42,
+     "action": "run",
+     "expression": "scared",
+     "to_x": 0.62,
+     "gear": "lifejacket",
+     "facing": "right"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited",
+   "view": [
+    1010,
+    1230,
+    1.6,
+    1160,
+    1250,
+    1.75
+   ],
+   "level": null,
+   "must_show": [
+    "alarm"
+   ]
+  },
+  {
+   "narration": "सिर्फ़ दो मिनट में... पूरा जहाज़ समुद्र में डूब गया!",
+   "caption_en": "सिर्फ़ दो मिनट में... पूरा जहाज़ समुद्र में डूब गया!",
+   "setting": "ocean",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "poon",
+   "characters": [],
+   "props": [
+    {
+     "type": "cargo_ship",
+     "x": 0.5
+    },
+    {
+     "type": "ship_sinking",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad",
+   "view": [
+    1080,
+    1290,
+    1.1,
+    1080,
+    1350,
+    1.2
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "पानी ने उन्हें नीचे खींच लिया... पर वो किसी तरह ऊपर आ गए।",
+   "caption_en": "पानी ने उन्हें नीचे खींच लिया... पर वो किसी तरह ऊपर आ गए।",
+   "setting": "underwater",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "poon",
+   "characters": [
+    {
+     "id": "poon",
+     "x": 0.47,
+     "action": "swim",
+     "expression": "scared",
+     "gear": "lifejacket",
+     "y": [
+      40,
+      330
+     ],
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense",
+   "view": [
+    1100,
+    1250,
+    1.45,
+    1100,
+    1080,
+    1.5
+   ],
+   "level": null,
+   "must_show": [
+    "sinking_ship"
+   ]
+  },
+  {
+   "narration": "करीब दो घंटे तक वो एक तख़्ते के सहारे लहरों में तैरते रहे।",
+   "caption_en": "करीब दो घंटे तक वो एक तख़्ते के सहारे लहरों में तैरते रहे।",
+   "setting": "ocean",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "poon",
+   "characters": [
+    {
+     "id": "poon",
+     "x": 0.5,
+     "action": "swim",
+     "expression": "sad",
+     "gear": "lifejacket",
+     "y": -215,
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "plank",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad",
+   "view": [
+    1080,
+    1390,
+    2.0,
+    1080,
+    1420,
+    2.35
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "फिर उन्हें एक खाली बेड़ा दिखा... पर उस पर बैठकर वो कितने दिन बचते? आगे क्या होता है, देखने के लिए सब्सक्राइब कीजिए!",
+   "caption_en": "फिर उन्हें एक खाली बेड़ा दिखा... पर उस पर बैठकर वो कितने दिन बचते? आगे क्या होता है, देखने के लिए सब्सक्राइब कीजिए!",
+   "setting": "ocean",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "poon",
+   "characters": [
+    {
+     "id": "poon",
+     "x": 0.335,
+     "action": "swim",
+     "expression": "determined",
+     "gear": "lifejacket",
+     "y": -215,
+     "to_x": null,
+     "facing": "right"
+    }
+   ],
+   "props": [
+    {
+     "type": "raft",
+     "x": 0.56
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited",
+   "view": [
+    1035,
+    1310,
+    1.25,
+    1045,
+    1330,
+    1.34
+   ],
+   "level": null,
+   "must_show": []
+  }
+ ],
+ "youtube_title": "2 मिनट में डूब गया पूरा जहाज़! 133 दिन समुद्र में 🌊 Part 1",
+ "description": "पून लिम (Poon Lim) की सच्ची कहानी, Part 1। नवंबर 1942, दूसरा विश्व युद्ध। एक जर्मन पनडुब्बी ने मालवाहक जहाज़ बेनलोमंड (SS Benlomond) पर दो टॉरपीडो दागे और जहाज़ करीब दो मिनट में डूब गया। पून लिम अटलांटिक महासागर में अकेले रह गए।\n\nआप उनकी जगह होते तो क्या करते? कमेंट में बताइए।\n\nएक किस्सा सुनो (Ek Kissa Suno) पर सुनिए सच्ची घटनाओं पर बनी hindi kahani, animated story के रूप में। नई कहानियों के लिए Subscribe करें।",
+ "tags": [
+  "poon lim",
+  "पून लिम",
+  "poon lim story in hindi",
+  "133 days at sea",
+  "survival story in hindi",
+  "hindi kahani",
+  "हिंदी कहानी",
+  "animated story in hindi",
+  "true story in hindi",
+  "सच्ची घटना",
+  "समुद्र की कहानी",
+  "world war 2 story in hindi",
+  "ek kissa suno"
+ ],
+ "hashtags": [
+  "#animation",
+  "#storytime",
+  "#hindikahani",
+  "#animatedstories",
+  "#survival"
+ ],
+ "instagram_caption": "",
+ "cover_scene": 0,
+ "cover_text": "समुद्र में अकेला!",
+ "story_so_far": "",
+ "next_part_plan": "",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Poon_Lim",
+  "https://www.todayifoundout.com/index.php/2014/12/man-raft-story-poon-lim/"
+ ],
+ "thumb": {
+  "lines": [
+   "समुद्र में",
+   "133 दिन!"
+  ],
+  "badge": "पून लिम • PART 1",
+  "face_pos": 37,
+  "bg_shift": 0,
+  "arrow": false,
+  "bg_scene": 0,
+  "face_scene": 5,
+  "face_id": "poon",
+  "face_expression": "scared"
+ },
+ "platform": "youtube"
+}

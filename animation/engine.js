@@ -105,8 +105,8 @@ function person(x, ground, P, look, o) {
     scarf = `<path d="${d}" stroke="${COLORS.red}" stroke-width="11" fill="none" stroke-linecap="round"/><rect x="-14" y="-76" width="30" height="10" rx="5" fill="${COLORS.red}" stroke="${INK}" stroke-width="2.5"/>`;
   }
   const scale = look.age === 'child' ? 0.72 : 1;
-  const torso = `${o.wings ? fairyWings(o.t) : ''}${limb(-4, -58, P.uB, 30, P.fB, 26, 14, dark, hand)}${torsoShape}${scarf}
-    ${o.robot ? robotHead(o.t, o.ex) : head(look, o.ex, o.eyes, o.talking, o.t)}${limb(6, -58, P.uA, 30, P.fA, 26, 14, dark, o.wand ? wandEnd(hand) : hand)}`;
+  const torso = `${o.gear ? gearUnder(o.gear) : ''}${o.wings ? fairyWings(o.t) : ''}${limb(-4, -58, P.uB, 30, P.fB, 26, 14, dark, hand)}${torsoShape}${scarf}
+    ${o.robot ? robotHead(o.t, o.ex) : head(look, o.ex, o.eyes, o.talking, o.t)}${o.gear ? gearOver(o.gear) : ''}${limb(6, -58, P.uA, 30, P.fA, 26, 14, dark, o.wand ? wandEnd(hand) : hand)}`;
   const legB = limb(-8, 0, P.tB, 38, P.sB, 34, 20, mix(pants, '#000000', .2), boot), legA = limb(8, 0, P.tA, 38, P.sA, 34, 20, pants, boot);
   const shadow = o.noShadow ? '' : `<ellipse cx="${x}" cy="${ground + 4}" rx="${(44 + Math.abs(P.body) * .5) * scale}" ry="9" fill="#000" opacity=".2"/>`;
   return `${shadow}
@@ -131,33 +131,38 @@ function ghost(x, ground, o) {
 }
 
 // ---------------------------------------------------------------- actions -> pose
+window.HUMAN_ON = () => !(window.EP && window.EP.style === 'classic');
 function actorState(c, sc, t) {
   const { p, dt } = sc;
   let x = sx(c.x), P = { ...POSES.STAND }, flip = 1, ex = c.expression || 'neutral', eyes = 1, talking = false;
   const tx = c.to_x == null ? null : sx(c.to_x);
   const move = (speed) => { const k = seg(p, 0.03, 0.82); return tx == null ? x : lerp(x, tx, k); };
   let op = 1, lift = 0;
-  const breathe = () => { P.hipH += Math.sin(t * 2.4) * 1.2; P.uA += Math.sin(t * 2.4) * 2; P.body += Math.sin(t * 1.3 + x * .01) * 1.6; };
+  const breathe = () => { P.hipH += Math.sin(t * 2.4) * 1.2; P.uA += Math.sin(t * 2.4) * 2; P.body += Math.sin(t * 1.3 + x * .01) * 0.5; };
   switch (c.action) {
-    case 'walk': { x = move(); const moving = tx != null && p < 0.82; P = moving ? walk(POSES.STAND, dt * 7.5, 1, 26) : POSES.STAND; if (!moving) breathe(); break; }
+    case 'walk': { x = move(); const moving = tx != null && p < 0.82; P = moving ? walk(POSES.STAND, dt * 7.5, 1, 26) : { ...POSES.STAND }; if (!moving) breathe(); break; }
     case 'run': { x = move(); const moving = tx != null && p < 0.82;
-      P = moving ? walk({ ...POSES.STAND, body: 18, uA: -10, fA: -80, uB: 10, fB: -80, hipH: 78 }, dt * 13, 1.2, 34) : { ...POSES.STAND, body: 10 };
+      P = moving ? walk({ ...POSES.STAND, body: 7, uA: -10, fA: -80, uB: 10, fB: -80, hipH: 78 }, dt * 13, 1.2, 34) : { ...POSES.STAND, body: 0 };
       if (moving) { P.uA = -55 * Math.sin(dt * 13); P.uB = 55 * Math.sin(dt * 13); } break; }
     case 'fall': P = track(p, [[0.1, POSES.STAND], [0.25, POSES.KNEEL2], [0.4, POSES.LIE]]); if (p > 0.4) eyes = 0; break;
     case 'lie': case 'sleep': P = { ...POSES.LIE }; P.hipH += Math.sin(t * 1.5) * 1; if (c.action === 'sleep') ex = 'sleeping'; else eyes = 0.0; break;
-    case 'sit': P = { ...POSES.SIT, body: -4 }; breathe(); break;
+    case 'sit': P = { ...POSES.SIT, body: -1 }; breathe(); break;
     case 'get_up': P = track(p, [[0.05, POSES.LIE], [0.25, POSES.SIT], [0.45, POSES.KNEEL1], [0.7, POSES.STAND]]); eyes = p < 0.05 ? 0 : 1; break;
     case 'kneel': P = track(p, [[0, POSES.STAND], [0.2, POSES.KNEEL1]]); break;
-    case 'shock': { const k = ease(seg(p, 0.05, 0.18)); P = blend(POSES.STAND, POSES.SHOCK, k); P.hipH += Math.sin(seg(p, 0.05, 0.25) * Math.PI) * 30; ex = c.expression || 'shocked'; break; }
-    case 'scared': P = { ...POSES.STAND, body: -8, tA: -18, sA: 34, tB: -8, sB: 26, hipH: 70, uA: -130, fA: -70, uB: 120, fB: 60 }; x += Math.sin(t * 45) * 2.2; ex = c.expression || 'scared'; break;
-    case 'talk': P = { ...POSES.STAND }; P.uA = -35 + 22 * Math.sin(dt * 5); P.fA = -50 + 15 * Math.sin(dt * 7); breathe(); talking = true; break;
+    case 'shock': { const k = ease(seg(p, 0.05, 0.18)); P = blend(POSES.STAND, POSES.SHOCK, k); P.hipH += Math.sin(seg(p, 0.05, 0.25) * Math.PI) * 30; ex = c.expression || 'shocked'; if (window.HUMAN_ON()) { P.uA = lerp(8, -128, k); P.fA = lerp(-12, -34, k); P.uB = lerp(-8, 128, k); P.fB = lerp(-12, 34, k); } break; }
+    case 'scared': P = { ...POSES.STAND, body: -2, tA: -18, sA: 34, tB: -8, sB: 26, hipH: 70, uA: -130, fA: -70, uB: 120, fB: 60 }; x += Math.sin(t * 45) * 2.2; ex = c.expression || 'scared'; break;
+    case 'talk': P = { ...POSES.STAND }; P.uA = -35 + 22 * Math.sin(dt * 5); P.fA = -50 + 15 * Math.sin(dt * 7); if (window.HUMAN_ON()) { P.uA = 4 + 9 * Math.sin(dt * 2.3); P.fA = -88 + 20 * Math.sin(dt * 3.4 + 1); P.uB = -8 + 4 * Math.sin(dt * 1.9); } breathe(); talking = true; break;
+    case 'phone_call': P = { ...POSES.STAND, uA: -49, fA: -138, lA: [31, 50], fB: -20 }; breathe(); talking = c.expression !== 'shocked' && Math.sin(dt * 1.7) > -.3; break;
     case 'point': P = { ...POSES.STAND, uA: -88, fA: -4 }; breathe(); break;
-    case 'cry': P = { ...POSES.STAND, body: 10, uA: -150, fA: -110, uB: 150, fB: 110, hipH: 77 }; P.body += Math.sin(t * 9) * 2; ex = 'sad'; break;
+    case 'cry': P = { ...POSES.STAND, body: 4, uA: -150, fA: -110, uB: 150, fB: 110, hipH: 77 }; P.body += Math.sin(t * 9) * 1; if (window.HUMAN_ON()) P = { ...POSES.STAND, body: 3 + Math.sin(t * 8) * .8, uA: 13, fA: 148, uB: -6, fB: -14, hipH: 79 }; ex = 'sad'; break;
     case 'look_back': P = { ...POSES.STAND }; breathe(); break;
-    case 'cast_spell': P = { ...POSES.STAND, body: -4, uA: lerp(-20, -125, ease(seg(p, 0, 0.2))), fA: -20 }; breathe(); ex = c.expression || 'determined'; break;
+    case 'cast_spell': P = { ...POSES.STAND, body: 0, uA: lerp(-20, -125, ease(seg(p, 0, 0.2))), fA: -20 }; breathe(); ex = c.expression || 'determined'; break;
     case 'appear': P = { ...POSES.STAND }; breathe(); op = ease(seg(p, 0, 0.4)); break;
     case 'vanish': P = { ...POSES.STAND }; breathe(); op = 1 - ease(seg(p, 0.3, 0.75)); break;
+    case 'hug': P = { ...POSES.STAND, uA: -75, fA: -25, uB: -60, fB: -25, body: 2 + Math.sin(t * 3) * 1 }; if (window.HUMAN_ON()) { P.uA = -46; P.fA = -58; P.lA = [40, 34]; P.uB = -20; P.fB = -70; } break;
     case 'falling': P = { ...POSES.STAND, uA: -150 + Math.sin(t * 14) * 20, fA: -30, uB: -130 - Math.sin(t * 14) * 20, fB: -30, tA: -25 + Math.sin(t * 11) * 15, sA: 40, tB: 20 - Math.sin(t * 11) * 15, sB: 40 }; lift = lerp(420, 140, p) + Math.sin(t * 6) * 10; break;
+    case 'swim': P = { ...POSES.STAND, tA: Math.sin(t * 7) * 24, sA: 14, tB: -Math.sin(t * 7) * 24, sB: 14, uA: -100 + Math.sin(t * 3.5) * 14, fA: -8, uB: 20 + Math.sin(t * 3.5) * 25, fB: -15 }; break;
+    case 'tumble': P = { ...POSES.STAND, uA: -140 + Math.sin(t * 12) * 24, fA: -20, uB: 130 - Math.sin(t * 12) * 24, fB: 20, tA: -24, sA: 30, tB: 20, sB: 30 }; break;
     case 'float': P = { ...POSES.STAND, tA: -14, sA: 30, tB: 6, sB: 36, uA: -40, fA: -40, uB: 30 }; lift = 110 + Math.sin(t * 2.6) * 14; break;
     default: P = { ...POSES.STAND }; breathe();
   }
@@ -167,7 +172,9 @@ function actorState(c, sc, t) {
   if (c.action === 'look_back' && p > 0.3) flip = -flip;
   // blink
   if (eyes === 1 && Math.abs(Math.sin(t * 1.7 + x)) > 0.992) eyes = 0.1;
-  return { x, P, flip, ex, eyes, talking, op, lift };
+  const pair = v => Array.isArray(v) ? lerp(v[0], v[1], ease(p)) : v || 0;
+  lift += pair(c.y); const rot = pair(c.rot) + (c.action === 'tumble' ? 400 * ease(seg(p, 0, .7)) : 0);
+  return { x, P, flip, ex, eyes, talking, op, lift, rot, s: c.s || 1, gear: c.gear };
 }
 
 function genie(x, ground, o) {
@@ -532,6 +539,8 @@ const I18N = {
   hi: { part: 'Part', soon: n => `Part ${n} जल्द...`, end: 'समाप्त', follow: 'Follow करें', like: 'Like करें', share: 'Share करें', station: 'स्टेशन', latin: false },
   en: { part: 'Part', soon: n => `Part ${n} coming soon...`, end: 'The End', follow: 'Follow', like: 'Like', share: 'Share', station: 'Station', latin: true },
   de: { part: 'Teil', soon: n => `Teil ${n} kommt bald...`, end: 'Ende', follow: 'Folgen', like: 'Liken', share: 'Teilen', station: 'Bahnhof', latin: true } };
+// Hindi end card by platform: YouTube asks to subscribe and press the bell, Instagram to follow, like and share
+const NEXT_HI = { youtube: ['आगे क्या होता है,', 'देखने के लिए सब्सक्राइब कीजिए'], instagram: ['आगे क्या होता है,', 'देखने के लिए फॉलो कीजिए'] };
 const TX = () => I18N[(window.EP && window.EP.language) || 'hi'] || I18N.hi;
 const SERIAL = () => window.EP && window.EP.total_parts > 1;     // one-video stories show no part label
 
@@ -604,6 +613,7 @@ function foreground(setting, cx, z, t) {
                      : `<rect x="-40" y="-120" width="260" height="120" rx="20" fill="#1a1c26"/>`,
     palace: i => `<ellipse cx="60" cy="-60" rx="180" ry="110" fill="#24461f"/>`,
     cave: i => `<path d="M0 0 L60 -420 L120 0 Z" fill="#120e1e"/>`,
+    mine: i => `<path d="M-40 0 Q0 -260 60 -430 Q130 -250 170 0 Z" fill="#140e0a"/>`,
     sky: i => `<g fill="#ffffff"><circle cx="0" cy="-60" r="120"/><circle cx="140" cy="-40" r="100"/></g>`,
     haveli: i => `<path d="M0 0 L10 -380 M10 -250 L-60 -330 M8 -300 L70 -380" stroke="#07060b" stroke-width="22" stroke-linecap="round"/>`,
     room: i => i % 2 ? `<rect x="0" y="-900" width="140" height="900" fill="#1a1020"/>` : `<rect x="-40" y="-260" width="300" height="260" rx="30" fill="#1d1418"/>`,
@@ -620,11 +630,16 @@ function foreground(setting, cx, z, t) {
 }
 
 function render(t) {
+  { const s0 = sceneAt(t), e0 = window.EP.scenes[s0.i].effects || []; window.FROZEN = 0;      // slow motion / freeze-frame
+    if (e0.includes('slowmo')) t = s0.a + s0.dt * .5;
+    if (e0.includes('freeze') && s0.p > .5) { window.FROZEN = s0.dt - s0.dur * .5; t = s0.a + s0.dur * .5; } }
   const EP = window.EP, S = window.SCENES, sc = sceneAt(t), spec = EP.scenes[sc.i];
-  const set = SETTINGS[spec.setting] || SETTINGS.village;
+  const set = (window.HUMAN_ON() && EP.series_type !== 'horror' && HSETS[spec.setting]) || SETTINGS[spec.setting] || SETTINGS.village;
   // station name board: the latest station scene's card, e.g. "बुरहानपुर"
   window.STATION_NAME = ''; for (let i = 0; i <= sc.i; i++) { const s_ = EP.scenes[i]; if (s_.setting === 'station' && s_.card) window.STATION_NAME = s_.card; }
   L = LIGHT[spec.time] || LIGHT.night;
+  if (window.HUMAN_ON() && EP.series_type !== 'horror') L = { ...L, ...(L.tint > .4 ? { tint: .34, top: '#0d1a4a', bot: '#3f4fa8' } : L.tint > .1 ? { tint: .1, top: '#5a3fa0', bot: '#ff9a5c' } : { top: '#38a9f5', bot: '#c9efff' }) };      // clear, colourful light
+  window.SC = sc; window.SP = spec;
   const cast = Object.fromEntries(EP.cast.map(c => [c.id, c]));
   const fx_ = spec.effects || [];
 
@@ -633,6 +648,7 @@ function render(t) {
     const cm = cast[c.id];
     if (cm.kind === 'ghost' || cm.kind === 'genie') return { id: c.id, ghost: true, tall: true, genie: cm.kind === 'genie', action: c.action, ...ghostState(c, sc, t) };
     if (cm.kind === 'dragon') return { id: c.id, ghost: true, tall: cm.look.age !== 'child', dragon: true, baby: cm.look.age === 'child', look: cm.look, action: c.action, ...dragonState(c, sc, t) };
+    if (cm.kind === 'robot' && cm.look.age === 'child') return { id: c.id, ghost: true, bot: true, baby: true, look: cm.look, action: c.action, ...frogState(c, sc, t) };
     if (cm.kind === 'frog') return { id: c.id, ghost: true, frog: true, look: cm.look, action: c.action, ...frogState(c, sc, t) };
     const a = { id: c.id, look: cm.kind === 'wizard' ? { ...cm.look, hair: 'wizhat' } : cm.look, robot: cm.kind === 'robot',
       fairy: cm.kind === 'fairy', wizard: cm.kind === 'wizard', action: c.action, stone: stoneK(c, sc), ...actorState(c, sc, t) };
@@ -646,9 +662,10 @@ function render(t) {
     return a;
   });
   // characters in one scene always stand close enough to stay big on screen (max ~320 px apart: a vertical frame is narrow)
-  if (actors.length > 1) {
+  window.ACT = Object.fromEntries(actors.map(a => [a.id, a]));
+  if (actors.length > 1 && !spec.view) {
     const xs = actors.map(a => a.x), mid = (Math.min(...xs) + Math.max(...xs)) / 2, spread = Math.max(...xs) - Math.min(...xs);
-    if (spread > 260) for (const a of actors) a.x = mid + (a.x - mid) * 260 / spread;
+    const far_ = window.HUMAN_ON() && actors.every(a => !a.ghost) && actors.length < 3 ? 205 : 260; if (spread > far_) for (const a of actors) a.x = mid + (a.x - mid) * far_ / spread;
   }
   const focus = actors.find(a => a.id === spec.focus) || actors[0];
   const avgX = actors.length ? actors.reduce((s, a) => s + a.x, 0) / actors.length : 1080;
@@ -675,26 +692,40 @@ function render(t) {
     case 'orbit': cx = fX + Math.sin(sc.p * Math.PI - Math.PI / 2) * 260; cy = GROUND - 170; z = 1.7 + 0.15 * Math.sin(sc.p * Math.PI); break;
     default: cx = fX + 10; cy = GROUND - 150; z = lerp(1.55, 1.72, k);
   }
+  const HU = window.HUMAN_ON(), hum = focus && !focus.ghost && !focus.robot && focus.look ? focus : null;
+  const camP = HU && sc.i === S.length - 1 ? clamp(sc.dt / Math.max(1.5, sc.dur - 2.9)) : sc.p, kg = HU ? glide(camP) : k;      // the last move finishes before the end card
+  if (HU && hum) [cx, cy, z] = humanCam(spec.camera, hum, avgX, kg, camP, sc.i % 2 ? 1 : -1);
+  if (HU && hum && (spec.props || []).length && !['close', 'crash_zoom'].includes(spec.camera)) { z = Math.min(z, 2.3); cy = Math.min(cy, GROUND - 170); }
   // big dragons: frame the head (and the fire), not the belly
   if (focus && focus.dragon && !focus.baby && spec.camera !== 'close') { cy = Math.min(cy, GROUND - focus.lift - 300); z = Math.min(z, 1.55); cx = focus.x + 170 * focus.flip; }
   // dialogue: the camera moves in on whoever is speaking (over-the-shoulder style)
   const spk = actors.find(a => a.id === spec.speaker);
-  const talkShot = spk && ['medium', 'wide', 'follow', 'pan'].includes(spec.camera);
-  if (talkShot) { const side = sc.i % 2 ? 1 : -1; cx = lerp(spk.x + side * 140, spk.x + side * 40, k); cy = GROUND - 175; z = lerp(1.95, 2.3, k); }
+  const company = HU && (actors.length > 1 || (spec.props || []).length > 0);      // someone or something else must stay visible
+  const talkShot = spk && !(company && !spk.ghost) && ['medium', 'wide', 'follow', 'pan'].includes(spec.camera);
+  if (talkShot) { const side = sc.i % 2 ? 1 : -1; cx = lerp(spk.x + side * 140, spk.x + side * 40, k); cy = GROUND - 175; z = lerp(1.95, 2.3, k); if (HU && !spk.ghost && !spk.robot) { cx = lerp(spk.x + side * 70, spk.x - side * 12, kg); cy = GROUND - faceY(spk) + lerp(74, 44, kg); z = lerp(2.7, 4.4, kg); } }
   // camera roll: every move carries a slow tilt so no shot is ever flat; orbit swings, tense scenes lean
   const sgn = sc.i % 2 ? 1 : -1;
-  const ROLL = { orbit: lerp(-5, 5, k), dolly: lerp(-2.5, 2.5, k) * sgn, crane_up: lerp(0, -3.5, k) * sgn, crane_down: lerp(4, 0, k) * sgn,
-    zoom_in: lerp(0, 2.5, k) * sgn, zoom_out: lerp(-3, 0, k) * sgn, pan: lerp(-1.8, 1.8, k), close: 1.5 * sgn, crash_zoom: 3 * sgn * easeOut(seg(sc.p, 0.02, 0.22)),
+  const ROLL = { orbit: lerp(-2, 2, k), dolly: lerp(-1, 1, k) * sgn, crane_up: lerp(0, -1.5, k) * sgn, crane_down: lerp(1.5, 0, k) * sgn,
+    zoom_in: lerp(0, 1, k) * sgn, zoom_out: lerp(-1.2, 0, k) * sgn, pan: lerp(-.8, .8, k), close: .6 * sgn, crash_zoom: 1.5 * sgn * easeOut(seg(sc.p, 0.02, 0.22)),
     follow: Math.sin(t * 1.3) * 1.2, wide: lerp(-1, 1, k) * sgn };
   let rot = talkShot ? lerp(2, 0.5, k) * sgn : (ROLL[spec.camera] ?? lerp(-1.2, 1.2, k) * sgn);
-  if (fx_.some(e => ['shake', 'heartbeat', 'red_flash'].includes(e))) rot += 3 * Math.sin(sc.p * Math.PI);
+  if (fx_.some(e => ['shake', 'heartbeat', 'red_flash'].includes(e))) rot += 1.2 * Math.sin(sc.p * Math.PI);
+  if (['ocean', 'liner_sea'].includes(spec.setting)) { const st = spec.time === 'night' && spec.weather === 'rain'; rot += Math.sin(t * 1.15) * (st ? 5 : 1.4); }      // the horizon rocks as if the camera floated too
   // keep everyone in frame (except in close-ups)
-  const HERO = ['phone_viral', 'tv_news', 'rocket', 'trophy', 'magic_lamp', 'treasure', 'car'];
+  const HERO = ['phone_viral', 'tv_news', 'rocket', 'trophy', 'magic_lamp', 'treasure', 'car', 'campfire', 'rockfall', 'tent', 'hospital_bed', 'door'];
   const heroX = (spec.props || []).filter(p => HERO.includes(p.type)).map(p => sx(p.x));
   if (!talkShot && actors.length + heroX.length > 1 && !['close', 'crash_zoom'].includes(spec.camera)) {
     const xs = actors.map(a => a.x).concat(heroX), lo = Math.min(...xs), hi = Math.max(...xs);
-    z = Math.max(Math.min(z, 1080 / (hi - lo + 340)), 1.7); cx = (lo + hi) / 2;
+    const fit = 1080 / (hi - lo + (HU ? 215 : 340)); if (HU && hum) {       // two or more people: still a real camera move, ending as close as everybody fits
+      const out = ['zoom_out', 'crane_up'].includes(spec.camera), kk = out ? 1 - kg : kg, side = sc.i % 2 ? 1 : -1; z = lerp(.68, 1, kk) * Math.min(fit, 3.7);
+      cx = (lo + hi) / 2 + lerp(-120, 0, kk) * side + (focus.x - (lo + hi) / 2) * .16 * kk; cy = smin(cy, GROUND - lerp(230, 165, kk)); }
+    else { z = Math.max(Math.min(z, fit), Math.min(1.7, fit)); cx = (lo + hi) / 2; }
+    
   }
+  if (spec.view) { const v = spec.view, w = v.length > 3 ? v.slice(3) : [v[0], v[1], v[2] * 1.07]; cx = lerp(v[0], w[0], k); cy = lerp(v[1], w[1], k); z = lerp(v[2], w[2], k); }   // framing fixed by the writer
+  if (HU && hum && spec.bubble && spec.bubble.text && !spec.view) {       // leave room between the title and the head for the bubble
+    const th = spec.bubble.kind === 'think', b_ = clamp(1.5 / z + .3, .55, 1.1) * (th ? .72 : 1), w_ = actors.find(a => a.id === spec.bubble.by && !a.ghost && a.P) || hum;
+    cy = smin(cy, GROUND - faceY(w_) - 34 - (th ? 200 : 150) * b_ + 530 / z); }
   z *= 1 + 0.09 * (1 - easeOut(seg(sc.dt, 0, 0.35)));              // punch-in on every cut
   // transitions into every new scene, in rotation: whip-pan, spin-zoom, vertical whip
   const whip = sc.i > 0 ? 1 - easeOut(seg(sc.dt, 0, sc.i % 3 === 1 ? 0.32 : 0.22)) : 0;
@@ -702,15 +733,16 @@ function render(t) {
   if (tr === 0) cx += whip * sgn * 420 / z;
   else if (tr === 1) { rot += whip * 16 * sgn; z *= 1 + 0.35 * whip; }
   else cy += whip * 380 / z;
-  cx += Math.sin(t * 0.7) * 8; cy += Math.cos(t * 0.9) * 6;           // handheld drift
+  { const hh = HU ? Math.min(1, 2 / z) : 1; cx += Math.sin(t * 0.7) * 8 * hh; cy += Math.cos(t * 0.9) * 6 * hh; }           // handheld drift
   const half = 540 / z; cx = clamp(cx, WORLD_L + half, WORLD_R - half);
   const shake = fx_.includes('shake') ? 9 * (1 - seg(sc.p, 0.2, 1) * .6) : 0;
   const cam = `translate(${540 + Math.sin(t * 41) * shake} ${960 + Math.cos(t * 33) * shake}) rotate(${rot}) scale(${z}) translate(${-cx} ${-cy})`;
 
   // ---- draw
   let g = `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L.top}"/><stop offset="1" stop-color="${L.bot}"/></linearGradient>
-    <radialGradient id="vig" cx=".5" cy=".47" r=".78"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="${set.spooky ? .82 : .55}"/></radialGradient>
-    <filter id="farblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="${(2 + z) .toFixed(1)}"/></filter>
+    <radialGradient id="vig" cx=".5" cy=".47" r=".78"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="${HU && !set.spooky ? .3 : set.spooky ? .82 : .55}"/></radialGradient>
+    <filter id="farblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="${(HU ? .6 + z * .5 : 2 + z).toFixed(3)}"/></filter>
+    <filter id="dof" x="0" y="0" width="100%" height="100%"><feGaussianBlur stdDeviation="${(.42 * ease(seg(z, 1.7, 5))).toFixed(3)}"/></filter>
     <filter id="fgblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
     <filter id="stoneF"><feColorMatrix type="saturate" values="${(1 - Math.max(0, ...actors.map(a => a.stone || 0))).toFixed(2)}"/><feComponentTransfer><feFuncR type="linear" slope=".85" intercept=".08"/><feFuncG type="linear" slope=".85" intercept=".08"/><feFuncB type="linear" slope=".9" intercept=".1"/></feComponentTransfer></filter>
     <filter id="whipblur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="${tr === 0 ? (whip * 38).toFixed(1) + ' 0' : tr === 1 ? (whip * 14).toFixed(1) : '0 ' + (whip * 34).toFixed(1)}"/></filter></defs>
@@ -720,14 +752,17 @@ function render(t) {
     g += moon(800 - (cx - 1080) * 0.05, 330);
   }
   if (!set.interior && spec.time === 'dusk') g += `<circle cx="${760 - (cx - 1080) * 0.05}" cy="900" r="260" fill="#ffcf7a" opacity=".45"/>`;
-  g += `<g ${whip > 0.04 ? 'filter="url(#whipblur)"' : ''}><g transform="${cam}">`;
+  g += `<g ${whip > 0.04 ? 'filter="url(#whipblur)"' : ''}><g transform="${cam}">`; if (HU) document.getElementById('s').style.filter = EP.series_type === 'horror' ? '' : 'saturate(1.32) contrast(1.05)';
+  // depth: when the camera moves in or sideways, the walls behind move less than the people (feet stay on the same ground line)
+  const deep = HU && !spec.view && !(spec.props || []).length && hum, dz = deep ? 1 - .1 * clamp((z - 1.4) / 4) : 1, dx = deep ? (cx - (focus ? focus.x : cx)) * .22 : 0;
   if (set.far) g += `<g transform="translate(${(cx - 1080) * 0.45} ${(cy - 1300) * 0.3})" filter="url(#farblur)">${set.far(t)}</g>`;
-  g += set.near(t);
+  const dof = HU && !spec.view && hum ? 1 : 0;            // close shots: the room behind goes soft, the face stays sharp
+  g += `<g transform="translate(${cx + dx} ${GROUND}) scale(${dz}) translate(${-cx} ${-GROUND})" ${dof > 0 ? 'filter="url(#dof)"' : ''}>${set.near(t)}</g>`;
   for (const pr of spec.props || []) if (PROPS[pr.type]) {
     let px = sx(pr.x);
     if (['magic_lamp', 'treasure', 'candle', 'rock', 'campfire', 'trophy', 'phone_viral', 'tv_news'].includes(pr.type))
       for (const a of actors) if (Math.abs(a.x - px) < 110) px = a.x + (px >= a.x ? 110 : -110);
-    g += PROPS[pr.type](px, t);
+    g += `<g data-k="${pr.type}">${PROPS[pr.type](px, t)}</g>`;
   }
   if (!set.interior && (spec.weather === 'fog' || set.spooky)) g += fogLayer(t);   // fog behind the actors
   if (MAGIC_PLACES.includes(spec.setting) || EP.series_type === 'magic') g += magicDust(t);
@@ -737,17 +772,21 @@ function render(t) {
   // people first, ghosts on top
   for (const a of actors.filter(a => !a.ghost)) {
     if (a.wizard) g += staff(a.x, GROUND, a.flip, t, a.action === 'cast_spell' ? seg(sc.p, 0.1, 0.3) : 0);
-    if (a.lift) g += `<ellipse cx="${a.x}" cy="${GROUND + 4}" rx="${40 - a.lift * .1}" ry="8" fill="#000" opacity=".15"/>`;
+    if (a.lift && !['ocean', 'underwater', 'liner_sea', 'under_keel'].includes(spec.setting)) g += `<ellipse cx="${a.x}" cy="${GROUND + 4}" rx="${40 - a.lift * .1}" ry="8" fill="#000" opacity=".15"/>`;
     if (a.fairy) g += `<ellipse cx="${a.x}" cy="${GROUND - a.lift - 110}" rx="120" ry="150" fill="#ffd6fb" opacity="${.18 + .06 * Math.sin(t * 3)}"/>`;
     if (['appear', 'vanish'].includes(a.action) && sc.p < 0.8) g += spellBurst(a.x, GROUND - a.lift - 110, t, sc.p);
-    const body = person(a.x, GROUND - a.lift, a.stone > .5 ? POSES.STAND : a.P, a.look, { flip: a.flip, ex: a.stone > .5 ? 'neutral' : a.ex, eyes: a.stone > .5 ? 0.6 : a.eyes,
-      talking: a.talking && !a.stone, t, cold: set.cold && !a.robot, robot: a.robot, wings: a.fairy, wand: a.fairy, robe: a.wizard, noShadow: !!a.lift, opacity: a.op });
+    let body = person(a.x, GROUND - a.lift, a.stone > .5 ? POSES.STAND : a.P, a.look, { flip: a.flip, ex: a.stone > .5 ? 'neutral' : a.ex, eyes: a.stone > .5 ? 0.6 : a.eyes, action: a.action, seed: a.seed, turn: a.turn,
+      talking: a.talking && !a.stone, t, cold: set.cold && !a.robot, robot: a.robot, wings: a.fairy, wand: a.fairy, robe: a.wizard, noShadow: !!a.lift || (!!a.gear && !CARRY.includes(a.gear)) || !!set.front, opacity: a.op, gear: a.gear });
+    if (a.rot || (a.s && a.s !== 1)) body = `<g transform="translate(${a.x} ${GROUND - a.lift - 100}) rotate(${a.rot || 0}) scale(${a.s || 1}) translate(${-a.x} ${-(GROUND - a.lift - 100)})">${body}</g>`;
+    body = `<g data-k="${a.id}">${body}</g>`;
     g += a.stone ? `<g filter="url(#stoneF)">${body}</g>` + (a.stone < 1 ? spellBurst(a.x, GROUND - 120, t, sc.p) : '') : body;
     if (a.fairy) for (let i = 0; i < 6; i++) { const f = (t * .9 + i / 6) % 1; g += sparkle(a.x - a.flip * (30 + f * 160), GROUND - a.lift - 60 + f * 90 + Math.sin(t * 4 + i) * 12, 9 * (1 - f) + 3, '#fff6b0', t * 120 + i * 40); }
     if (set.cold && a.eyes > 0.3 && Math.abs(a.P.body) < 25) g += breath(a.x + 30 * a.flip, GROUND - a.P.hipH - 82, t, a.flip);
   }
-  for (const a of actors.filter(a => a.ghost)) g += a.frog ? frog(a.x, GROUND, a, a.look, t) : a.dragon ? dragon(a.x, GROUND, a, a.look, t) : a.genie ? genie(a.x, GROUND, { t, flip: a.flip, opacity: a.op })
+  for (const a of actors.filter(a => a.ghost)) g += a.bot ? claudeBot(a.x, GROUND, a, t) : a.frog ? frog(a.x, GROUND, a, a.look, t) : a.dragon ? dragon(a.x, GROUND, a, a.look, t) : a.genie ? genie(a.x, GROUND, { t, flip: a.flip, opacity: a.op })
                                                          : ghost(a.x, GROUND, { t, flip: a.flip, opacity: a.op, eyes: a.eyes });
+  for (const pr of spec.props || []) if (typeof FRONT_PROPS !== 'undefined' && FRONT_PROPS[pr.type]) g += `<g data-k="${pr.type}">${FRONT_PROPS[pr.type](sx(pr.x), t)}</g>`;
+  if (set.front) g += set.front(t);
   // spells: glitter at the raised hand
   for (const a of actors.filter(a => a.action === 'cast_spell' && !a.ghost)) {
     const o = a.wizard ? staffTip(a) : { x: a.x + (a.fairy ? 70 : 95) * a.flip, y: GROUND - a.lift - a.P.hipH - (a.fairy ? 160 : 150) };
@@ -772,11 +811,11 @@ function render(t) {
       // never above the title plate (screen y ~360): clamp in world units
       const topY = cy + (420 - 960) / z + (think ? 115 : 80) * bs;
       g += think
-        ? thought(bx, Math.max(GROUND - (who.lift || 0) - (who.frog ? 230 : who.baby ? 340 : who.dragon ? 560 : who.ghost ? 440 : 345), topY), spec.bubble.text, bk * bs, bw, (who.x - bx) / Math.max(bs, .3), t)
+        ? thought(bx, Math.max(GROUND - (who.lift || 0) - (who.frog ? 230 : who.baby ? 340 : who.dragon ? 560 : who.ghost ? 440 : 345), topY), spec.bubble.text, bk * bs, bw, (who.x + (HU && who.P ? 46 : 0) - bx) / Math.max(bs, .3), t)
         : bubble(bx, Math.max(GROUND - (who.lift || 0) - (who.frog ? 220 : who.baby ? 320 : who.dragon ? 540 : who.ghost ? 430 : 330), topY), spec.bubble.text, bk * bs, bw); }
   }
   g += `</g>`;
-  g += foreground(spec.setting, cx, z, t) + `</g>`;
+  g += (HU && (z > 2.6 || spec.view) ? '' : foreground(spec.setting, cx, z, t)) + `</g>`;
   if (!set.interior) g += godRays(t, spec.time);
 
   // ---- screen overlays
@@ -792,38 +831,50 @@ function render(t) {
     g += sparkle(x, y, 6 + rnd(i + 9) * 10, ['#fff6b0', '#ff9ff3', '#7fd8ff'][i % 3], t * 60 + i * 40).replace('<path', `<path opacity="${0.4 + 0.6 * Math.abs(Math.sin(t * 3 + i))}"`);
   }
   if (fx_.includes('lightning')) for (const lp of [0.12, 0.55]) if (sc.p > lp && sc.p < lp + 0.1 / sc.dur) g += `<rect width="1080" height="1920" fill="#fff" opacity=".7"/>`;
-  g += grade(spec.time) + grain(t);
+  if (fx_.includes('fireworks')) g += fireworks(t);
+  if ((spec.effects || []).includes('confetti')) g += confetti(t);
+  if (window.FROZEN > 0) g += `<rect x="16" y="16" width="1048" height="1888" fill="none" stroke="#fff" stroke-width="32"/><rect width="1080" height="1920" fill="#fff" opacity="${.9 * (1 - seg(window.FROZEN, 0, .25))}"/>`;
+  if (HU) { paperLayer(t); g += `<rect width="1080" height="1920" fill="${spec.time === 'night' ? '#2a3f9a' : '#ffb347'}" opacity="${spec.time === 'night' ? .05 : .04}"/>`; }
+  g += grade(spec.time) + (HU ? '' : grain(t));
   g += `<rect width="1080" height="1920" fill="url(#vig)"/>`;
 
   // title, cards, headline
-  if (!window.THUMB) g += titleBlock(EP, t);
+  if (!window.THUMB && EP.show_title !== false) g += titleBlock(EP, t);
   if (!window.THUMB) g += watermark(t);
+  if (fx_.includes('helmet_cam')) g += `<g stroke="#fff" stroke-width="10" fill="none" opacity=".9"><path d="M70 480 V390 H160 M920 390 H1010 V480 M70 1300 V1390 H160 M920 1390 H1010 V1300"/></g><circle cx="120" cy="450" r="18" fill="#ff2a2a" opacity="${t % 1 < .6 ? 1 : .15}"/><text x="152" y="467" font-size="48" fill="#fff" font-family="Consolas,monospace" font-weight="700">REC</text>`;
   if (spec.headline) {
     const hk = easeOut(seg(sc.dt, 0.1, 0.5));
     g += `<g transform="translate(${lerp(-1080, 0, hk)} 0)"><rect x="40" y="380" width="190" height="64" fill="#e63946" stroke="${INK}" stroke-width="4"/><text x="135" y="424" font-size="34" fill="#fff" text-anchor="middle" font-family="sans-serif">BREAKING</text>
       <rect x="230" y="380" width="810" height="64" fill="#fff" stroke="${INK}" stroke-width="4"/><text x="250" y="425" font-size="36" fill="${INK}">${spec.headline}</text></g>`;
   }
-  if (spec.card && sc.dt < 1.7) {
-    const ck = back(seg(sc.dt, 0, .35)), co = 1 - seg(sc.dt, 1.3, 1.7), w = Math.max(320, [...spec.card].length * 34);
+  if (spec.card && (sc.dt < 1.7 || EP.buttons === false)) {
+    const ck = back(seg(sc.dt, 0, .35)), co = EP.buttons === false ? 1 : 1 - seg(sc.dt, 1.3, 1.7), w = Math.max(320, [...spec.card].length * 34);
     g += `<g transform="translate(540 520) scale(${ck})" opacity="${co}"><rect x="${-w / 2}" y="-62" width="${w}" height="100" rx="20" fill="#ffd23f" stroke="${INK}" stroke-width="5"/>
       <text y="8" font-size="56" fill="${INK}" text-anchor="middle">${spec.card}</text></g>`;
   }
   const T = S[S.length - 1], endK = seg(t, T - 3.1, T - 2.5);
+  // end card: the channel's logo (it carries the channel name) stands where "The End" used to be, the buttons come below it
+  const logoOn = endK > 0 && !EP.end_text && !window.COVER && !window.THUMB, lang_ = EP.language === 'de' ? 'de' : EP.language === 'en' ? '' : 'hi';
+  for (const l of ['hi', 'de']) { const im = document.getElementById('logo_' + l); if (im) { const on = logoOn && l === lang_; im.style.opacity = on ? endK : 0; im.style.transform = `scale(${on ? Math.max(.01, back(endK)) * (1 + .012 * Math.sin(t * 3)) : 1})`; } }
   if (endK > 0) {
     const more = EP.part < EP.total_parts;
-    g += `<rect width="1080" height="1920" fill="#0b1026" opacity="${0.88 * endK}"/><g transform="translate(540 760) scale(${back(endK)})" opacity="${endK}">
-      <text font-size="${more ? 104 : 120}" fill="#ffd23f" text-anchor="middle" stroke="#000" stroke-width="9" paint-order="stroke">${more ? TX().soon(EP.part + 1) : TX().end}</text></g>`;
+    const next = more && NEXT_HI[EP.platform], yt = EP.platform === 'youtube';
+    g += `<rect width="1080" height="1920" fill="#0b1026" opacity="${(EP.buttons === false ? 0.3 : 0.88) * endK}"/><g transform="translate(540 ${more && logoOn && lang_ ? 1460 : 760}) scale(${back(endK)})" opacity="${endK}">
+      <text font-size="${more ? 104 : EP.end_text ? Math.min(120, 1650 / [...EP.end_text].length) : 120}" fill="#ffd23f" text-anchor="middle" stroke="#000" stroke-width="9" paint-order="stroke">${next ? '' : more ? TX().soon(EP.part + 1) : (EP.end_text || (logoOn && lang_ ? '' : TX().end))}</text></g>`;
+    if (next) next.forEach((l, i) => { const nk = back(seg(t, T - 2.7 + i * .25, T - 2.3 + i * .25)); if (nk > 0) g += `<g transform="translate(540 ${1440 + i * 104}) scale(${nk})"><text font-size="${i ? 72 : 80}" fill="${i ? '#fff' : '#ffd23f'}" text-anchor="middle" stroke="#000" stroke-width="9" paint-order="stroke">${l}</text></g>`; });
     // three action buttons pop in one after another: Follow, Like, Share
     const icons = {
+      subscribe: `<rect x="-52" y="-37" width="104" height="74" rx="20" fill="#fff"/><path d="M-15 -20 L23 0 L-15 20Z" fill="#e60023"/>`,
       follow: `<path d="M0 -34 C-22 -34 -30 -16 -30 2 L-30 18 L-40 30 L40 30 L30 18 L30 2 C30 -16 22 -34 0 -34Z" fill="#fff"/><circle cy="40" r="9" fill="#fff"/>`,
       like: `<path d="M-36 -2 h16 v40 h-16z M-14 38 V-2 L6 -36 C12 -44 24 -38 20 -26 L14 -8 H36 C44 -8 48 0 46 8 L38 32 C36 38 32 40 26 40 Z" fill="#fff"/>`,
       share: `<g transform="rotate(-20)"><path d="M-44 -6 L44 -40 L14 42 L2 8 Z" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/>
         <path d="M2 8 L44 -40" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g>` };   // Instagram-style paper plane
-    [['follow', TX().follow, '#e63946'], ['like', TX().like, '#2f6bff'], ['share', TX().share, '#1fa95b']].forEach(([k, label, col], i) => {
+    const btns = yt ? [['subscribe', 'Subscribe करें', '#e60023'], ['follow', 'बेल दबाएँ', '#f5a300']] : [['follow', TX().follow, '#e63946'], ['like', TX().like, '#2f6bff'], ['share', TX().share, '#1fa95b']];
+    if (EP.buttons !== false) btns.forEach(([k, label, col], i) => {
       const bk = seg(t, T - 2.6 + i * 0.28, T - 2.2 + i * 0.28);
       if (bk <= 0) return;
-      const x = 540 + (i - 1) * 320, pulse = 1 + 0.06 * Math.sin(t * 9 + i);
-      g += `<g transform="translate(${x} 1060) scale(${back(bk) * pulse})"><circle r="98" fill="${col}" stroke="#fff" stroke-width="8"/>${icons[k]}
+      const x = 540 + (i - (btns.length - 1) / 2) * (yt ? 400 : 320), pulse = 1 + 0.06 * Math.sin(t * 9 + i);
+      g += `<g transform="translate(${x} ${logoOn && lang_ ? 1130 : 1060}) scale(${back(bk) * pulse})"><circle r="98" fill="${col}" stroke="#fff" stroke-width="8"/>${icons[k]}
         <text y="170" font-size="46" fill="#fff" text-anchor="middle" stroke="#000" stroke-width="6" paint-order="stroke">${label}</text></g>`;
     });
   }

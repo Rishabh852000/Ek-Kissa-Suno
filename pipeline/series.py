@@ -21,24 +21,27 @@ SeriesType = Literal["true_story", "magic", "trending", "horror"]
 
 # ---------------------------------------------------------------- episode format (what the AI writes)
 Color = Literal["red", "orange", "yellow", "green", "teal", "blue", "navy", "purple", "pink", "brown", "black", "white", "grey", "maroon"]
-Setting = Literal["mountain_snow", "city", "village", "haveli", "room", "forest", "office", "palace", "magic_forest", "station", "train", "cave", "sky", "plane", "hospital"]
+Setting = Literal["mountain_snow", "city", "village", "haveli", "room", "forest", "office", "palace", "magic_forest", "station", "train", "cave", "sky", "plane", "hospital", "mine", "sea", "deep", "galley", "ship_toilet", "air_room", "murky", "chamber", "beach", "hill", "route", "ocean", "underwater", "ship_cabin", "port", "seamap", "liner_sea", "liner_deck", "under_keel"]
 Action = Literal["stand", "walk", "run", "talk", "point", "shock", "scared", "fall", "lie", "sleep", "sit", "get_up", "kneel", "cry",
-                 "look_back", "cast_spell", "appear", "float", "approach", "vanish", "stone", "falling"]
+                 "look_back", "phone_call", "cast_spell", "appear", "float", "approach", "vanish", "stone", "falling", "hug", "swim", "tumble", "hammer"]
 Expression = Literal["neutral", "happy", "sad", "scared", "shocked", "angry", "determined", "sleeping"]
-Effect = Literal["shake", "lightning", "flicker", "heartbeat", "red_flash", "darkness", "sparkles", "magic_burst", "spell_beam", "transform", "magic_circle", "portal", "glow"]
-PropType = Literal["tree", "dead_tree", "car", "lamp_post", "tent", "rock", "campfire", "candle", "magic_lamp", "treasure", "phone_viral", "tv_news", "trophy", "rocket", "crystal_ball", "magic_book", "potion", "magic_mirror", "magic_gem", "airplane", "airplane_crash", "river", "hospital_bed"]
+Effect = Literal["shake", "lightning", "flicker", "heartbeat", "red_flash", "darkness", "sparkles", "magic_burst", "spell_beam", "transform", "magic_circle", "portal", "glow", "confetti", "fireworks", "freeze", "slowmo", "helmet_cam"]
+PropType = Literal["tree", "dead_tree", "car", "lamp_post", "tent", "rock", "campfire", "candle", "magic_lamp", "treasure", "phone_viral", "tv_news", "trophy", "rocket", "crystal_ball", "magic_book", "potion", "magic_mirror", "magic_gem", "airplane", "airplane_crash", "river", "hospital_bed", "cake", "cake_blown", "cake_cut", "balloons", "gift_box", "banner", "phone", "laptop", "wall_clock", "sofa", "cake_small", "door", "rockfall", "tug", "coast", "crew12", "big_wave", "sinking", "candles11", "wreck", "cutaway", "depth", "dive_ship", "capsize", "mattress", "light", "light_off", "crabs", "arrows", "cola", "wife_thought", "hand", "grip", "certificate", "rockface", "hot_sun", "bullock_cart", "bicycle", "wife_photo", "manjhi_photo", "stamp", "year_counter", "broken_pot", "width_arrow", "raft", "cargo_ship", "torpedo", "ship_sinking", "uboat", "freighter", "plane", "boat_far", "boat_near", "boat_big", "storm_wave", "supplies", "supplies_empty", "rain_sheet", "fish_rack", "plank", "tie_rope", "fishing", "shark_catch", "shark_fins", "gull", "hook", "nail_hook", "day_counter", "wave_shirt", "green_water", "medal", "navy_manual", "weight_scale", "olympic", "titanic", "britannic", "liner_sink", "warship", "iceberg", "lifeboat", "mine_blast", "stern_prop", "rescue_ship", "three_ships", "deck_boat", "xray"]
 
 
 class Look(BaseModel):
     gender: Literal["male", "female"]
     age: Literal["child", "young", "adult", "old"]
     skin: Literal["light", "medium", "dark"]
-    hair: Literal["short", "long", "bun", "bald", "cap", "beanie", "turban", "crown"]
+    hair: Literal["short", "long", "bun", "bald", "cap", "beanie", "turban", "crown", "curly", "messy", "helmet", "veil", "skullcap"]
     outfit: Color
     pants: Color
     mustache: bool
     beard: bool
     glasses: bool
+    clothes: Optional[Literal["shirt", "tshirt", "suit", "vest", "hoodie", "kurta", "waistcoat", "saree", "sweater", "dress"]] = Field(None, description="what they wear; must fit the person, country and year of the story")
+    beard_style: Optional[Literal["stubble", "short", "full", "long", "goatee"]] = Field(None, description="only with beard = true")
+    hair_color: Optional[str] = Field(None, description="hex colour like '#8a5a2b' for blond/brown/grey hair; null = black, or white for old people")
 
 
 class CastMember(BaseModel):
@@ -55,6 +58,10 @@ class SceneChar(BaseModel):
     to_x: Optional[float] = Field(description="for walk/run/approach: where they move to (0..1); else null")
     facing: Literal["left", "right", "auto"]
     expression: Expression
+    y: float | list[float] = Field(0.0, description="height above the ground in px, or [start, end]")
+    rot: float | list[float] = Field(0.0, description="turn in degrees, or [start, end]")
+    s: float = Field(1, description="size factor")
+    gear: Optional[Literal["diver", "mask", "chef", "headpot", "hammer", "basket", "lifejacket", "baby"]] = None
 
 
 class Prop(BaseModel):
@@ -86,10 +93,14 @@ class SceneSpec(BaseModel):
     speaker: str = Field("narrator", description="'narrator', or the cast id when the narration is that character speaking in first person")
     mood: Literal["normal", "excited", "happy", "suspense", "whisper", "sad", "angry", "shout", "scary", "wonder"] = Field(
         "normal", description="how the line is spoken: sets the voice's speed, pitch and loudness")
+    view: Optional[list[float]] = Field(None, description="fixed camera [cx, cy, zoom] or [start..., end...] in world px")
+    level: float | list[float] | None = Field(None, description="water height in flooded rooms, px, or [start, end]")
+    must_show: list[str] = Field([], description="every person and object the line names; tools/check_scenes.py proves each is on screen")
 
 
 class Episode(BaseModel):
     language: Literal["hi", "de", "en"] = Field("hi", description="hi = Hindi (YouTube/Instagram); de / en = German / English (TikTok)")
+    style: Literal["human", "classic"] = Field("human", description="human = detailed people with real faces (always use this); classic = the old simple figures")
     series_type: SeriesType
     story_title: str = Field(description="short story name shown on screen, Devanagari, max 18 characters")
     part: int
@@ -109,6 +120,12 @@ class Episode(BaseModel):
     story_so_far: str = Field(description="English summary of everything that happened up to the end of THIS part (for writing the next part)")
     next_part_plan: str = Field(description="English: what happens in the next part (empty if final part)")
     sources: list[str] = Field(description="true_story/trending: where the facts are documented; horror: empty")
+    end_text: Optional[str] = Field(None, description="optional text for the end card instead of समाप्त/Ende")
+    platform: Literal["", "youtube", "instagram"] = Field("", description="Hindi only, set by tools/make_parts.py: decides the end card")
+    buttons: bool = Field(True, description="show Follow/Like/Share on the end card")
+    show_title: bool = Field(True, description="show the story title at the top")
+    captions: bool = Field(True, description="burn in word-by-word captions")
+    banner_text: Optional[str] = Field(None, description="text on the party banner prop")
 
 
 # ---------------------------------------------------------------- memory
@@ -194,6 +211,10 @@ KIT = """ANIMATION KIT (you can only use these building blocks):
   crash_zoom, crane_down or zoom_out for a strong opening.
 - actions (people): stand, walk, run (use to_x), talk (mouth + gestures), point, shock (jump, arms up), scared (trembling crouch),
   fall (collapses), lie, sleep, sit, get_up, kneel, cry, look_back
+- phone_call (holds a phone to the ear and talks; expression shocked = listens in shock)
+- people are drawn in detail (face, beard, wrinkles, clothes with folds): give every person their own look with clothes, beard_style, hair
+  and hair_color that fit their age, job, country and year, so viewers can tell them apart in one glance. The face carries the feeling:
+  put the camera close (close, zoom_in, crash_zoom) on emotional lines, wide only to show the place
 - cast_spell (person raises a hand, glitter swirls from it)
 - cast kinds: person, robot (metal humanoid robot; uses all person actions), ghost (white faceless spirit), genie (friendly blue genie with a turban). person hair 'crown' = king/queen/prince/princess
 - actions (ghost/genie only): appear (fades in), float, approach (use to_x), vanish
@@ -209,12 +230,13 @@ KIT = """ANIMATION KIT (you can only use these building blocks):
 - bubble: tiny speech bubble (max 4 words). card: big time-jump card ("अगली सुबह...", "1996"). headline: news banner (trending only)."""
 
 RULES = {
-    "true_story": """TRUE STORY series: a real, well-documented story from ANYWHERE IN THE WORLD and ANY ERA: ancient, medieval, 1900s or
+    "true_story": """OWNER RULE for every language: only true events, documented facts or science. Never magic, fantasy, fairy tales or horror.
+TRUE STORY series: a real, well-documented story from ANYWHERE IN THE WORLD and ANY ERA: ancient, medieval, 1900s or
 last year (e.g. the Titanic, Apollo 13, the Chilean miners, a famous heist, a lost explorer, an Indian legend of courage).
 Vary country and era: India at most every third story; never two stories in a row from the same country or century.
 Kinds: survival, mystery, heist, crime solved, disaster, rescue, unbelievable coincidence, science/space, sport, history.
 Every fact must be documented (list sources). You may simplify, but never invent names, numbers, quotes or events.
-Pick stories with drama and a twist. The WHOLE story is told in ONE video of at most 3 minutes (total_parts = 1): hook, journey, twist, payoff. Not about private individuals or minors; no graphic violence.""",
+Pick stories with drama and a twist. The story is told in 3-4 parts of 60-75 seconds (total_parts = 3 or 4): hook, journey, twist, payoff; every part but the last ends on an open question. Not about private individuals or minors; no graphic violence.""",
     "magic": """MAGIC series: a brand-new ORIGINAL Indian-flavoured magical story (जादुई कहानी) every time: wishes, a magic lamp
 or genie, enchanted forests, kings and clever village kids, talking animals, enchanted princes, a lesson in kindness or cleverness.
 Invent fresh characters and a fresh plot each time (never retell Aladdin, Alibaba, Panchatantra, Disney or any existing story;
@@ -313,8 +335,8 @@ full of feeling and rhythm:
   never the same mood more than 2 scenes in a row. Build the energy up toward the cliffhanger.
 
 ENDING (not the final part): the LAST scene's narration asks the open question and sends viewers to the next part, e.g.
-"क्या सरू कभी अपनी माँ से मिल पाएगा? जानने के लिए Part 2 ज़रूर देखिए!" (always the English word Part and the next number).
-Final part: end with a warm one-line moral or payoff, then "ऐसी और कहानियों के लिए Follow करें!".
+"क्या सरू कभी अपनी माँ से मिल पाएगा? आगे क्या होता है, देखने के लिए सब्सक्राइब कीजिए!" (YouTube; on Instagram "... फॉलो कीजिए!"). Never "Part 2 देखिए".
+Final part: end with a warm one-line moral or payoff, then "ऐसी और कहानियों के लिए सब्सक्राइब कीजिए!" (Instagram: "फॉलो कीजिए!").
 
 HOOK: scene 1 must stop the scroll in under 2 seconds: start mid-action or with a shocking fact/question
 (e.g. "1996 में एवरेस्ट पर एक आदमी मरा हुआ मान लिया गया... फिर वो खुद चलकर लौटा।"). Never start with "आज हम..." or greetings.

@@ -1,0 +1,1220 @@
+{
+ "language": "de",
+ "series_type": "true_story",
+ "story_title": "Die 33 unter Tage",
+ "part": 1,
+ "total_parts": 1,
+ "is_fiction": false,
+ "youtube_title": "69 Tage 700 Meter unter der Erde ⛏️",
+ "description": "Die wahre Geschichte der 33 Bergleute von Chile: Am 5. August 2010 stürzte die Mine San José ein. Nach 69 Tagen wurden alle gerettet.",
+ "tags": [
+  "wahregeschichte",
+  "chile",
+  "bergleute",
+  "rettung",
+  "die33"
+ ],
+ "hashtags": [
+  "#fyp",
+  "#wahregeschichte",
+  "#chile",
+  "#bergleute",
+  "#rettung",
+  "#fürdich",
+  "#geschichte"
+ ],
+ "instagram_caption": "33 Männer, 700 Meter unter der Erde, 69 Tage gefangen... und alle kamen lebend heraus ⛏️\nHättest du durchgehalten? 👇",
+ "thumb": {
+  "lines": [
+   "69 TAGE",
+   "700 M UNTER",
+   "DER ERDE!"
+  ],
+  "badge": "WAHRE GESCHICHTE",
+  "bg_scene": 3,
+  "face_scene": 8,
+  "face_id": "avalos",
+  "face_expression": "scared"
+ },
+ "cover_scene": 12,
+ "cover_text": "Alle 33 leben!",
+ "story_so_far": "",
+ "next_part_plan": "",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2010_Copiap%C3%B3_mining_accident",
+  "https://www.bbc.com/news/world-latin-america-11533349",
+  "Héctor Tobar: Deep Down Dark (2014)"
+ ],
+ "cast": [
+  {
+   "id": "urzua",
+   "name": "Luis Urzúa",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "medium",
+    "hair": "cap",
+    "outfit": "yellow",
+    "pants": "navy",
+    "mustache": true,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "avalos",
+   "name": "Florencio Ávalos",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "medium",
+    "hair": "cap",
+    "outfit": "orange",
+    "pants": "navy",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "bergmann",
+   "name": "Bergmann",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "medium",
+    "hair": "cap",
+    "outfit": "red",
+    "pants": "brown",
+    "mustache": false,
+    "beard": true,
+    "glasses": false
+   }
+  },
+  {
+   "id": "monica",
+   "name": "Ehefrau",
+   "kind": "person",
+   "look": {
+    "gender": "female",
+    "age": "adult",
+    "skin": "medium",
+    "hair": "long",
+    "outfit": "purple",
+    "pants": "navy",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "praesident",
+   "name": "Präsident",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "old",
+    "skin": "light",
+    "hair": "short",
+    "outfit": "navy",
+    "pants": "navy",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "retter",
+   "name": "Retter",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "medium",
+    "hair": "cap",
+    "outfit": "blue",
+    "pants": "grey",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "narration": "33 Männer, 700 Meter unter der Erde, 69 Tage lang... und alle kamen lebend heraus!",
+   "caption_en": "33 Männer, 700 Meter unter der Erde, 69 Tage lang... und alle kamen lebend heraus!",
+   "setting": "mine",
+   "time": "day",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "urzua",
+   "characters": [
+    {
+     "id": "bergmann",
+     "x": 0.33,
+     "action": "scared",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "scared"
+    },
+    {
+     "id": "urzua",
+     "x": 0.5,
+     "action": "scared",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "scared"
+    },
+    {
+     "id": "avalos",
+     "x": 0.67,
+     "action": "scared",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "scared"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "shake",
+    "heartbeat"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "shout"
+  },
+  {
+   "narration": "Chile, 5. August 2010. Die Bergleute arbeiten tief in der Mine San José.",
+   "caption_en": "Chile, 5. August 2010. Die Bergleute arbeiten tief in der Mine San José.",
+   "setting": "mine",
+   "time": "day",
+   "weather": "none",
+   "camera": "crane_down",
+   "focus": "avalos",
+   "characters": [
+    {
+     "id": "avalos",
+     "x": 0.3,
+     "action": "walk",
+     "to_x": 0.55,
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "bergmann",
+     "x": 0.7,
+     "action": "stand",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "neutral"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": "5.8.2010",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "normal"
+  },
+  {
+   "narration": "Plötzlich ein Donnern: Ein riesiger Felsblock stürzt ein und versperrt den einzigen Weg.",
+   "caption_en": "Plötzlich ein Donnern: Ein riesiger Felsblock stürzt ein und versperrt den einzigen Weg.",
+   "setting": "mine",
+   "time": "day",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "bergmann",
+   "characters": [
+    {
+     "id": "bergmann",
+     "x": 0.42,
+     "action": "shock",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "shocked"
+    },
+    {
+     "id": "avalos",
+     "x": 0.55,
+     "action": "shock",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "shocked"
+    }
+   ],
+   "props": [
+    {
+     "type": "rockfall",
+     "x": 0.76
+    }
+   ],
+   "effects": [
+    "shake",
+    "darkness"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "scary"
+  },
+  {
+   "narration": "Staub überall. Die 33 Männer sitzen in der Falle.",
+   "caption_en": "Staub überall. Die 33 Männer sitzen in der Falle.",
+   "setting": "mine",
+   "time": "day",
+   "weather": "none",
+   "camera": "zoom_out",
+   "focus": "urzua",
+   "characters": [
+    {
+     "id": "bergmann",
+     "x": 0.33,
+     "action": "scared",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "scared"
+    },
+    {
+     "id": "urzua",
+     "x": 0.5,
+     "action": "scared",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "scared"
+    },
+    {
+     "id": "avalos",
+     "x": 0.67,
+     "action": "scared",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "scared"
+    }
+   ],
+   "props": [
+    {
+     "type": "rockfall",
+     "x": 0.86
+    }
+   ],
+   "effects": [
+    "darkness",
+    "heartbeat"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "Oben hören die Familien von dem Unglück und eilen zur Mine.",
+   "caption_en": "Oben hören die Familien von dem Unglück und eilen zur Mine.",
+   "setting": "village",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "follow",
+   "focus": "monica",
+   "characters": [
+    {
+     "id": "monica",
+     "x": 0.25,
+     "action": "run",
+     "to_x": 0.65,
+     "facing": "right",
+     "expression": "scared"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "Unten ruft Schichtleiter Luis Urzúa alle Männer in einen kleinen Schutzraum.",
+   "caption_en": "Unten ruft Schichtleiter Luis Urzúa alle Männer in einen kleinen Schutzraum.",
+   "setting": "mine",
+   "time": "day",
+   "weather": "none",
+   "camera": "dolly",
+   "focus": "urzua",
+   "characters": [
+    {
+     "id": "urzua",
+     "x": 0.42,
+     "action": "point",
+     "to_x": null,
+     "facing": "right",
+     "expression": "determined"
+    },
+    {
+     "id": "avalos",
+     "x": 0.6,
+     "action": "walk",
+     "to_x": 0.55,
+     "facing": "left",
+     "expression": "scared"
+    }
+   ],
+   "props": [
+    {
+     "type": "candle",
+     "x": 0.82
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "normal"
+  },
+  {
+   "narration": "Wir bleiben zusammen. Jeder bekommt genau gleich viel!",
+   "caption_en": "Wir bleiben zusammen. Jeder bekommt genau gleich viel!",
+   "setting": "mine",
+   "time": "day",
+   "weather": "none",
+   "camera": "close",
+   "focus": "urzua",
+   "characters": [
+    {
+     "id": "urzua",
+     "x": 0.5,
+     "action": "talk",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "determined"
+    }
+   ],
+   "props": [
+    {
+     "type": "candle",
+     "x": 0.75
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "urzua",
+   "mood": "excited"
+  },
+  {
+   "narration": "Doch das Essen reicht eigentlich nur für zwei, drei Tage.",
+   "caption_en": "Doch das Essen reicht eigentlich nur für zwei, drei Tage.",
+   "setting": "mine",
+   "time": "day",
+   "weather": "none",
+   "camera": "orbit",
+   "focus": "bergmann",
+   "characters": [
+    {
+     "id": "bergmann",
+     "x": 0.42,
+     "action": "sit",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sad"
+    },
+    {
+     "id": "avalos",
+     "x": 0.6,
+     "action": "sit",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "candle",
+     "x": 0.2
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad"
+  },
+  {
+   "narration": "Also isst jeder zwei Löffel Thunfisch... nur alle 48 Stunden.",
+   "caption_en": "Also isst jeder zwei Löffel Thunfisch... nur alle 48 Stunden.",
+   "setting": "mine",
+   "time": "day",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "avalos",
+   "characters": [
+    {
+     "id": "avalos",
+     "x": 0.5,
+     "action": "sit",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "candle",
+     "x": 0.75
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "avalos",
+    "text": "Ich habe Hunger...",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad"
+  },
+  {
+   "narration": "Vor der Mine bauen die Familien Zelte auf. Sie nennen es Camp Hoffnung.",
+   "caption_en": "Vor der Mine bauen die Familien Zelte auf. Sie nennen es Camp Hoffnung.",
+   "setting": "village",
+   "time": "night",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "monica",
+   "characters": [
+    {
+     "id": "monica",
+     "x": 0.4,
+     "action": "stand",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "tent",
+     "x": 0.2
+    },
+    {
+     "type": "campfire",
+     "x": 0.56
+    },
+    {
+     "type": "tent",
+     "x": 0.82
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "normal"
+  },
+  {
+   "narration": "Frauen und Mütter warten dort Tag und Nacht am Feuer.",
+   "caption_en": "Frauen und Mütter warten dort Tag und Nacht am Feuer.",
+   "setting": "village",
+   "time": "night",
+   "weather": "none",
+   "camera": "crane_down",
+   "focus": "monica",
+   "characters": [
+    {
+     "id": "monica",
+     "x": 0.42,
+     "action": "sit",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "campfire",
+     "x": 0.56
+    },
+    {
+     "type": "tent",
+     "x": 0.8
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "monica",
+    "text": "Lebt er noch?",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad"
+  },
+  {
+   "narration": "Tief unten hören die Männer, wie Bohrer immer näher kommen.",
+   "caption_en": "Tief unten hören die Männer, wie Bohrer immer näher kommen.",
+   "setting": "mine",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "avalos",
+   "characters": [
+    {
+     "id": "avalos",
+     "x": 0.45,
+     "action": "look_back",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "shocked"
+    },
+    {
+     "id": "urzua",
+     "x": 0.62,
+     "action": "stand",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "scared"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "shake"
+   ],
+   "card": null,
+   "bubble": {
+    "by": "avalos",
+    "text": "Hört ihr das?",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "Am 17. Tag bricht ein Bohrer durch die Decke des Schutzraums!",
+   "caption_en": "Am 17. Tag bricht ein Bohrer durch die Decke des Schutzraums!",
+   "setting": "mine",
+   "time": "day",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "urzua",
+   "characters": [
+    {
+     "id": "bergmann",
+     "x": 0.33,
+     "action": "shock",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "shocked"
+    },
+    {
+     "id": "urzua",
+     "x": 0.5,
+     "action": "shock",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "shocked"
+    },
+    {
+     "id": "avalos",
+     "x": 0.67,
+     "action": "shock",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "shake",
+    "glow"
+   ],
+   "card": "Tag 17",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "shout"
+  },
+  {
+   "narration": "Die Männer binden einen Zettel an die Bohrspitze.",
+   "caption_en": "Die Männer binden einen Zettel an die Bohrspitze.",
+   "setting": "mine",
+   "time": "day",
+   "weather": "none",
+   "camera": "close",
+   "focus": "urzua",
+   "characters": [
+    {
+     "id": "urzua",
+     "x": 0.5,
+     "action": "kneel",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "determined"
+    }
+   ],
+   "props": [
+    {
+     "type": "candle",
+     "x": 0.8
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "urzua",
+    "text": "Bitte, lest das!",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "whisper"
+  },
+  {
+   "narration": "Oben hält der Präsident den Zettel vor alle Kameras hoch.",
+   "caption_en": "Oben hält der Präsident den Zettel vor alle Kameras hoch.",
+   "setting": "city",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "praesident",
+   "characters": [
+    {
+     "id": "praesident",
+     "x": 0.42,
+     "action": "point",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "tv_news",
+     "x": 0.62
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited"
+  },
+  {
+   "narration": "Es geht uns gut im Schutzraum, die 33!",
+   "caption_en": "Es geht uns gut im Schutzraum, die 33!",
+   "setting": "city",
+   "time": "day",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "praesident",
+   "characters": [
+    {
+     "id": "praesident",
+     "x": 0.5,
+     "action": "talk",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "praesident",
+   "mood": "excited"
+  },
+  {
+   "narration": "Im Camp Hoffnung springen die Familien vor Freude und weinen.",
+   "caption_en": "Im Camp Hoffnung springen die Familien vor Freude und weinen.",
+   "setting": "village",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "orbit",
+   "focus": "monica",
+   "characters": [
+    {
+     "id": "monica",
+     "x": 0.5,
+     "action": "shock",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "tent",
+     "x": 0.18
+    },
+    {
+     "type": "tent",
+     "x": 0.85
+    }
+   ],
+   "effects": [
+    "confetti"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy"
+  },
+  {
+   "narration": "Doch die Retter warnen: Die Rettung kann bis Weihnachten dauern.",
+   "caption_en": "Doch die Retter warnen: Die Rettung kann bis Weihnachten dauern.",
+   "setting": "office",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "retter",
+   "characters": [
+    {
+     "id": "retter",
+     "x": 0.42,
+     "action": "talk",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sad"
+    },
+    {
+     "id": "monica",
+     "x": 0.6,
+     "action": "stand",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "Durch das schmale Bohrloch schicken sie Essen, Wasser und Briefe hinunter.",
+   "caption_en": "Durch das schmale Bohrloch schicken sie Essen, Wasser und Briefe hinunter.",
+   "setting": "mine",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "bergmann",
+   "characters": [
+    {
+     "id": "bergmann",
+     "x": 0.42,
+     "action": "stand",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "happy"
+    },
+    {
+     "id": "avalos",
+     "x": 0.6,
+     "action": "stand",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "candle",
+     "x": 0.82
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy"
+  },
+  {
+   "narration": "Die Männer lesen Briefe von zu Hause und schöpfen neue Kraft.",
+   "caption_en": "Die Männer lesen Briefe von zu Hause und schöpfen neue Kraft.",
+   "setting": "mine",
+   "time": "day",
+   "weather": "none",
+   "camera": "close",
+   "focus": "avalos",
+   "characters": [
+    {
+     "id": "avalos",
+     "x": 0.5,
+     "action": "sit",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "candle",
+     "x": 0.78
+    }
+   ],
+   "effects": [
+    "glow"
+   ],
+   "card": null,
+   "bubble": {
+    "by": "avalos",
+    "text": "Ich komme heim!",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder"
+  },
+  {
+   "narration": "Woche um Woche vergeht. Tag 30... Tag 50... Tag 60.",
+   "caption_en": "Woche um Woche vergeht. Tag 30... Tag 50... Tag 60.",
+   "setting": "mine",
+   "time": "day",
+   "weather": "none",
+   "camera": "crane_up",
+   "focus": "urzua",
+   "characters": [
+    {
+     "id": "urzua",
+     "x": 0.38,
+     "action": "sleep",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sleeping"
+    },
+    {
+     "id": "bergmann",
+     "x": 0.62,
+     "action": "sleep",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sleeping"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": "Tag 60",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "whisper"
+  },
+  {
+   "narration": "Am 9. Oktober ist der Rettungsschacht endlich fertig!",
+   "caption_en": "Am 9. Oktober ist der Rettungsschacht endlich fertig!",
+   "setting": "mine",
+   "time": "day",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "avalos",
+   "characters": [
+    {
+     "id": "bergmann",
+     "x": 0.33,
+     "action": "shock",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "happy"
+    },
+    {
+     "id": "urzua",
+     "x": 0.5,
+     "action": "shock",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "happy"
+    },
+    {
+     "id": "avalos",
+     "x": 0.67,
+     "action": "shock",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles",
+    "confetti"
+   ],
+   "card": "9.10.2010",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited"
+  },
+  {
+   "narration": "In der Nacht zum 13. Oktober sehen über eine Milliarde Menschen live zu.",
+   "caption_en": "In der Nacht zum 13. Oktober sehen über eine Milliarde Menschen live zu.",
+   "setting": "room",
+   "time": "night",
+   "weather": "none",
+   "camera": "zoom_out",
+   "focus": "monica",
+   "characters": [
+    {
+     "id": "monica",
+     "x": 0.45,
+     "action": "sit",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "scared"
+    }
+   ],
+   "props": [
+    {
+     "type": "tv_news",
+     "x": 0.62
+    }
+   ],
+   "effects": [],
+   "card": "13.10.2010",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "Eine enge Kapsel zieht Florencio Ávalos als Ersten nach oben.",
+   "caption_en": "Eine enge Kapsel zieht Florencio Ávalos als Ersten nach oben.",
+   "setting": "village",
+   "time": "night",
+   "weather": "none",
+   "camera": "crane_down",
+   "focus": "avalos",
+   "characters": [
+    {
+     "id": "avalos",
+     "x": 0.5,
+     "action": "appear",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "determined"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "glow"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense"
+  },
+  {
+   "narration": "Er steigt heraus und fällt seiner Frau in die Arme.",
+   "caption_en": "Er steigt heraus und fällt seiner Frau in die Arme.",
+   "setting": "village",
+   "time": "night",
+   "weather": "none",
+   "camera": "orbit",
+   "focus": "avalos",
+   "characters": [
+    {
+     "id": "avalos",
+     "x": 0.42,
+     "action": "hug",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "monica",
+     "x": 0.58,
+     "action": "hug",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy"
+  },
+  {
+   "narration": "Einer nach dem anderen kommen sie ans Licht, fast einen ganzen Tag lang.",
+   "caption_en": "Einer nach dem anderen kommen sie ans Licht, fast einen ganzen Tag lang.",
+   "setting": "village",
+   "time": "night",
+   "weather": "none",
+   "camera": "pan",
+   "focus": "bergmann",
+   "characters": [
+    {
+     "id": "bergmann",
+     "x": 0.25,
+     "action": "walk",
+     "to_x": 0.5,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "retter",
+     "x": 0.6,
+     "action": "point",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited"
+  },
+  {
+   "narration": "Als Letzter kommt Luis Urzúa, der Mann, der alle zusammengehalten hat.",
+   "caption_en": "Als Letzter kommt Luis Urzúa, der Mann, der alle zusammengehalten hat.",
+   "setting": "village",
+   "time": "night",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "urzua",
+   "characters": [
+    {
+     "id": "urzua",
+     "x": 0.42,
+     "action": "walk",
+     "to_x": 0.5,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "praesident",
+     "x": 0.64,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "glow"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder"
+  },
+  {
+   "narration": "Alle 33 haben überlebt! Ganz Chile feiert in den Straßen.",
+   "caption_en": "Alle 33 haben überlebt! Ganz Chile feiert in den Straßen.",
+   "setting": "city",
+   "time": "night",
+   "weather": "none",
+   "camera": "crane_up",
+   "focus": "urzua",
+   "characters": [
+    {
+     "id": "bergmann",
+     "x": 0.33,
+     "action": "shock",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "happy"
+    },
+    {
+     "id": "urzua",
+     "x": 0.5,
+     "action": "shock",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "happy"
+    },
+    {
+     "id": "avalos",
+     "x": 0.67,
+     "action": "shock",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "fireworks",
+    "confetti"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited"
+  },
+  {
+   "narration": "Zusammen ist man stärker als jeder Fels. Folge uns für mehr wahre Geschichten!",
+   "caption_en": "Zusammen ist man stärker als jeder Fels. Folge uns für mehr wahre Geschichten!",
+   "setting": "city",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "urzua",
+   "characters": [
+    {
+     "id": "urzua",
+     "x": 0.42,
+     "action": "hug",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "avalos",
+     "x": 0.58,
+     "action": "hug",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy"
+  }
+ ]
+}

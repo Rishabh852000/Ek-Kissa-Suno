@@ -4,9 +4,11 @@ Needs: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (run tools/get_youtube_t
 """
 from __future__ import annotations
 
+import time
 from pathlib import Path
 
 from google.oauth2.credentials import Credentials
+from httplib2 import HttpLib2Error
 from googleapiclient.discovery import build
 from googleapiclient.errors import HttpError
 from googleapiclient.http import MediaFileUpload
@@ -29,7 +31,8 @@ def _service():
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
-def upload(cfg: dict, script: VideoScript, video: Path, thumbnail: Path | None = None) -> str:
+def upload(cfg: dict, script: VideoScript, video: Path, thumbnail: Path | None = None, publish_at: str | None = None) -> str:
+    """publish_at: ISO time with zone; YouTube then publishes the video by itself (the laptop may be off)."""
     yc = cfg["publish"]["youtube"]
     title = script.title.strip()
     if script.kind == "short" and "#shorts" not in title.lower():
@@ -50,12 +53,23 @@ def upload(cfg: dict, script: VideoScript, video: Path, thumbnail: Path | None =
             "containsSyntheticMedia": bool(yc.get("contains_synthetic_media", False)),
         },
     }
+    if publish_at:
+        body["status"].update(privacyStatus="private", publishAt=publish_at)
     yt = _service()
     req = yt.videos().insert(part="snippet,status", body=body,
-                             media_body=MediaFileUpload(str(video), chunksize=8 << 20, resumable=True, mimetype="video/mp4"))
-    resp = None
+                             media_body=MediaFileUpload(str(video), chunksize=2 << 20, resumable=True, mimetype="video/mp4"))
+    resp, broken = None, 0
     while resp is None:
-        status, resp = req.next_chunk()
+        try:
+            status, resp = req.next_chunk(num_retries=5)
+        except (OSError, HttpLib2Error) as e:   # connection lost: go on from where YouTube has the file, never start a second video
+            broken += 1
+            if broken > 8:
+                raise
+            log.warning("youtube: connection lost (%s), trying again", type(e).__name__)
+            req._in_error_state = True
+            time.sleep(min(60, 5 * broken))
+            continue
         if status:
             log.info("youtube upload %d%%", int(status.progress() * 100))
     vid = resp["id"]

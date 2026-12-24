@@ -18,13 +18,13 @@ const INK = '#1b1b2a';
 // Negative thigh/upper-arm = swung forward. Positive shin = knee bent back. Negative forearm = elbow bent forward.
 // body: torso lean (+ forward, -90 = lying on back). hipH: hip height above the ground.
 const POSES = {
-  STAND:    { body: 4,   tA: 0,    sA: 0,   tB: 0,   sB: 0,   uA: 8,    fA: -12, uB: -8,  fB: -12, hipH: 80 },
+  STAND:    { body: 0,   tA: 0,    sA: 0,   tB: 0,   sB: 0,   uA: 8,    fA: -12, uB: -8,  fB: -12, hipH: 80 },
   STRUGGLE: { body: 20,  tA: 0,    sA: 0,   tB: 0,   sB: 0,   uA: -25,  fA: -50, uB: 20,  fB: -20, hipH: 76 },
-  KNEEL2:   { body: 14,  tA: -8,   sA: 92,  tB: -4,  sB: 92,  uA: -10,  fA: -10, uB: 10,  fB: -5,  hipH: 46 },
+  KNEEL2:   { body: 6,  tA: -8,   sA: 92,  tB: -4,  sB: 92,  uA: -10,  fA: -10, uB: 10,  fB: -5,  hipH: 46 },
   LIE:      { body: -90, tA: -90,  sA: 0,   tB: -86, sB: 4,   uA: -15,  fA: 0,   uB: 8,   fB: 0,   hipH: 20 },
-  SIT:      { body: -12, tA: -105, sA: 105, tB: -98, sB: 98,  uA: -55,  fA: -35, uB: 30,  fB: -10, hipH: 22 },
-  KNEEL1:   { body: 16,  tA: -88,  sA: 88,  tB: 6,   sB: 92,  uA: -60,  fA: -35, uB: 25,  fB: -20, hipH: 47 },
-  SHOCK:    { body: -4,  tA: -6,   sA: 0,   tB: 6,   sB: 0,   uA: -165, fA: -15, uB: 165, fB: 15,  hipH: 80 },
+  SIT:      { body: -2, tA: -105, sA: 105, tB: -98, sB: 98,  uA: -55,  fA: -35, uB: 30,  fB: -10, hipH: 22 },
+  KNEEL1:   { body: 6,  tA: -88,  sA: 88,  tB: 6,   sB: 92,  uA: -60,  fA: -35, uB: 25,  fB: -20, hipH: 47 },
+  SHOCK:    { body: 0,  tA: -6,   sA: 0,   tB: 6,   sB: 0,   uA: -165, fA: -15, uB: 165, fB: 15,  hipH: 80 },
 };
 function blend(a, b, k) { const o = {}; for (const key in a) o[key] = lerp(a[key], b[key], k); return o; }
 // keyframes: [[time, POSE], ...] with eased blending between them
@@ -146,6 +146,6 @@ function thought(x, y, text, scale, w = 290, headDx = -40, t = 0) {
 
 function bubble(x, y, text, scale, w = 290) {
   return `<g transform="translate(${x} ${y}) scale(${scale})">
-    <path d="M${-w / 2} -55 h${w} a22 22 0 0 1 22 22 v58 a22 22 0 0 1 -22 22 h-${w / 2 + 30} l-34 38 l4 -38 h-${w / 2 - 30} a22 22 0 0 1 -22 -22 v-58 a22 22 0 0 1 22 -22z" fill="#fff" stroke="${INK}" stroke-width="5"/>
-    <text x="10" y="13" font-size="46" text-anchor="middle" fill="#d62828">${text}</text></g>`;
+    <path d="M${-w / 2} -55 h${w} a22 22 0 0 1 22 22 v58 a22 22 0 0 1 -22 22 h-${w / 2 + 30} l-34 38 l4 -38 h-${w / 2 - 60} a22 22 0 0 1 -22 -22 v-58 a22 22 0 0 1 22 -22z" fill="#fff" stroke="${INK}" stroke-width="5"/>
+    <text x="0" y="13" font-size="46" text-anchor="middle" fill="#d62828">${text}</text></g>`;
 }

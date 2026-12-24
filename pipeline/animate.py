@@ -21,9 +21,21 @@ SPOOKY = {"haveli", "room", "forest"}
 
 # ---------------------------------------------------------------- frames
 def _frames(ep: Episode, scenes: list[float], total: float, out: Path, handle: str = "") -> None:
+    from concurrent.futures import ThreadPoolExecutor
+    n = int(total * FPS)
+    k = 3   # three browsers side by side, each drawing its own stretch of frames
+    cuts = [n * q // k for q in range(k + 1)]
+    segs = [out.parent / f"seg_{q}.mp4" for q in range(k)]
+    with ThreadPoolExecutor(k) as pool:
+        for f in [pool.submit(_segment, ep, scenes, handle, cuts[q], cuts[q + 1], segs[q], out.parent) for q in range(k)]:
+            f.result()
+    (out.parent / "segs.txt").write_text("\n".join(f"file '{x.name}'" for x in segs), encoding="utf-8")
+    run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", "segs.txt", "-c", "copy", out.name], cwd=out.parent)
+
+
+def _segment(ep, scenes, handle, first: int, last: int, out: Path, folder: Path) -> None:
     from playwright.sync_api import sync_playwright
 
-    n = int(total * FPS)
     ff = subprocess.Popen(
         ["ffmpeg", "-y", "-v", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
          "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p", str(out)],
@@ -45,9 +57,10 @@ def _frames(ep: Episode, scenes: list[float], total: float, out: Path, handle: s
         a0 = scenes[ci - 1] if ci else 0.0
         page.evaluate(f"window.COVER = {json.dumps(ep.cover_text)}; render({a0 + (scenes[ci] - a0) * 0.6})")
         cover = page.screenshot(type="jpeg", quality=95)
-        (out.parent / "cover.jpg").write_bytes(cover)
+        if first == 0:
+            (folder / "cover.jpg").write_bytes(cover)
         page.evaluate("window.COVER = null")
-        for i in range(n):
+        for i in range(first, last):
             if i == 0:
                 ff.stdin.write(cover)
                 continue
@@ -56,7 +69,7 @@ def _frames(ep: Episode, scenes: list[float], total: float, out: Path, handle: s
             if errors:
                 raise RuntimeError(f"animation error at frame {i}: {errors[0]}")
             if i % 300 == 0:
-                log.info("frames %d/%d", i, n)
+                log.info("frames %d (%d-%d)", i, first, last)
         browser.close()
     ff.stdin.close()
     if ff.wait() != 0:
@@ -73,6 +86,8 @@ AMBIENCE = {
     "room": "anoisesrc=c=pink:a=0.1:r=48000:d={d},lowpass=f=1500,volume=0.15",
     "magic": "aevalsrc='0.10*sin(2*PI*523.25*t)*(0.5+0.5*sin(2*PI*0.5*t))+0.08*sin(2*PI*659.25*t)*(0.5+0.5*sin(2*PI*0.37*t+1))+0.07*sin(2*PI*783.99*t)*(0.5+0.5*sin(2*PI*0.29*t+2))':s=48000:d={d}",
 }
+AMBIENCE["sea"] = "anoisesrc=c=brown:a=0.9:r=48000:d={d},lowpass=f=900,highpass=f=90,volume='0.45+0.3*sin(t*0.9)':eval=frame"
+AMBIENCE["underwater"] = "anoisesrc=c=brown:a=0.8:r=48000:d={d},lowpass=f=240,volume='0.7+0.2*sin(t*0.7)':eval=frame"
 EVENTS = {
     "whoosh": "anoisesrc=c=white:a=0.6:r=48000:d=0.45,highpass=f=1200,lowpass=f=6000,afade=t=in:d=0.3,afade=t=out:st=0.3:d=0.15,volume=0.22",
     "thunder": "anoisesrc=c=brown:a=1:r=48000:d=2.4,lowpass=f=260,afade=t=in:d=0.05,afade=t=out:st=0.2:d=2.2,volume=1.6",
@@ -90,6 +105,10 @@ def _ambience_kind(sc) -> str:
         return "wind"
     if sc.weather == "rain":
         return "rain"
+    if sc.setting in ("sea", "beach"):
+        return "sea"
+    if sc.setting in ("deep", "air_room", "murky"):
+        return "underwater"
     if sc.setting in ("palace", "magic_forest"):
         return "magic"
     if sc.setting in SPOOKY or sc.weather == "fog":
@@ -157,7 +176,7 @@ def voice_for(cfg: dict, ep: Episode, sc) -> dict:
         elif who.kind == "ghost":
             pitch -= 18; rate -= 10
         elif who.kind == "robot":
-            pitch -= 8; rate -= 6
+            pitch += 22 if who.look.age == "child" else -8; rate += 4 if who.look.age == "child" else -6
         elif who.kind == "dragon":
             pitch -= 24 if who.look.age != "child" else -20; rate -= 8
         elif who.kind == "frog":
@@ -205,7 +224,7 @@ def render_episode(cfg: dict, ep: Episode, work: Path) -> dict:
     # 3) sound + captions
     _sound(ep, starts, durs, total, work)
     cc = cfg["captions"]
-    ass = build_ass(work / "captions.ass", 1080, 1920, cc["mode"], scene_words, spans, cc["font"], cc["highlight_color"],
+    ass = build_ass(work / "captions.ass", 1080, 1920, cc["mode"], scene_words if ep.captions else [[] for _ in scene_words], spans if ep.captions else [], cc["font"], cc["highlight_color"],
                     cc.get("words_per_line", 3), bottom_frac=0.2)  # below the characters, above the app buttons
 
     # 4) final mix (+ optional music from assets/music/<series_type>/ or assets/music/)
@@ -223,7 +242,7 @@ def render_episode(cfg: dict, ep: Episode, work: Path) -> dict:
         achain = f"[2:a]volume={sfx_vol}[s];[1:a][s]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5[a]"
     out = work / "final_short.mp4"
     run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", f"{vchain};{achain}", "-map", "[v]", "-map", "[a]",
-         "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(FPS),
+         "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p", "-r", str(FPS),
          "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{total:.3f}", "-movflags", "+faststart", out.name], cwd=work)
     log.info("rendered %s (%.1fs)", out, total)
     return {"video": out, "duration": total, "thumbnail": work / "cover.jpg"}

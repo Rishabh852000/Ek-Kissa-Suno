@@ -80,3 +80,50 @@ function hospitalBed(x, k = 1) {   // white bed with pillow, green blanket and a
     <rect x="-325" y="-420" width="50" height="80" rx="12" fill="#cdeffd" stroke="${INK}" stroke-width="4"/><path d="M-300 -340 Q-290 -250 -230 -220" stroke="#9fc6d6" stroke-width="4" fill="none"/></g>`;
 }
 Object.assign(PROPS, { hospital_bed: (x, t) => hospitalBed(x) });
+
+// ---------------------------------------------------------------- mine: rock tunnel, wooden support frames, hanging lamps, rails
+Object.assign(SETTINGS, {
+  mine: {
+    interior: true,
+    near: t => {
+      let s = `<rect x="-900" y="-1600" width="4000" height="${GROUND + 1600}" fill="${tint('#6b4a32')}"/>`;
+      for (let i = 0; i < 60; i++) {           // rock texture
+        const x = -880 + rnd(i + 11) * 3960, y = -300 + rnd(i + 23) * (GROUND + 250), r = 40 + rnd(i + 5) * 110;
+        s += `<ellipse cx="${x}" cy="${y}" rx="${r * 1.4}" ry="${r}" fill="${tint(['#7a5638', '#5a3f2a', '#8a6444'][i % 3])}" opacity=".9"/>`;
+      }
+      // tunnel ceiling arch, darker
+      s += `<path d="M-900 -1600 L3100 -1600 L3100 ${GROUND - 1250} Q1080 ${GROUND - 1450} -900 ${GROUND - 1250} Z" fill="${tint('#3a281c')}"/>`;
+      for (let i = 0; i < 7; i++) {             // wooden support frames
+        const x = -700 + i * 640;
+        s += `<g transform="translate(${x} ${GROUND})" stroke="${INK}" stroke-width="5">
+          <rect x="-40" y="-680" width="56" height="680" fill="${tint('#b07a45')}"/><rect x="420" y="-680" width="56" height="680" fill="${tint('#b07a45')}"/>
+          <rect x="-70" y="-740" width="576" height="70" fill="${tint('#c48a52')}"/></g>`;
+        const lx = x + 218, ly = GROUND - 690, sw = Math.sin(t * 1.3 + i) * 4;   // hanging lamp
+        const on = 0.75 + 0.25 * Math.abs(Math.sin(t * 7 + i * 3));
+        s += `<g transform="translate(${lx} ${ly}) rotate(${sw})"><line x1="0" y1="0" x2="0" y2="70" stroke="${INK}" stroke-width="4"/>
+          <circle cx="0" cy="95" r="260" fill="#ffcf6b" opacity="${(.3 * on).toFixed(3)}"/><circle cx="0" cy="92" r="24" fill="#ffe7a3" opacity="${on.toFixed(2)}" stroke="${INK}" stroke-width="3"/></g>`;
+      }
+      s += `<rect x="-900" y="${GROUND}" width="4000" height="1500" fill="${tint('#7a6450')}"/>`;
+      // rails
+      s += `<rect x="-900" y="${GROUND + 90}" width="4000" height="14" fill="${tint('#8c8c8c')}"/><rect x="-900" y="${GROUND + 190}" width="4000" height="14" fill="${tint('#8c8c8c')}"/>`;
+      for (let i = 0; i < 40; i++) s += `<rect x="${-880 + i * 100}" y="${GROUND + 80}" width="40" height="140" fill="${tint('#5b3a26')}" opacity=".8"/>`;
+      return s;
+    },
+  },
+});
+
+// ---------------------------------------------------------------- rockfall: a huge boulder pile blocking a tunnel, dust drifting off it
+function rockfall(x, t) {
+  let s = `<g transform="translate(${x} ${GROUND})">`;
+  const stones = [[-260, 0, 230], [60, 0, 260], [330, 0, 200], [-120, -260, 210], [200, -250, 220], [40, -470, 190], [-330, -200, 140], [390, -210, 150]];
+  stones.forEach(([sx, sy, r], i) => {
+    s += `<path d="M${sx - r} ${sy} Q${sx - r * .9} ${sy - r * .9} ${sx - r * .1} ${sy - r} Q${sx + r * .8} ${sy - r * .85} ${sx + r} ${sy} Z" fill="${tint(['#7b6f66', '#8d8f9e', '#6a5d52'][i % 3])}" stroke="${INK}" stroke-width="6"/>
+      <path d="M${sx - r * .4} ${sy - r * .55} l${r * .3} ${r * .15} M${sx + r * .2} ${sy - r * .7} l${r * .2} ${r * .25}" stroke="${INK}" stroke-width="4" opacity=".5"/>`;
+  });
+  for (let i = 0; i < 14; i++) {           // dust
+    const k = (t * .35 + rnd(i + 80)) % 1, dx = -450 + rnd(i + 90) * 900, dy = -200 - k * 500;
+    s += `<circle cx="${dx + Math.sin(t + i) * 30}" cy="${dy}" r="${50 + k * 90}" fill="#cbb79f" opacity="${(.35 * (1 - k)).toFixed(3)}"/>`;
+  }
+  return s + '</g>';
+}
+Object.assign(PROPS, { rockfall: (x, t) => rockfall(x, t) });

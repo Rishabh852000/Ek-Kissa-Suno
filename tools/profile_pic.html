@@ -1,0 +1,97 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}</style></head><body>
+<svg id="pp" width="1080" height="1080" viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#3b1f8a"/><stop offset=".55" stop-color="#170d45"/><stop offset="1" stop-color="#060418"/></radialGradient>
+  <radialGradient id="aura" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7fe9ff" stop-opacity=".55"/><stop offset=".5" stop-color="#9b6bff" stop-opacity=".2"/><stop offset="1" stop-color="#9b6bff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#dfe6ff"/><stop offset="1" stop-color="#aab6e8"/></linearGradient>
+  <linearGradient id="visor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2b6b"/><stop offset="1" stop-color="#0a1033"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7c2"/><stop offset=".45" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9a1f"/></linearGradient>
+  <linearGradient id="trail" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe27a"/><stop offset=".5" stop-color="#ff8ad8"/><stop offset="1" stop-color="#7fe9ff"/></linearGradient>
+  <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="glowF" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000" flood-opacity=".5"/></filter>
+  <path id="spark" d="M0 -40 L10 -10 L40 0 L10 10 L0 40 L-10 10 L-40 0 L-10 -10Z"/>
+</defs>
+<rect width="1080" height="1080" fill="url(#bg)"/>
+<!-- stars -->
+<g fill="#fff3c4"><circle cx="210" cy="420" r="4"/><circle cx="880" cy="560" r="4"/><circle cx="170" cy="620" r="3"/><circle cx="930" cy="400" r="3"/><circle cx="300" cy="700" r="3"/><circle cx="820" cy="720" r="3"/></g>
+
+<!-- magic trail from the wand, swirling over the top -->
+<path d="M800 430 C 930 330, 900 160, 720 140 S 380 120, 260 230 S 200 420, 300 430" stroke="url(#trail)" stroke-width="34" fill="none" stroke-linecap="round" filter="url(#blur)" opacity=".8"/>
+<path d="M800 430 C 930 330, 900 160, 720 140 S 380 120, 260 230 S 200 420, 300 430" stroke="url(#trail)" stroke-width="10" fill="none" stroke-linecap="round"/>
+
+<!-- story worlds born from the magic -->
+<g filter="url(#glowF)" stroke="#1a0f3a" stroke-width="6" stroke-linejoin="round">
+  <!-- castle -->
+  <g transform="translate(330 270)">
+    <rect x="-55" y="-40" width="110" height="80" fill="#c9b3ff"/>
+    <rect x="-75" y="-80" width="36" height="120" fill="#b49bff"/><rect x="39" y="-80" width="36" height="120" fill="#b49bff"/>
+    <path d="M-81 -80 L-57 -118 L-33 -80Z M33 -80 L57 -118 L81 -80Z" fill="#ff5f9e"/>
+    <path d="M-16 40 L-16 10 Q0 -8 16 10 L16 40Z" fill="#3a2a7a"/>
+  </g>
+  <!-- dragon -->
+  <g transform="translate(535 205)">
+    <path d="M-110 30 Q-80 0 -50 15 Q-20 -30 30 -15 L55 -35 L62 -12 Q80 -14 88 -2 L80 12 Q60 16 40 10 Q30 45 -10 45 Q-60 50 -80 40 L-105 55 L-95 38 L-125 40Z" fill="#4fd98a"/>
+    <path d="M-30 -10 L-70 -85 L-35 -60 L-15 -95 L5 -20Z" fill="#2fb36a"/>
+    <path d="M-60 18 L-55 5 L-48 18 M-35 8 L-30 -5 L-23 8" fill="#2fb36a"/>
+    <path d="M55 -35 L48 -58 L65 -40Z" fill="#ffd23f"/>
+    <circle cx="66" cy="-8" r="5" fill="#1a0f3a" stroke="none"/>
+    <path d="M88 2 Q115 -12 140 0 Q118 4 140 14 Q112 16 86 10Z" fill="#ff9a1f" stroke="#1a0f3a" stroke-width="4"/>
+  </g>
+  <!-- rocket -->
+  <g transform="translate(760 250) rotate(30)">
+    <path d="M0 -75 Q32 -40 26 30 L-26 30 Q-32 -40 0 -75Z" fill="#ffffff"/>
+    <circle cx="0" cy="-15" r="13" fill="#7fe9ff"/>
+    <path d="M-26 10 L-46 45 L-24 35Z M26 10 L46 45 L24 35Z" fill="#ff5f5f"/>
+    <path d="M-14 32 Q0 75 14 32Z" fill="#ffb347" stroke="none"/>
+  </g>
+</g>
+<g fill="#fff6c9" filter="url(#glowF)">
+  <use href="#spark" transform="translate(440 140) scale(.55)"/>
+  <use href="#spark" transform="translate(650 120) scale(.4)" fill="#ff9ff3"/>
+  <use href="#spark" transform="translate(240 360) scale(.45)" fill="#7fe9ff"/>
+  <use href="#spark" transform="translate(880 330) scale(.5)"/>
+</g>
+
+<!-- aura behind robot -->
+<ellipse cx="540" cy="560" rx="300" ry="260" fill="url(#aura)"/>
+
+<!-- robot -->
+<g filter="url(#shadow)" stroke="#1a0f3a" stroke-width="10" stroke-linejoin="round">
+  <!-- body -->
+  <path d="M420 700 Q420 640 470 640 L610 640 Q660 640 660 700 L660 760 L420 760Z" fill="url(#metal)"/>
+  <circle cx="540" cy="700" r="26" fill="#7fe9ff"/>
+  <!-- left arm waving -->
+  <path d="M430 670 Q370 650 360 600" fill="none" stroke-width="26" stroke-linecap="round"/>
+  <path d="M430 670 Q370 650 360 600" fill="none" stroke="#dfe6ff" stroke-width="12" stroke-linecap="round"/>
+  <!-- right arm with wand -->
+  <path d="M650 670 Q720 650 760 470" fill="none" stroke-width="26" stroke-linecap="round"/>
+  <path d="M650 670 Q720 650 760 470" fill="none" stroke="#dfe6ff" stroke-width="12" stroke-linecap="round"/>
+  <line x1="752" y1="500" x2="800" y2="420" stroke-width="16" stroke-linecap="round"/>
+  <line x1="752" y1="500" x2="800" y2="420" stroke="#8a5a33" stroke-width="7" stroke-linecap="round"/>
+  <!-- antenna -->
+  <line x1="540" y1="410" x2="540" y2="370" stroke-width="10"/>
+  <!-- head -->
+  <rect x="400" y="410" width="280" height="220" rx="70" fill="url(#metal)"/>
+  <rect x="380" y="480" width="30" height="80" rx="14" fill="#9b6bff"/><rect x="670" y="480" width="30" height="80" rx="14" fill="#9b6bff"/>
+  <rect x="430" y="448" width="220" height="140" rx="50" fill="url(#visor)"/>
+</g>
+<!-- face on the visor -->
+<g filter="url(#glowF)" stroke="#7fe9ff" stroke-width="14" fill="none" stroke-linecap="round">
+  <path d="M480 512 Q500 488 520 512"/><path d="M560 512 Q580 488 600 512"/>
+  <path d="M505 548 Q540 572 575 548" stroke="#ff8ad8" stroke-width="10"/>
+</g>
+<circle cx="470" cy="560" r="10" fill="#ff8ad8" opacity=".6"/><circle cx="610" cy="560" r="10" fill="#ff8ad8" opacity=".6"/>
+<!-- wand star and antenna star -->
+<g filter="url(#glowF)">
+  <use href="#spark" transform="translate(806 410) scale(1.15)" fill="#ffe27a" stroke="#1a0f3a" stroke-width="5"/>
+  <use href="#spark" transform="translate(540 360) scale(.75)" fill="#7fe9ff" stroke="#1a0f3a" stroke-width="5"/>
+</g>
+
+<!-- name -->
+<g font-family="Segoe UI Black, Arial Black, sans-serif" font-weight="900" text-anchor="middle">
+  <text x="540" y="885" font-size="150" fill="#9c3a00">K.I.</text>
+  <text x="540" y="877" font-size="150" fill="url(#gold)" stroke="#1a0f3a" stroke-width="10" paint-order="stroke">K.I.</text>
+  <text x="540" y="965" font-size="78" fill="#ffffff" stroke="#1a0f3a" stroke-width="10" paint-order="stroke" letter-spacing="4">GESCHICHTEN</text>
+</g>
+</svg></body></html>

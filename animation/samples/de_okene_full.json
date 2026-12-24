@@ -1,0 +1,1268 @@
+{
+ "language": "de",
+ "series_type": "true_story",
+ "story_title": "Lebend am Meeresgrund",
+ "part": 1,
+ "total_parts": 1,
+ "is_fiction": false,
+ "youtube_title": "60 Stunden lebend auf dem Meeresgrund 🌊",
+ "description": "Die wahre Geschichte von Harrison Okene: Am 26. Mai 2013 sank der Schlepper Jascon-4 vor Nigeria. Der Koch überlebte rund 60 Stunden in einer Luftblase.",
+ "tags": [
+  "wahregeschichte",
+  "harrisonokene",
+  "überleben",
+  "meer",
+  "taucher"
+ ],
+ "hashtags": [
+  "#fyp",
+  "#wahregeschichte",
+  "#überleben",
+  "#meer",
+  "#taucher",
+  "#fürdich",
+  "#geschichte"
+ ],
+ "instagram_caption": "60 Stunden in einem gesunkenen Schiff, 30 Meter tief... und dann greift eine Hand nach dem Taucher 🌊",
+ "thumb": {
+  "lines": [
+   "60 STUNDEN",
+   "UNTER WASSER",
+   "ER LEBT!"
+  ],
+  "badge": "WAHRE GESCHICHTE",
+  "bg_scene": 8,
+  "face_scene": 10,
+  "face_id": "harrison",
+  "face_expression": "scared"
+ },
+ "cover_scene": 0,
+ "cover_text": "Er lebt!",
+ "story_so_far": "",
+ "next_part_plan": "",
+ "sources": [
+  "https://www.inquirer.com/philly/news/nation_world/20131212_Nigerian_survivor_almost_missed_rescue_diver.html",
+  "https://soundingsonline.com/news/shipwreck-survivor-tells-his-tale/",
+  "https://www.yahoo.com/lifestyle/man-survived-3-days-upturned-131254085.html",
+  "https://www.pbs.org/newshour/nation/man-survives-72-hours-at-bottom-of-the-ocean-thanks-to-sunken-boats-air-pocket"
+ ],
+ "cast": [
+  {
+   "id": "harrison",
+   "name": "Harrison",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "dark",
+    "hair": "short",
+    "outfit": "teal",
+    "pants": "navy",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "taucher",
+   "name": "Taucher",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "light",
+    "hair": "short",
+    "outfit": "navy",
+    "pants": "navy",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "taucher2",
+   "name": "Taucher 2",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "medium",
+    "hair": "short",
+    "outfit": "navy",
+    "pants": "navy",
+    "mustache": false,
+    "beard": false,
+    "glasses": false
+   }
+  },
+  {
+   "id": "arzt",
+   "name": "Ärztin",
+   "kind": "person",
+   "look": {
+    "gender": "female",
+    "age": "adult",
+    "skin": "medium",
+    "hair": "bun",
+    "outfit": "white",
+    "pants": "teal",
+    "mustache": false,
+    "beard": false,
+    "glasses": true
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "narration": "Dieser Mann saß rund 60 Stunden auf dem Meeresgrund fest... und er lebte!",
+   "caption_en": "Dieser Mann saß rund 60 Stunden auf dem Meeresgrund fest... und er lebte!",
+   "setting": "deep",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "harrison",
+   "characters": [],
+   "props": [
+    {
+     "type": "wreck",
+     "x": 0.5
+    },
+    {
+     "type": "cutaway",
+     "x": 0.5
+    }
+   ],
+   "effects": [
+    "shake"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "shout",
+   "view": [
+    1080,
+    1180,
+    1.0,
+    1080,
+    1290,
+    1.5
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "26. Mai 2013. Vor der Küste Nigerias kämpft ein Schlepper gegen hohe Wellen.",
+   "caption_en": "26. Mai 2013. Vor der Küste Nigerias kämpft ein Schlepper gegen hohe Wellen.",
+   "setting": "sea",
+   "time": "night",
+   "weather": "rain",
+   "camera": "medium",
+   "focus": "harrison",
+   "characters": [],
+   "props": [
+    {
+     "type": "coast",
+     "x": 0.5
+    },
+    {
+     "type": "tug",
+     "x": 0.54
+    }
+   ],
+   "effects": [],
+   "card": "26.5.2013",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense",
+   "view": [
+    1060,
+    1200,
+    1.02
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "An Bord sind zwölf Männer.",
+   "caption_en": "An Bord sind zwölf Männer.",
+   "setting": "sea",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "harrison",
+   "characters": [],
+   "props": [
+    {
+     "type": "tug",
+     "x": 0.5
+    },
+    {
+     "type": "crew12",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "normal",
+   "view": [
+    1080,
+    1200,
+    1.4
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "Einer von ihnen ist Harrison Okene, der Schiffskoch.",
+   "caption_en": "Einer von ihnen ist Harrison Okene, der Schiffskoch.",
+   "setting": "galley",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "harrison",
+   "characters": [
+    {
+     "id": "harrison",
+     "x": 0.42,
+     "action": "talk",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy",
+     "gear": "chef"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy",
+   "view": [
+    1100,
+    1255,
+    1.95
+   ],
+   "level": null,
+   "must_show": [
+    "stove"
+   ]
+  },
+  {
+   "narration": "Gegen fünf Uhr morgens geht er auf die Toilette.",
+   "caption_en": "Gegen fünf Uhr morgens geht er auf die Toilette.",
+   "setting": "ship_toilet",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "harrison",
+   "characters": [
+    {
+     "id": "harrison",
+     "x": 0.4,
+     "action": "walk",
+     "to_x": 0.5,
+     "facing": "right",
+     "expression": "neutral"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "normal",
+   "view": [
+    1080,
+    1265,
+    2.0
+   ],
+   "level": null,
+   "must_show": [
+    "toilet",
+    "clock"
+   ]
+  },
+  {
+   "narration": "Da trifft eine riesige Welle das Schiff!",
+   "caption_en": "Da trifft eine riesige Welle das Schiff!",
+   "setting": "sea",
+   "time": "night",
+   "weather": "rain",
+   "camera": "medium",
+   "focus": "harrison",
+   "characters": [],
+   "props": [
+    {
+     "type": "tug",
+     "x": 0.42
+    },
+    {
+     "type": "big_wave",
+     "x": 0.5
+    }
+   ],
+   "effects": [
+    "shake",
+    "lightning"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "shout",
+   "view": [
+    1090,
+    1120,
+    0.98
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "Der Schlepper kippt um und versinkt im Meer.",
+   "caption_en": "Der Schlepper kippt um und versinkt im Meer.",
+   "setting": "sea",
+   "time": "night",
+   "weather": "rain",
+   "camera": "medium",
+   "focus": "harrison",
+   "characters": [],
+   "props": [
+    {
+     "type": "tug",
+     "x": 0.5
+    },
+    {
+     "type": "sinking",
+     "x": 0.5
+    }
+   ],
+   "effects": [
+    "shake"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "scary",
+   "view": [
+    1080,
+    1235,
+    1.22
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "Im Schiff steht plötzlich alles auf dem Kopf, und Wasser schießt herein!",
+   "caption_en": "Im Schiff steht plötzlich alles auf dem Kopf, und Wasser schießt herein!",
+   "setting": "ship_toilet",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "harrison",
+   "characters": [
+    {
+     "id": "harrison",
+     "x": 0.5,
+     "action": "tumble",
+     "to_x": null,
+     "facing": "right",
+     "expression": "shocked",
+     "y": [
+      90,
+      130
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "capsize",
+     "x": 0.5
+    }
+   ],
+   "effects": [
+    "shake"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "shout",
+   "view": [
+    1080,
+    1265,
+    2.0
+   ],
+   "level": [
+    10,
+    190
+   ],
+   "must_show": [
+    "water",
+    "room"
+   ]
+  },
+  {
+   "narration": "30 Meter tief bleibt das Schiff liegen, mit dem Kiel nach oben.",
+   "caption_en": "30 Meter tief bleibt das Schiff liegen, mit dem Kiel nach oben.",
+   "setting": "deep",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "harrison",
+   "characters": [],
+   "props": [
+    {
+     "type": "wreck",
+     "x": 0.55
+    },
+    {
+     "type": "depth",
+     "x": 0.29
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense",
+   "view": [
+    1080,
+    1185,
+    1.05
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "Aber Harrison findet einen Raum, in dem noch Luft ist.",
+   "caption_en": "Aber Harrison findet einen Raum, in dem noch Luft ist.",
+   "setting": "air_room",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "harrison",
+   "characters": [
+    {
+     "id": "harrison",
+     "x": 0.5,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "harrison",
+    "text": "Luft!",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder",
+   "view": [
+    1080,
+    1265,
+    2.0
+   ],
+   "level": 130,
+   "must_show": [
+    "water"
+   ]
+  },
+  {
+   "narration": "Es ist stockdunkel und eiskalt. Er zittert.",
+   "caption_en": "Es ist stockdunkel und eiskalt. Er zittert.",
+   "setting": "air_room",
+   "time": "night",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "harrison",
+   "characters": [
+    {
+     "id": "harrison",
+     "x": 0.5,
+     "action": "scared",
+     "to_x": null,
+     "facing": "right",
+     "expression": "scared"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "darkness"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "whisper",
+   "view": [
+    1080,
+    1290,
+    2.2
+   ],
+   "level": 130,
+   "must_show": [
+    "water"
+   ]
+  },
+  {
+   "narration": "Aus Matratzen baut er sich eine kleine Insel über dem Wasser.",
+   "caption_en": "Aus Matratzen baut er sich eine kleine Insel über dem Wasser.",
+   "setting": "air_room",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "harrison",
+   "characters": [
+    {
+     "id": "harrison",
+     "x": 0.5,
+     "action": "sit",
+     "to_x": null,
+     "facing": "right",
+     "expression": "determined",
+     "y": 168
+    }
+   ],
+   "props": [
+    {
+     "type": "mattress",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "normal",
+   "view": [
+    1080,
+    1265,
+    2.0
+   ],
+   "level": 125,
+   "must_show": [
+    "water"
+   ]
+  },
+  {
+   "narration": "Zu trinken hat er nur eine einzige Flasche Cola.",
+   "caption_en": "Zu trinken hat er nur eine einzige Flasche Cola.",
+   "setting": "air_room",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "harrison",
+   "characters": [
+    {
+     "id": "harrison",
+     "x": 0.5,
+     "action": "sit",
+     "to_x": null,
+     "facing": "right",
+     "expression": "sad",
+     "y": 168
+    }
+   ],
+   "props": [
+    {
+     "type": "mattress",
+     "x": 0.5
+    },
+    {
+     "type": "cola",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad",
+   "view": [
+    1100,
+    1220,
+    2.3
+   ],
+   "level": 125,
+   "must_show": []
+  },
+  {
+   "narration": "Im Dunkeln knabbern Krebse an seiner Haut.",
+   "caption_en": "Im Dunkeln knabbern Krebse an seiner Haut.",
+   "setting": "air_room",
+   "time": "night",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "harrison",
+   "characters": [
+    {
+     "id": "harrison",
+     "x": 0.5,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "scared"
+    }
+   ],
+   "props": [
+    {
+     "type": "crabs",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "scary",
+   "view": [
+    1080,
+    1310,
+    2.25
+   ],
+   "level": 130,
+   "must_show": []
+  },
+  {
+   "narration": "Er betet und denkt an seine Frau.",
+   "caption_en": "Er betet und denkt an seine Frau.",
+   "setting": "air_room",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "harrison",
+   "characters": [
+    {
+     "id": "harrison",
+     "x": 0.44,
+     "action": "kneel",
+     "to_x": null,
+     "facing": "right",
+     "expression": "sad",
+     "y": 168
+    }
+   ],
+   "props": [
+    {
+     "type": "mattress",
+     "x": 0.5
+    },
+    {
+     "type": "wife_thought",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad",
+   "view": [
+    1100,
+    1190,
+    2.0
+   ],
+   "level": 125,
+   "must_show": []
+  },
+  {
+   "narration": "Doch das Wasser steigt, und die Luft wird immer weniger.",
+   "caption_en": "Doch das Wasser steigt, und die Luft wird immer weniger.",
+   "setting": "air_room",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "harrison",
+   "characters": [
+    {
+     "id": "harrison",
+     "x": 0.5,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "scared"
+    }
+   ],
+   "props": [
+    {
+     "type": "arrows",
+     "x": 0.5
+    }
+   ],
+   "effects": [
+    "heartbeat"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense",
+   "view": [
+    1080,
+    1265,
+    2.0
+   ],
+   "level": [
+    95,
+    175
+   ],
+   "must_show": [
+    "water"
+   ]
+  },
+  {
+   "narration": "Nach fast drei Tagen kommen Taucher. Sie rechnen nur noch mit Toten.",
+   "caption_en": "Nach fast drei Tagen kommen Taucher. Sie rechnen nur noch mit Toten.",
+   "setting": "deep",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "taucher",
+   "characters": [
+    {
+     "id": "taucher",
+     "x": 0.56,
+     "action": "swim",
+     "to_x": null,
+     "facing": "right",
+     "expression": "neutral",
+     "gear": "diver",
+     "y": [
+      380,
+      290
+     ],
+     "s": 0.8
+    },
+    {
+     "id": "taucher2",
+     "x": 0.72,
+     "action": "swim",
+     "to_x": null,
+     "facing": "left",
+     "expression": "neutral",
+     "gear": "diver",
+     "y": [
+      270,
+      180
+     ],
+     "s": 0.8
+    }
+   ],
+   "props": [
+    {
+     "type": "dive_ship",
+     "x": 0.45
+    },
+    {
+     "type": "wreck",
+     "x": 0.4
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense",
+   "view": [
+    1080,
+    1130,
+    0.98
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "Plötzlich sieht Harrison ein Licht im Wasser!",
+   "caption_en": "Plötzlich sieht Harrison ein Licht im Wasser!",
+   "setting": "air_room",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "harrison",
+   "characters": [
+    {
+     "id": "harrison",
+     "x": 0.56,
+     "action": "point",
+     "to_x": null,
+     "facing": "left",
+     "expression": "shocked"
+    }
+   ],
+   "props": [
+    {
+     "type": "light",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited",
+   "view": [
+    1080,
+    1265,
+    2.0
+   ],
+   "level": 140,
+   "must_show": []
+  },
+  {
+   "narration": "Aber der Taucher bemerkt ihn nicht und schwimmt vorbei!",
+   "caption_en": "Aber der Taucher bemerkt ihn nicht und schwimmt vorbei!",
+   "setting": "deep",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "taucher",
+   "characters": [
+    {
+     "id": "taucher",
+     "x": 0.5,
+     "action": "swim",
+     "to_x": 0.68,
+     "facing": "right",
+     "expression": "neutral",
+     "gear": "diver",
+     "y": [
+      330,
+      330
+     ],
+     "rot": 78
+    }
+   ],
+   "props": [
+    {
+     "type": "wreck",
+     "x": 0.47
+    },
+    {
+     "type": "cutaway",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense",
+   "view": [
+    1080,
+    1290,
+    1.45
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "Harrison springt ins Wasser und taucht dem Licht hinterher.",
+   "caption_en": "Harrison springt ins Wasser und taucht dem Licht hinterher.",
+   "setting": "air_room",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "harrison",
+   "characters": [
+    {
+     "id": "harrison",
+     "x": 0.55,
+     "action": "swim",
+     "to_x": null,
+     "facing": "left",
+     "expression": "determined",
+     "y": 170,
+     "rot": -62
+    }
+   ],
+   "props": [
+    {
+     "type": "light",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited",
+   "view": [
+    1080,
+    1265,
+    2.0
+   ],
+   "level": 560,
+   "must_show": [
+    "water"
+   ]
+  },
+  {
+   "narration": "Auf der Kamera des Tauchers erscheint eine Hand...",
+   "caption_en": "Auf der Kamera des Tauchers erscheint eine Hand...",
+   "setting": "murky",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "harrison",
+   "characters": [],
+   "props": [
+    {
+     "type": "hand",
+     "x": 0.5
+    }
+   ],
+   "effects": [
+    "helmet_cam"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "whisper",
+   "view": [
+    1080,
+    1150,
+    1.25
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "...und diese Hand greift zu!",
+   "caption_en": "...und diese Hand greift zu!",
+   "setting": "murky",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "harrison",
+   "characters": [],
+   "props": [
+    {
+     "type": "grip",
+     "x": 0.5
+    }
+   ],
+   "effects": [
+    "helmet_cam",
+    "shake"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "shout",
+   "view": [
+    1080,
+    1180,
+    1.4
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "Er lebt! Er lebt!",
+   "caption_en": "Er lebt! Er lebt!",
+   "setting": "air_room",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "taucher",
+   "characters": [
+    {
+     "id": "taucher",
+     "x": 0.4,
+     "action": "talk",
+     "to_x": null,
+     "facing": "right",
+     "expression": "shocked",
+     "gear": "diver"
+    },
+    {
+     "id": "harrison",
+     "x": 0.62,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "taucher",
+    "text": "Er lebt!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "taucher",
+   "mood": "shout",
+   "view": [
+    1080,
+    1265,
+    2.0
+   ],
+   "level": 130,
+   "must_show": []
+  },
+  {
+   "narration": "Mit einer Atemmaske bringen sie ihn ganz langsam nach oben.",
+   "caption_en": "Mit einer Atemmaske bringen sie ihn ganz langsam nach oben.",
+   "setting": "deep",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "taucher",
+   "characters": [
+    {
+     "id": "taucher",
+     "x": 0.42,
+     "action": "swim",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy",
+     "gear": "diver",
+     "y": [
+      170,
+      430
+     ]
+    },
+    {
+     "id": "harrison",
+     "x": 0.58,
+     "action": "swim",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy",
+     "gear": "mask",
+     "y": [
+      170,
+      430
+     ]
+    }
+   ],
+   "props": [
+    {
+     "type": "dive_ship",
+     "x": 0.44
+    },
+    {
+     "type": "wreck",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder",
+   "view": [
+    1080,
+    1110,
+    0.98
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "Danach muss er in eine Druckkammer, damit sein Körper sich erholt.",
+   "caption_en": "Danach muss er in eine Druckkammer, damit sein Körper sich erholt.",
+   "setting": "chamber",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "arzt",
+   "characters": [
+    {
+     "id": "arzt",
+     "x": 0.68,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "normal",
+   "view": [
+    1110,
+    1240,
+    1.3
+   ],
+   "level": null,
+   "must_show": [
+    "chamber"
+   ]
+  },
+  {
+   "narration": "Elf seiner Kollegen überlebten nicht. Für sie brennen elf Lichter.",
+   "caption_en": "Elf seiner Kollegen überlebten nicht. Für sie brennen elf Lichter.",
+   "setting": "sea",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "harrison",
+   "characters": [],
+   "props": [
+    {
+     "type": "candles11",
+     "x": 0.5
+    }
+   ],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad",
+   "view": [
+    1080,
+    1330,
+    1.25
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "Harrison schwor: Nie wieder aufs Meer!",
+   "caption_en": "Harrison schwor: Nie wieder aufs Meer!",
+   "setting": "beach",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "harrison",
+   "characters": [
+    {
+     "id": "harrison",
+     "x": 0.52,
+     "action": "walk",
+     "to_x": 0.62,
+     "facing": "right",
+     "expression": "determined"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "angry",
+   "view": [
+    1080,
+    1270,
+    1.6
+   ],
+   "level": null,
+   "must_show": [
+    "sea"
+   ]
+  },
+  {
+   "narration": "Und heute? Heute ist er selbst Taucher!",
+   "caption_en": "Und heute? Heute ist er selbst Taucher!",
+   "setting": "deep",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "harrison",
+   "characters": [
+    {
+     "id": "harrison",
+     "x": 0.46,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy",
+     "gear": "diver",
+     "y": 70
+    }
+   ],
+   "props": [
+    {
+     "type": "certificate",
+     "x": 0.585
+    }
+   ],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited",
+   "view": [
+    1100,
+    1230,
+    1.75
+   ],
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "Hättest du dich das getraut? Folge uns für mehr wahre Geschichten!",
+   "caption_en": "Hättest du dich das getraut? Folge uns für mehr wahre Geschichten!",
+   "setting": "beach",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "harrison",
+   "characters": [
+    {
+     "id": "harrison",
+     "x": 0.5,
+     "action": "talk",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy",
+   "view": [
+    1080,
+    1270,
+    1.55
+   ],
+   "level": null,
+   "must_show": [
+    "sea"
+   ]
+  }
+ ]
+}

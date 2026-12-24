@@ -1,0 +1,583 @@
+{
+ "language": "hi",
+ "style": "human",
+ "series_type": "true_story",
+ "story_title": "पहाड़ काटने वाला",
+ "part": 1,
+ "total_parts": 3,
+ "is_fiction": false,
+ "cast": [
+  {
+   "id": "dashrath",
+   "name": "दशरथ",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "dark",
+    "hair": "short",
+    "outfit": "orange",
+    "pants": "white",
+    "mustache": true,
+    "beard": true,
+    "glasses": false,
+    "clothes": "kurta",
+    "beard_style": "stubble"
+   }
+  },
+  {
+   "id": "dashrath2",
+   "name": "दशरथ",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "dark",
+    "hair": "short",
+    "outfit": "orange",
+    "pants": "white",
+    "mustache": true,
+    "beard": true,
+    "glasses": false,
+    "clothes": "kurta",
+    "beard_style": "full",
+    "hair_color": "#8f8a86"
+   }
+  },
+  {
+   "id": "dashrath3",
+   "name": "दशरथ",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "old",
+    "skin": "dark",
+    "hair": "short",
+    "outfit": "orange",
+    "pants": "white",
+    "mustache": true,
+    "beard": true,
+    "glasses": false,
+    "clothes": "kurta",
+    "beard_style": "full"
+   }
+  },
+  {
+   "id": "falguni",
+   "name": "फाल्गुनी",
+   "kind": "person",
+   "look": {
+    "gender": "female",
+    "age": "young",
+    "skin": "medium",
+    "hair": "bun",
+    "outfit": "pink",
+    "pants": "pink",
+    "mustache": false,
+    "beard": false,
+    "glasses": false,
+    "clothes": "saree"
+   }
+  },
+  {
+   "id": "mukhiya",
+   "name": "गाँव वाला",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "old",
+    "skin": "medium",
+    "hair": "turban",
+    "outfit": "teal",
+    "pants": "white",
+    "mustache": true,
+    "beard": false,
+    "glasses": false,
+    "clothes": "kurta"
+   }
+  },
+  {
+   "id": "ramu",
+   "name": "गाँव वाला",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "adult",
+    "skin": "medium",
+    "hair": "short",
+    "outfit": "green",
+    "pants": "brown",
+    "mustache": true,
+    "beard": false,
+    "glasses": false,
+    "clothes": "shirt"
+   }
+  },
+  {
+   "id": "kamla",
+   "name": "गाँव वाली",
+   "kind": "person",
+   "look": {
+    "gender": "female",
+    "age": "adult",
+    "skin": "medium",
+    "hair": "bun",
+    "outfit": "purple",
+    "pants": "purple",
+    "mustache": false,
+    "beard": false,
+    "glasses": false,
+    "clothes": "saree"
+   }
+  },
+  {
+   "id": "bachcha",
+   "name": "बच्चा",
+   "kind": "person",
+   "look": {
+    "gender": "male",
+    "age": "child",
+    "skin": "medium",
+    "hair": "messy",
+    "outfit": "red",
+    "pants": "navy",
+    "mustache": false,
+    "beard": false,
+    "glasses": false,
+    "clothes": "tshirt"
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "narration": "एक अकेला आदमी... हाथ में सिर्फ़ हथौड़ा और छेनी... और सामने पूरा पहाड़!",
+   "caption_en": "एक अकेला आदमी... हाथ में सिर्फ़ हथौड़ा और छेनी... और सामने पूरा पहाड़!",
+   "setting": "hill",
+   "time": "day",
+   "weather": "none",
+   "camera": "crane_up",
+   "focus": "dashrath",
+   "characters": [
+    {
+     "id": "dashrath",
+     "x": 0.42,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "determined",
+     "gear": "hammer"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense",
+   "view": [
+    985,
+    1290,
+    2.5,
+    1180,
+    1080,
+    0.92
+   ],
+   "level": 0,
+   "must_show": [
+    "mountain"
+   ]
+  },
+  {
+   "narration": "उसने बाईस साल तक पहाड़ काटा... और बीच से रास्ता निकाल दिया!",
+   "caption_en": "उसने बाईस साल तक पहाड़ काटा... और बीच से रास्ता निकाल दिया!",
+   "setting": "hill",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "dashrath",
+   "characters": [
+    {
+     "id": "dashrath",
+     "x": 0.42,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy",
+     "gear": "hammer"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "excited",
+   "view": [
+    1230,
+    1080,
+    0.92,
+    1300,
+    1180,
+    1.25
+   ],
+   "level": [
+    0,
+    100
+   ],
+   "must_show": [
+    "mountain"
+   ]
+  },
+  {
+   "narration": "बिहार में गया के पास एक गाँव है, गेहलौर। यहीं रहते थे दशरथ मांझी।",
+   "caption_en": "बिहार में गया के पास एक गाँव है, गेहलौर। यहीं रहते थे दशरथ मांझी।",
+   "setting": "village",
+   "time": "day",
+   "weather": "none",
+   "camera": "crane_down",
+   "focus": "dashrath",
+   "characters": [
+    {
+     "id": "dashrath",
+     "x": 0.36,
+     "action": "walk",
+     "to_x": 0.52,
+     "facing": "right",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": "गेहलौर, बिहार",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "normal",
+   "view": null,
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "वो एक गरीब मज़दूर थे, और उनकी पत्नी थीं फाल्गुनी।",
+   "caption_en": "वो एक गरीब मज़दूर थे, और उनकी पत्नी थीं फाल्गुनी।",
+   "setting": "village",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "dashrath",
+   "characters": [
+    {
+     "id": "dashrath",
+     "x": 0.42,
+     "action": "talk",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "falguni",
+     "x": 0.56,
+     "action": "stand",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy",
+   "view": null,
+   "level": null,
+   "must_show": []
+  },
+  {
+   "narration": "पर गाँव और शहर के बीच खड़ा था एक ऊँचा, पथरीला पहाड़।",
+   "caption_en": "पर गाँव और शहर के बीच खड़ा था एक ऊँचा, पथरीला पहाड़।",
+   "setting": "hill",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "dashrath",
+   "characters": [
+    {
+     "id": "dashrath",
+     "x": 0.42,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "neutral"
+    },
+    {
+     "id": "falguni",
+     "x": 0.31,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "neutral"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense",
+   "view": [
+    1010,
+    1250,
+    1.5,
+    1230,
+    1060,
+    0.88
+   ],
+   "level": 0,
+   "must_show": [
+    "mountain"
+   ]
+  },
+  {
+   "narration": "उसके चक्कर में वज़ीरगंज तक का रास्ता... पचपन किलोमीटर लंबा पड़ता था!",
+   "caption_en": "उसके चक्कर में वज़ीरगंज तक का रास्ता... पचपन किलोमीटर लंबा पड़ता था!",
+   "setting": "route",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "dashrath",
+   "characters": [],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "wonder",
+   "view": [
+    1080,
+    1160,
+    1.0,
+    1080,
+    1130,
+    1.06
+   ],
+   "level": 55,
+   "must_show": [
+    "village",
+    "town",
+    "mountain",
+    "km"
+   ]
+  },
+  {
+   "narration": "1959 में एक दिन फाल्गुनी पहाड़ के पथरीले रास्ते पर चल रही थीं।",
+   "caption_en": "1959 में एक दिन फाल्गुनी पहाड़ के पथरीले रास्ते पर चल रही थीं।",
+   "setting": "hill",
+   "time": "day",
+   "weather": "none",
+   "camera": "follow",
+   "focus": "falguni",
+   "characters": [
+    {
+     "id": "falguni",
+     "x": 0.3,
+     "action": "walk",
+     "to_x": 0.5,
+     "facing": "right",
+     "expression": "neutral",
+     "gear": "headpot"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": "1959",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "normal",
+   "view": null,
+   "level": 0,
+   "must_show": [
+    "mountain"
+   ]
+  },
+  {
+   "narration": "अचानक... अरे बाप रे! उनका पैर फिसल गया!",
+   "caption_en": "अचानक... अरे बाप रे! उनका पैर फिसल गया!",
+   "setting": "hill",
+   "time": "day",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "falguni",
+   "characters": [
+    {
+     "id": "falguni",
+     "x": 0.45,
+     "action": "fall",
+     "to_x": null,
+     "facing": "right",
+     "expression": "scared"
+    }
+   ],
+   "props": [
+    {
+     "type": "broken_pot",
+     "x": 0.62
+    }
+   ],
+   "effects": [
+    "shake"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "shout",
+   "view": [
+    1080,
+    1310,
+    1.7,
+    1090,
+    1350,
+    2.1
+   ],
+   "level": 0,
+   "must_show": [
+    "mountain"
+   ]
+  },
+  {
+   "narration": "फाल्गुनी को गहरी चोट लगी थी... और दशरथ घबरा गए।",
+   "caption_en": "फाल्गुनी को गहरी चोट लगी थी... और दशरथ घबरा गए।",
+   "setting": "hill",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "dashrath",
+   "characters": [
+    {
+     "id": "dashrath",
+     "x": 0.4,
+     "action": "kneel",
+     "to_x": null,
+     "facing": "right",
+     "expression": "scared"
+    },
+    {
+     "id": "falguni",
+     "x": 0.52,
+     "action": "lie",
+     "to_x": null,
+     "facing": "right",
+     "expression": "sad"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "heartbeat"
+   ],
+   "card": null,
+   "bubble": {
+    "by": "dashrath",
+    "text": "अब क्या करूँ?",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "scary",
+   "view": [
+    1060,
+    1290,
+    1.9,
+    1060,
+    1320,
+    2.3
+   ],
+   "level": 0,
+   "must_show": []
+  },
+  {
+   "narration": "क्योंकि डॉक्टर था... पूरे सत्तर किलोमीटर दूर! क्या फाल्गुनी बच पाएँगी? आगे क्या होता है, देखने के लिए सब्सक्राइब कीजिए!",
+   "caption_en": "क्योंकि डॉक्टर था... पूरे सत्तर किलोमीटर दूर! क्या फाल्गुनी बच पाएँगी? आगे क्या होता है, देखने के लिए सब्सक्राइब कीजिए!",
+   "setting": "route",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "dashrath",
+   "characters": [],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense",
+   "view": [
+    1080,
+    1160,
+    1.0,
+    1080,
+    1130,
+    1.06
+   ],
+   "level": 70,
+   "must_show": [
+    "village",
+    "town",
+    "km"
+   ]
+  }
+ ],
+ "youtube_title": "एक हादसा जिसने सब बदल दिया! दशरथ मांझी ⛰️ Part 1",
+ "description": "दशरथ मांझी (Dashrath Manjhi) की सच्ची कहानी, Part 1। बिहार में गया के पास गेहलौर गाँव और शहर के बीच एक ऊँचा पहाड़ खड़ा था। एक दिन उनकी पत्नी फाल्गुनी उसी पहाड़ के रास्ते पर गिर गईं, और डॉक्टर 70 किलोमीटर दूर था। क्या वो बच पाएँगी?\n\nआप उनकी जगह होते तो क्या करते? कमेंट में बताइए।\n\nएक किस्सा सुनो (Ek Kissa Suno) पर सुनिए सच्ची घटनाओं पर बनी hindi kahani, animated story के रूप में। नई कहानियों के लिए Subscribe करें।",
+ "tags": [
+  "dashrath manjhi",
+  "दशरथ मांझी",
+  "mountain man",
+  "माउंटेन मैन",
+  "dashrath manjhi story in hindi",
+  "hindi kahani",
+  "हिंदी कहानी",
+  "animated story in hindi",
+  "true story in hindi",
+  "सच्ची घटना",
+  "motivational story in hindi",
+  "gehlaur bihar",
+  "ek kissa suno"
+ ],
+ "hashtags": [
+  "#animation",
+  "#storytime",
+  "#hindikahani",
+  "#animatedstories",
+  "#motivation"
+ ],
+ "instagram_caption": "Part 1: डॉक्टर 70 किलोमीटर दूर था... और बीच में खड़ा था पहाड़! ⛰️\n\nगेहलौर के दशरथ मांझी की पत्नी पहाड़ के रास्ते पर गिर गईं। आगे क्या हुआ? Part 2 में देखो।\n\nआप उनकी जगह होते तो क्या करते? कमेंट में बताओ 👇",
+ "cover_scene": 1,
+ "cover_text": "सामने पहाड़ था!",
+ "story_so_far": "",
+ "next_part_plan": "",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Dashrath_Manjhi"
+ ],
+ "thumb": {
+  "lines": [
+   "सामने खड़ा",
+   "था पहाड़!"
+  ],
+  "badge": "माउंटेन मैन • PART 1",
+  "face_pos": 37,
+  "bg_shift": 130,
+  "arrow": false,
+  "bg_scene": 4,
+  "face_scene": 0,
+  "face_id": "dashrath",
+  "face_expression": "scared"
+ },
+ "platform": "youtube"
+}

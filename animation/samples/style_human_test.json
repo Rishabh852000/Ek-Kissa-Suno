@@ -1,0 +1,394 @@
+{
+ "language": "hi",
+ "style": "human",
+ "series_type": "true_story",
+ "story_title": "दादाजी का इंतज़ार",
+ "part": 1,
+ "total_parts": 1,
+ "is_fiction": true,
+ "cast": [
+  {
+   "id": "dada",
+   "name": "दादाजी",
+   "kind": "person",
+   "look": {
+    "skin": "medium",
+    "pants": "brown",
+    "mustache": false,
+    "beard": true,
+    "glasses": false,
+    "gender": "male",
+    "age": "old",
+    "hair": "short",
+    "outfit": "white",
+    "beard_style": "full",
+    "clothes": "waistcoat"
+   }
+  },
+  {
+   "id": "arjun",
+   "name": "अर्जुन",
+   "kind": "person",
+   "look": {
+    "skin": "medium",
+    "pants": "navy",
+    "mustache": false,
+    "beard": true,
+    "glasses": false,
+    "gender": "male",
+    "age": "adult",
+    "hair": "short",
+    "outfit": "green",
+    "beard_style": "stubble",
+    "clothes": "shirt"
+   }
+  },
+  {
+   "id": "meera",
+   "name": "मीरा",
+   "kind": "person",
+   "look": {
+    "skin": "medium",
+    "pants": "navy",
+    "mustache": false,
+    "beard": false,
+    "glasses": false,
+    "gender": "female",
+    "age": "adult",
+    "hair": "bun",
+    "outfit": "maroon",
+    "clothes": "saree"
+   }
+  },
+  {
+   "id": "chotu",
+   "name": "छोटू",
+   "kind": "person",
+   "look": {
+    "skin": "medium",
+    "pants": "navy",
+    "mustache": false,
+    "beard": false,
+    "glasses": false,
+    "gender": "male",
+    "age": "child",
+    "hair": "messy",
+    "outfit": "red",
+    "clothes": "tshirt"
+   }
+  }
+ ],
+ "scenes": [
+  {
+   "narration": "गाँव के एक बूढ़े दादाजी हर शाम एक ही रास्ता देखते थे।",
+   "caption_en": "",
+   "setting": "village",
+   "time": "dusk",
+   "weather": "none",
+   "camera": "crane_down",
+   "focus": "dada",
+   "characters": [
+    {
+     "id": "dada",
+     "x": 0.45,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "sad"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "dada",
+    "text": "बेटा कब आएगा?",
+    "kind": "think"
+   },
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad",
+   "must_show": [
+    "dada"
+   ]
+  },
+  {
+   "narration": "उनका बेटा अर्जुन दस साल पहले शहर चला गया था।",
+   "caption_en": "",
+   "setting": "city",
+   "time": "day",
+   "weather": "none",
+   "camera": "follow",
+   "focus": "arjun",
+   "characters": [
+    {
+     "id": "arjun",
+     "x": 0.3,
+     "action": "walk",
+     "to_x": 0.6,
+     "facing": "auto",
+     "expression": "neutral"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": "10 साल पहले",
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "normal",
+   "must_show": [
+    "arjun"
+   ]
+  },
+  {
+   "narration": "एक रात ज़ोर की बारिश हो रही थी।",
+   "caption_en": "",
+   "setting": "village",
+   "time": "night",
+   "weather": "rain",
+   "camera": "orbit",
+   "focus": "dada",
+   "characters": [
+    {
+     "id": "dada",
+     "x": 0.62,
+     "action": "look_back",
+     "to_x": null,
+     "facing": "auto",
+     "expression": "sad"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "lightning"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense",
+   "must_show": [
+    "dada"
+   ]
+  },
+  {
+   "narration": "तभी अचानक दादाजी का फ़ोन बजा।",
+   "caption_en": "",
+   "setting": "room",
+   "time": "night",
+   "weather": "none",
+   "camera": "crash_zoom",
+   "focus": "dada",
+   "characters": [
+    {
+     "id": "dada",
+     "x": 0.45,
+     "action": "phone_call",
+     "to_x": null,
+     "facing": "right",
+     "expression": "shocked"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "suspense",
+   "must_show": [
+    "dada"
+   ]
+  },
+  {
+   "narration": "बाबा, मैं कल घर आ रहा हूँ!",
+   "caption_en": "",
+   "setting": "city",
+   "time": "night",
+   "weather": "none",
+   "camera": "close",
+   "focus": "arjun",
+   "characters": [
+    {
+     "id": "arjun",
+     "x": 0.5,
+     "action": "phone_call",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": {
+    "by": "arjun",
+    "text": "मैं आ रहा हूँ!",
+    "kind": "say"
+   },
+   "headline": null,
+   "speaker": "arjun",
+   "mood": "happy",
+   "must_show": [
+    "arjun"
+   ]
+  },
+  {
+   "narration": "यह सुनते ही दादाजी की आँखों से आँसू बहने लगे।",
+   "caption_en": "",
+   "setting": "room",
+   "time": "night",
+   "weather": "none",
+   "camera": "close",
+   "focus": "dada",
+   "characters": [
+    {
+     "id": "dada",
+     "x": 0.45,
+     "action": "cry",
+     "to_x": null,
+     "facing": "right",
+     "expression": "sad"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "sad",
+   "must_show": [
+    "dada"
+   ]
+  },
+  {
+   "narration": "मीरा और छोटू भी खुशी से झूम उठे।",
+   "caption_en": "",
+   "setting": "village",
+   "time": "day",
+   "weather": "none",
+   "camera": "wide",
+   "focus": "meera",
+   "characters": [
+    {
+     "id": "meera",
+     "x": 0.42,
+     "action": "talk",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "chotu",
+     "x": 0.56,
+     "action": "shock",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy",
+   "must_show": [
+    "meera",
+    "chotu"
+   ]
+  },
+  {
+   "narration": "और अगली सुबह, दरवाज़े पर अर्जुन खड़ा था।",
+   "caption_en": "",
+   "setting": "village",
+   "time": "day",
+   "weather": "none",
+   "camera": "zoom_in",
+   "focus": "arjun",
+   "characters": [
+    {
+     "id": "dada",
+     "x": 0.4,
+     "action": "stand",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "arjun",
+     "x": 0.54,
+     "action": "talk",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy",
+   "must_show": [
+    "dada",
+    "arjun"
+   ]
+  },
+  {
+   "narration": "दादाजी ने उसे कसकर गले लगा लिया।",
+   "caption_en": "",
+   "setting": "village",
+   "time": "day",
+   "weather": "none",
+   "camera": "medium",
+   "focus": "dada",
+   "characters": [
+    {
+     "id": "dada",
+     "x": 0.475,
+     "action": "hug",
+     "to_x": null,
+     "facing": "right",
+     "expression": "happy"
+    },
+    {
+     "id": "arjun",
+     "x": 0.508,
+     "action": "hug",
+     "to_x": null,
+     "facing": "left",
+     "expression": "happy"
+    }
+   ],
+   "props": [],
+   "effects": [
+    "sparkles"
+   ],
+   "card": null,
+   "bubble": null,
+   "headline": null,
+   "speaker": "narrator",
+   "mood": "happy",
+   "must_show": [
+    "dada",
+    "arjun"
+   ]
+  }
+ ],
+ "youtube_title": "style test",
+ "description": "",
+ "tags": [],
+ "hashtags": [],
+ "instagram_caption": "",
+ "cover_scene": 5,
+ "cover_text": "बेटा लौटेगा?",
+ "story_so_far": "",
+ "next_part_plan": "",
+ "sources": [],
+ "buttons": true
+}
